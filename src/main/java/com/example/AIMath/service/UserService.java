@@ -1,5 +1,7 @@
 package com.example.AIMath.service;
 
+import com.example.AIMath.dto.request.UserChangePasswordRequest;
+import com.example.AIMath.dto.request.UserUpdateRequest;
 import com.example.AIMath.dto.response.UserResponse;
 import com.example.AIMath.entity.User;
 import com.example.AIMath.exception.AppException;
@@ -10,7 +12,9 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
@@ -18,12 +22,35 @@ import org.springframework.stereotype.Service;
 public class UserService {
     UserRepository userRepository;
     UserMapper userMapper;
+    PasswordEncoder passwordEncoder;
     public UserResponse getMyInfo()
+    {
+        User user = getCurrentUser();
+        return userMapper.toUserResponse(user);
+    }
+    @Transactional
+    public UserResponse updateUserInfo(UserUpdateRequest request)
+    {
+        User user = getCurrentUser();
+        userMapper.updateUser(user, request);
+        return userMapper.toUserResponse(user);
+    }
+    @Transactional
+    public void changePassword(UserChangePasswordRequest request)
+    {
+        User user = getCurrentUser();
+        boolean matches = passwordEncoder.matches(request.getOldPassword(), user.getPassword());
+        if(!matches)
+        {
+            throw new AppException(ErrorCode.INVALID_OLD_PASSWORD);
+        }
+        user.setPassword(passwordEncoder.encode(request.getNewPassword()));
+    }
+    private User getCurrentUser()
     {
         var context = SecurityContextHolder.getContext();
         String name = context.getAuthentication().getName();
-        User user = userRepository.findById(name)
+        return userRepository.findById(name)
                 .orElseThrow(()-> new AppException(ErrorCode.USER_NOT_EXISTS));
-        return userMapper.toUserResponse(user);
     }
 }

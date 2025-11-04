@@ -15,7 +15,8 @@ public enum ErrorCode {
     UNAUTHORIZED(1007, "User is not authorized",HttpStatus.FORBIDDEN),
     INVALID_EMAIL(1009, "Email format is invalid",HttpStatus.BAD_REQUEST),
     INVALID_REFRESH_TOKEN(1010, "Refresh token is invalid or expired",HttpStatus.UNAUTHORIZED),
-    INVALID_GRADE(1011, "Grade must be between 1 and 5",HttpStatus.BAD_REQUEST)
+    INVALID_GRADE(1011, "Grade must be between 1 and 5",HttpStatus.BAD_REQUEST),
+    INVALID_OLD_PASSWORD(1012, "Old password is incorrect",HttpStatus.BAD_REQUEST)
     ;
     private int code;
     private String message;
