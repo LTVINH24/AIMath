@@ -16,7 +16,6 @@ public class UserResponse {
      String email;
      int grade;
      String fullName;
-     String avatarUrl;
      Role role;
      Instant createdAt;
 }
