@@ -31,7 +31,8 @@ public class SecurityConfig {
     private final String [] PUBLIC_ENDPOINTS = {
             "/auth/register",
             "/auth/login",
-            "/auth/refresh"
+            "/auth/refresh",
+            "/auth/google"
     };
     @Value("${jwt.signerKey}")
     protected String SIGNER_KEY ;

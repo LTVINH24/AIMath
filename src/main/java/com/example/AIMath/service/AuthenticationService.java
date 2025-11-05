@@ -1,10 +1,7 @@
 package com.example.AIMath.service;
 
 
-import com.example.AIMath.dto.request.AuthenticationRequest;
-import com.example.AIMath.dto.request.LogoutRequest;
-import com.example.AIMath.dto.request.RefreshRequest;
-import com.example.AIMath.dto.request.UserCreationRequest;
+import com.example.AIMath.dto.request.*;
 
 import com.example.AIMath.dto.response.AuthenticationResponse;
 import com.example.AIMath.entity.RefreshToken;
@@ -15,6 +12,10 @@ import com.example.AIMath.exception.ErrorCode;
 import com.example.AIMath.mapper.UserMapper;
 import com.example.AIMath.repository.RefreshTokenRepository;
 import com.example.AIMath.repository.UserRepository;
+import com.google.api.client.googleapis.auth.oauth2.GoogleIdToken;
+import com.google.api.client.googleapis.auth.oauth2.GoogleIdTokenVerifier;
+import com.google.api.client.googleapis.javanet.GoogleNetHttpTransport;
+import com.google.api.client.json.gson.GsonFactory;
 import com.nimbusds.jose.*;
 import com.nimbusds.jose.crypto.MACSigner;
 import com.nimbusds.jwt.JWTClaimsSet;
@@ -30,6 +31,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.Collections;
 import java.util.Date;
 import java.util.UUID;
 
@@ -50,6 +52,9 @@ public class AuthenticationService {
     @NonFinal
     @Value("${jwt.refreshTokenExpiration}")
     protected long REFRESH_DURATION ;
+    @NonFinal
+    @Value("${google.clientId}")
+    protected String googleClientId ;
     public User createUser(UserCreationRequest request) {
         if (userRepository.existsByEmail(request.getEmail())) {
             throw new AppException(ErrorCode.USER_EXISTS);
@@ -102,6 +107,37 @@ public class AuthenticationService {
                 authenticated(true)
                 .build();
     }
+    public AuthenticationResponse authenticationWithGoogle(GoogleAuthRequest request) {
+        GoogleIdToken.Payload payload = verifyGoogleToken(request);
+        String email = payload.getEmail();
+        String name = (String) payload.get("name");
+        boolean emailVerified = Boolean.TRUE.equals(payload.getEmailVerified());
+        if (!emailVerified) {
+            throw new AppException(ErrorCode.UNAUTHENTICATED);
+        }
+        User user = userRepository.findByEmail(email).orElse(null);
+        if(user == null){
+            user = User.builder()
+                    .email(email)
+                    .password(passwordEncoder.encode(UUID.randomUUID().toString()))
+                    .fullName(name)
+                    .grade(1)
+                    .role(Role.USER)
+                    .build();
+            try {
+                user = userRepository.save(user);
+            } catch (DataIntegrityViolationException e) {
+                user = userRepository.findByEmail(email).orElseThrow(() -> new AppException(ErrorCode.USER_EXISTS));
+            }
+        }
+        var accessToken = generateAccessToken(user);
+        var refreshToken = generateRefreshToken(user);
+        return AuthenticationResponse.builder().
+                accessToken(accessToken).
+                refreshToken(refreshToken).
+                authenticated(true)
+                .build();
+    }
     private String generateAccessToken(User user) {
         JWSHeader header = new JWSHeader.Builder(JWSAlgorithm.HS512)
                 .type(JOSEObjectType.JWT)
@@ -131,5 +167,22 @@ public class AuthenticationService {
                 .build();
         refreshTokenRepository.save(refreshToken);
         return refreshToken.getToken();
+    }
+    private GoogleIdToken.Payload verifyGoogleToken(GoogleAuthRequest request) {
+        try{
+            var transport = GoogleNetHttpTransport.newTrustedTransport();
+            var jsonFactory = GsonFactory.getDefaultInstance();
+            GoogleIdTokenVerifier verifier = new GoogleIdTokenVerifier.Builder(transport, jsonFactory)
+                    .setAudience(Collections.singletonList(googleClientId))
+                    .build();
+            GoogleIdToken idToken = verifier.verify(request.getIdToken());
+            if(idToken == null){
+                throw new AppException(ErrorCode.UNAUTHENTICATED);
+            }
+            return idToken.getPayload();
+        }
+        catch (Exception e){
+            throw new AppException(ErrorCode.UNAUTHENTICATED);
+        }
     }
 }

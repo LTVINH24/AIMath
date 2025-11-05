@@ -1,9 +1,6 @@
 package com.example.AIMath.controller;
-import com.example.AIMath.dto.request.AuthenticationRequest;
-import com.example.AIMath.dto.request.LogoutRequest;
-import com.example.AIMath.dto.request.RefreshRequest;
+import com.example.AIMath.dto.request.*;
 import com.example.AIMath.dto.response.ApiResponse;
-import com.example.AIMath.dto.request.UserCreationRequest;
 
 
 import com.example.AIMath.dto.response.AuthenticationResponse;
@@ -40,7 +37,6 @@ public class AuthenticationController {
     }
     @PostMapping("/logout")
     ApiResponse<Void> logout(@RequestBody @Valid LogoutRequest request){
-        System.out.println("Logout request received: " + request);
         authenticationService.logout(request);
         return ApiResponse.<Void>builder().build();
     }
@@ -48,6 +44,12 @@ public class AuthenticationController {
     ApiResponse<AuthenticationResponse> refresh(@RequestBody @Valid RefreshRequest request){
         return ApiResponse.<AuthenticationResponse>builder()
                 .result(authenticationService.refreshToken(request))
+                .build();
+    }
+    @PostMapping("/google")
+    ApiResponse<AuthenticationResponse> googleAuth(@RequestBody @Valid GoogleAuthRequest request){
+        return ApiResponse.<AuthenticationResponse>builder()
+                .result(authenticationService.authenticationWithGoogle(request))
                 .build();
     }
 }
