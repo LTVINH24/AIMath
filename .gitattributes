@@ -1,5 +1,4 @@
 /mvnw text eol=lf
-*.cmd text eol=crlf
 
 # Force LF for all text files in Linux/WSL
 *.sh text eol=lf
