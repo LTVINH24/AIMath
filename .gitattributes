@@ -8,7 +8,7 @@
 *.yml text eol=lf
 *.md text eol=lf
 *.txt text eol=lf
-*.sdkmanrc text eol=lf
+.sdkmanrc text eol=lf
 
 # Windows batch files keep CRLF
 *.cmd text eol=crlf
