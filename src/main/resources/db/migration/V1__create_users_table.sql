@@ -32,7 +32,7 @@ INSERT INTO users (id, email, password, full_name, grade, role, created_at)
 VALUES (
         gen_random_uuid(),
         'admin01@aimath.com',
-        '$2a$12$ifOSn2XPxMIiiNyC/l7.G.cj1QnoBkfEVMLXZk5xGuwHB2uDXspSO',
+        '$2a$10$hWU3pQWbG4nR9OtU/eBHOO3iAXbiuZ494OCmdBWSzR6u5y5LVGHdG',
         'System Admin 01',
         NULL,
         'ADMIN',
