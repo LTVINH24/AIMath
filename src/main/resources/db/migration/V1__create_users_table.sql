@@ -28,13 +28,23 @@ CREATE INDEX IF NOT EXISTS idx_role ON users(role);
 CREATE INDEX IF NOT EXISTS idx_grade ON users(grade);
 
 -- Insert default admin user (password: Admin@01)
+-- Insert default student user (password: Student@01)
 INSERT INTO users (id, email, password, full_name, grade, role, created_at)
 VALUES (
         gen_random_uuid(),
         'admin01@aimath.com',
         '$2a$10$hWU3pQWbG4nR9OtU/eBHOO3iAXbiuZ494OCmdBWSzR6u5y5LVGHdG',
-        'System Admin 01',
+        'Admin 01',
         NULL,
         'ADMIN',
+        CURRENT_TIMESTAMP
+);
+VALUES (
+        gen_random_uuid(),
+        'student01@aimath.com',
+        '$2a$10$qoSESFiqkDwshVUWWXVGYenrRUn4e2qqmMMInGr2jGwkq7vvZMlP.',
+        'Student 01',
+        1,
+        'USER',
         CURRENT_TIMESTAMP
 );
