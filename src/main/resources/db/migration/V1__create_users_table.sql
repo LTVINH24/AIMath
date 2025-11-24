@@ -2,8 +2,11 @@
 -- Description: Create users table for authentication and user management
 -- Matches entity: com.example.AIMath.modules.user.entity.User
 
+-- Enable pgcrypto for gen_random_uuid()
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+
 CREATE TABLE IF NOT EXISTS users (
-    id VARCHAR(36) PRIMARY KEY,
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
 
     -- Authentication
     email VARCHAR(255) NOT NULL UNIQUE,
@@ -11,28 +14,27 @@ CREATE TABLE IF NOT EXISTS users (
 
     -- Profile
     full_name VARCHAR(255),
-    grade INT NOT NULL,
+    grade INT,
 
     -- Role
     role VARCHAR(20) NOT NULL,
 
     -- Timestamp
-    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
 
-    -- Indexes
-    INDEX idx_email (email),
-    INDEX idx_role (role),
-    INDEX idx_grade (grade)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+-- Indexes
+CREATE INDEX IF NOT EXISTS idx_role ON users(role);
+CREATE INDEX IF NOT EXISTS idx_grade ON users(grade);
 
 -- Insert default admin user (password: Admin@01)
 INSERT INTO users (id, email, password, full_name, grade, role, created_at)
 VALUES (
-        UUID(),
+        gen_random_uuid(),
         'admin01@aimath.com',
         '$2a$12$ifOSn2XPxMIiiNyC/l7.G.cj1QnoBkfEVMLXZk5xGuwHB2uDXspSO',
         'System Admin 01',
-        null,
+        NULL,
         'ADMIN',
         CURRENT_TIMESTAMP
 );

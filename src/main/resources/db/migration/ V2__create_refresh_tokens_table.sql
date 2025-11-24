@@ -3,23 +3,18 @@
 -- Matches entity: com.example.AIMath.modules.authentication.entity.RefreshToken
 
 CREATE TABLE IF NOT EXISTS refresh_tokens (
-    id VARCHAR(36) PRIMARY KEY,
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
 
     -- Token
     token VARCHAR(500) NOT NULL UNIQUE,
 
     -- Expiry
-    expiry_date TIMESTAMP NOT NULL,
+    expiry_date TIMESTAMP WITH TIME ZONE NOT NULL,
 
     -- Foreign key
-    user_id VARCHAR(36) NOT NULL,
+    user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE
+);
 
-    CONSTRAINT fk_refresh_token_user
-    FOREIGN KEY (user_id) REFERENCES users(id)
-    ON DELETE CASCADE,
-
-    -- Indexes
-    INDEX idx_token (token),
-    INDEX idx_user_id (user_id),
-    INDEX idx_expiry_date (expiry_date)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+-- Indexes
+CREATE INDEX IF NOT EXISTS idx_token ON refresh_tokens(token);
+CREATE INDEX IF NOT EXISTS idx_expiry_date ON refresh_tokens(expiry_date);

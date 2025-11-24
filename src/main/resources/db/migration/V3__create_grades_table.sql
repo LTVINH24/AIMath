@@ -2,11 +2,11 @@
 -- Description: Create grades table for managing school grades (Lớp học)
 
 CREATE TABLE IF NOT EXISTS grades (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    id BIGSERIAL PRIMARY KEY,
 
     -- Basic info
-    name VARCHAR(50) NOT NULL,  -- "Lớp 1", "Lớp 2", "Lớp 3"
-    code VARCHAR(20) UNIQUE,    -- "GRADE_1", "GRADE_2", "GRADE_3"
+    name VARCHAR(50) NOT NULL,
+    code VARCHAR(20) UNIQUE,
     description TEXT,
 
     -- Display & Status
@@ -15,18 +15,33 @@ CREATE TABLE IF NOT EXISTS grades (
 
     -- Metadata
     icon_url VARCHAR(500),
-    color_code VARCHAR(10),  -- For UI theming: "#FF5733"
+    color_code VARCHAR(10),
 
--- Timestamps
-    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    -- Timestamps
+    created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
 
-    -- Indexes
-    INDEX idx_code (code),
-    INDEX idx_display_order (display_order),
-    INDEX idx_is_active (is_active)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+-- Indexes
+CREATE INDEX IF NOT EXISTS idx_code ON grades(code);
+CREATE INDEX IF NOT EXISTS idx_display_order ON grades(display_order);
+CREATE INDEX IF NOT EXISTS idx_is_active ON grades(is_active);
 
--- Insert sample data
-INSERT INTO grades (name, code, description, display_order) VALUES
-('Lớp 1', 'GRADE_1', 'Chương trình Toán lớp 1', 1);
+-- Sample data
+INSERT INTO grades (name, code, description, display_order)
+VALUES ('Lớp 1', 'GRADE_1', 'Chương trình Toán lớp 1', 1);
+
+-- Trigger function for auto updating updated_at
+CREATE OR REPLACE FUNCTION update_grades_updated_at()
+RETURNS TRIGGER AS $$
+BEGIN
+    NEW.updated_at = CURRENT_TIMESTAMP;
+RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Trigger
+CREATE TRIGGER trg_update_grades_updated_at
+    BEFORE UPDATE ON grades
+    FOR EACH ROW
+    EXECUTE FUNCTION update_grades_updated_at();
