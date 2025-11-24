@@ -1,4 +1,4 @@
--- Migration: V2__create_refresh_tokens_table.sql
+-- Migration:V2__create_refresh_tokens_table.sql
 -- Description: Create refresh_tokens table for JWT token management
 -- Matches entity: com.example.AIMath.modules.authentication.entity.RefreshToken
 
