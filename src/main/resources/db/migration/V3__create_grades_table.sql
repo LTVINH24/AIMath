@@ -6,11 +6,11 @@ CREATE TABLE IF NOT EXISTS grades (
 
     -- Basic info
     name VARCHAR(50) NOT NULL,
-    code VARCHAR(20) UNIQUE,
+    code VARCHAR(20) NOT NULL UNIQUE,
     description TEXT,
 
     -- Display & Status
-    display_order INT NOT NULL DEFAULT 0,
+    display_order INT NOT NULL DEFAULT 0 CHECK (display_order >= 0),
     is_active BOOLEAN NOT NULL DEFAULT TRUE,
 
     -- Metadata
