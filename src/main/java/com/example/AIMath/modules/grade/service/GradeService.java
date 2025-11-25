@@ -8,12 +8,14 @@ import com.example.AIMath.modules.grade.mapper.GradeMapper;
 import com.example.AIMath.modules.grade.repository.GradeRepository;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
 @RequiredArgsConstructor
+@PreAuthorize("hasRole('ADMIN')")
 public class GradeService {
 
     private final GradeRepository gradeRepository;

@@ -6,11 +6,13 @@ import com.example.AIMath.modules.grade.dto.response.GradeResponse;
 import com.example.AIMath.modules.grade.service.GradeService;
 import com.example.AIMath.shared.dto.ApiResponse;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/admin/grades")
 @RequiredArgsConstructor
+@PreAuthorize("hasRole('ADMIN')")
 public class AdminGradeController {
 
     private final GradeService gradeService;
