@@ -55,12 +55,29 @@ public class GradeService {
         Grade grade = gradeRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Grade not found"));
 
-        grade.setName(request.getName());
-        grade.setDescription(request.getDescription());
-        grade.setDisplayOrder(request.getDisplayOrder());
-        grade.setIsActive(request.getIsActive());
-        grade.setIconUrl(request.getIconUrl());
-        grade.setColorCode(request.getColorCode());
+        if (request.getName() != null) {
+            grade.setName(request.getName());
+        }
+
+        if (request.getDescription() != null) {
+            grade.setDescription(request.getDescription());
+        }
+
+        if (request.getDisplayOrder() != null) {
+            grade.setDisplayOrder(request.getDisplayOrder());
+        }
+
+        if (request.getIsActive() != null) {
+            grade.setIsActive(request.getIsActive());
+        }
+
+        if (request.getIconUrl() != null) {
+            grade.setIconUrl(request.getIconUrl());
+        }
+
+        if (request.getColorCode() != null) {
+            grade.setColorCode(request.getColorCode());
+        }
 
         return gradeMapper.toResponse(gradeRepository.save(grade));
     }

@@ -19,7 +19,7 @@ public class AdminGradeController {
         return gradeService.createGrade(request);
     }
 
-    @PutMapping("/{id}")
+    @PatchMapping("/{id}")
     public GradeResponse update(@PathVariable Long id,
                                 @RequestBody GradeUpdateRequest request) {
         return gradeService.updateGrade(id, request);
