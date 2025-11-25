@@ -36,14 +36,14 @@ VALUES
     'admin01@aimath.com',
     '$2a$10$hWU3pQWbG4nR9OtU/eBHOO3iAXbiuZ494OCmdBWSzR6u5y5LVGHdG',
     'Admin 01',
-    NULL,
+    0,
     'ADMIN',
     CURRENT_TIMESTAMP
 ),
 (
     gen_random_uuid(),
     'student01@aimath.com',
-    '$2a$10$qoSESFiqkDwshVUWWXVGYenrRUn4e2qqmMMInGr2jGwkq7vvZMlP.',
+    '$2a$10$JssRZUKGbt20WKYeTNZs8uaJOfp/R/hEqLj21EDa1GNUOqXPxkh0m',
     'Student 01',
     1,
     'USER',
