@@ -146,7 +146,7 @@ public class AuthenticationService {
                 .type(JOSEObjectType.JWT)
                 .build();
         JWTClaimsSet jwtClaimsSet = new JWTClaimsSet.Builder()
-                .subject(user.getId())
+                .subject(user.getId().toString())
                 .issuer("com.example.AIMath")
                 .issueTime(new Date())
                 .expirationTime(new Date(Instant.now().plus(ACCESS_DURATION, ChronoUnit.SECONDS).toEpochMilli()))

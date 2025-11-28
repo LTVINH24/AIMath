@@ -7,6 +7,7 @@ import lombok.experimental.FieldDefaults;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.Instant;
+import java.util.UUID;
 
 @Data
 @Builder
@@ -19,19 +20,25 @@ public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     @Column(name = "id")
-    String id;
+    UUID id;
+
     @Column(name = "email",nullable = false, unique = true)
     String email;
-    @Column(name = "password",nullable = false)
+
+    @Column(name = "password", nullable = false)
     String password;
-    @Column(name="grade",nullable = false)
+
+    @Column(name="grade", nullable = false)
     int grade;
+
     @Column(name="full_name")
     String fullName;
-    @Column(name="role",nullable = false)
+
+    @Column(name="role", nullable = false)
     @Enumerated(EnumType.STRING)
     Role role;
+
     @CreationTimestamp
-    @Column(name = "created_at",nullable = false, updatable = false)
+    @Column(name = "created_at", nullable = false, updatable = false)
     Instant createdAt;
 }
