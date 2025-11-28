@@ -1,22 +1,18 @@
 package com.example.AIMath.modules.grade.mapper;
 
+import com.example.AIMath.modules.grade.dto.request.GradeCreateRequest;
+import com.example.AIMath.modules.grade.dto.request.GradeUpdateRequest;
 import com.example.AIMath.modules.grade.dto.response.GradeResponse;
 import com.example.AIMath.modules.grade.entity.Grade;
-import org.springframework.stereotype.Component;
+import org.mapstruct.Mapper;
+import org.mapstruct.MappingTarget;
 
-@Component
-public class GradeMapper {
+@Mapper(componentModel = "spring")
+public interface GradeMapper {
 
-    public GradeResponse toResponse(Grade grade) {
-        return GradeResponse.builder()
-                .id(grade.getId())
-                .name(grade.getName())
-                .code(grade.getCode())
-                .description(grade.getDescription())
-                .displayOrder(grade.getDisplayOrder())
-                .isActive(grade.getIsActive())
-                .iconUrl(grade.getIconUrl())
-                .colorCode(grade.getColorCode())
-                .build();
-    }
+    GradeResponse toResponse(Grade grade);
+
+    Grade toEntity(GradeCreateRequest request);
+
+    void updateEntityFromRequest(GradeUpdateRequest request, @MappingTarget Grade grade);
 }

@@ -15,7 +15,6 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-@PreAuthorize("hasRole('ADMIN')")
 public class GradeService {
 
     private final GradeRepository gradeRepository;
@@ -29,10 +28,10 @@ public class GradeService {
     }
 
     public GradeResponse getGrade(Long id) {
-        return gradeMapper.toResponse(
-                gradeRepository.findById(id)
-                        .orElseThrow(() -> new EntityNotFoundException("Grade not found"))
-        );
+            Grade grade = gradeRepository.findById(id)
+                        .orElseThrow(() -> new EntityNotFoundException("Grade not found"));
+
+        return gradeMapper.toResponse(grade);
     }
 
     public GradeResponse createGrade(GradeCreateRequest request) {
@@ -40,15 +39,7 @@ public class GradeService {
             throw new IllegalArgumentException("Grade code already exists");
         }
 
-        Grade grade = Grade.builder()
-                .name(request.getName())
-                .code(request.getCode())
-                .description(request.getDescription())
-                .displayOrder(request.getDisplayOrder())
-                .isActive(request.getIsActive())
-                .iconUrl(request.getIconUrl())
-                .colorCode(request.getColorCode())
-                .build();
+        Grade grade = gradeMapper.toEntity(request);
 
         return gradeMapper.toResponse(gradeRepository.save(grade));
     }
@@ -57,29 +48,7 @@ public class GradeService {
         Grade grade = gradeRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Grade not found"));
 
-        if (request.getName() != null) {
-            grade.setName(request.getName());
-        }
-
-        if (request.getDescription() != null) {
-            grade.setDescription(request.getDescription());
-        }
-
-        if (request.getDisplayOrder() != null) {
-            grade.setDisplayOrder(request.getDisplayOrder());
-        }
-
-        if (request.getIsActive() != null) {
-            grade.setIsActive(request.getIsActive());
-        }
-
-        if (request.getIconUrl() != null) {
-            grade.setIconUrl(request.getIconUrl());
-        }
-
-        if (request.getColorCode() != null) {
-            grade.setColorCode(request.getColorCode());
-        }
+        gradeMapper.updateEntityFromRequest(request, grade);
 
         return gradeMapper.toResponse(gradeRepository.save(grade));
     }
