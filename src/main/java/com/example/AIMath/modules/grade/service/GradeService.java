@@ -34,9 +34,7 @@ public class GradeService {
     }
 
     public GradeResponse createGrade(GradeCreationRequest request) {
-        if (gradeRepository.existsByCode(request.getCode())) {
-            throw new IllegalArgumentException("Grade code already exists");
-        }
+
 
         Grade grade = gradeMapper.toEntity(request);
 

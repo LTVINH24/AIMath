@@ -8,10 +8,8 @@ import lombok.Data;
 public class GradeResponse {
     private Long id;
     private String name;
-    private String code;
     private String description;
     private Integer displayOrder;
     private Boolean isActive;
     private String iconUrl;
-    private String colorCode;
 }

@@ -9,7 +9,6 @@ CREATE TABLE IF NOT EXISTS chapters (
 
     -- Basic info
     name VARCHAR(255) NOT NULL,
-    code VARCHAR(50),
     description TEXT,
 
     -- Display & Status
@@ -32,7 +31,6 @@ CREATE TABLE IF NOT EXISTS chapters (
 
 -- Indexes
 CREATE INDEX idx_chapters_grade_id ON chapters (grade_id);
-CREATE INDEX idx_chapters_code ON chapters (code);
 CREATE INDEX idx_chapters_display_order ON chapters (display_order);
 CREATE INDEX idx_chapters_is_active ON chapters (is_active);
 
@@ -51,7 +49,7 @@ CREATE TRIGGER trg_chapters_updated_at
 EXECUTE FUNCTION update_updated_at_column();
 
 -- Insert sample data for Grade 1
-INSERT INTO chapters (grade_id, name, code, description, display_order) VALUES
-(1, 'Chương 1: Làm quen với các số', 'G1_C1', 'Nhận biết số, đếm số từ 1 đến 10', 1),
-(1, 'Chương 2: Phép cộng', 'G1_C2', 'Giới thiệu phép cộng cơ bản trong phạm vi 10', 2),
-(1, 'Chương 3: Phép trừ', 'G1_C3', 'Giới thiệu phép trừ cơ bản trong phạm vi 10', 3);
+INSERT INTO chapters (grade_id, name, description, display_order) VALUES
+(1, 'Chương 1: Làm quen với các số', 'Nhận biết số, đếm số từ 1 đến 10', 1),
+(1, 'Chương 2: Phép cộng', 'Giới thiệu phép cộng cơ bản trong phạm vi 10', 2),
+(1, 'Chương 3: Phép trừ', 'Giới thiệu phép trừ cơ bản trong phạm vi 10', 3);

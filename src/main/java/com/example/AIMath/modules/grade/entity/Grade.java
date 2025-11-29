@@ -21,9 +21,6 @@ public class Grade {
     @Column(name = "name", nullable = false)
     private String name;
 
-    @Column(name = "code", nullable = false, unique = true)
-    private String code;
-
     @Column(name = "description", columnDefinition = "TEXT")
     private String description;
 
@@ -36,9 +33,6 @@ public class Grade {
 
     @Column(name = "icon_url")
     private String iconUrl;
-
-    @Column(name = "color_code")
-    private String colorCode;
 
     @CreationTimestamp
     @Column(name="created_at", nullable = false,  updatable = false)

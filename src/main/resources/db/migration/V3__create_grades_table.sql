@@ -6,7 +6,6 @@ CREATE TABLE IF NOT EXISTS grades (
 
     -- Basic info
     name VARCHAR(50) NOT NULL,
-    code VARCHAR(20) NOT NULL UNIQUE,
     description TEXT,
 
     -- Display & Status
@@ -15,21 +14,18 @@ CREATE TABLE IF NOT EXISTS grades (
 
     -- Metadata
     icon_url VARCHAR(500),
-    color_code VARCHAR(10),
-
     -- Timestamps
     created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 -- Indexes
-CREATE INDEX IF NOT EXISTS idx_code ON grades(code);
 CREATE INDEX IF NOT EXISTS idx_display_order ON grades(display_order);
 CREATE INDEX IF NOT EXISTS idx_is_active ON grades(is_active);
 
 -- Sample data
-INSERT INTO grades (name, code, description, display_order)
-VALUES ('Lớp 1', 'GRADE_1', 'Chương trình Toán lớp 1', 1);
+INSERT INTO grades (name, description, display_order)
+VALUES ('Lớp 1', 'Chương trình Toán lớp 1', 1);
 
 -- Trigger function for auto updating updated_at
 CREATE OR REPLACE FUNCTION update_grades_updated_at()
