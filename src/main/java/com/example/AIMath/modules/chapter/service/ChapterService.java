@@ -68,7 +68,8 @@ public class ChapterService {
     }
 
     public void delete(Long id) {
-        chapterRepo.deleteById(id);
+        Chapter chapter = getChapterOrThrow(id);
+        chapterRepo.delete(chapter);
     }
 
     public ChapterResponse reorder(Long id, Integer newOrder) {
