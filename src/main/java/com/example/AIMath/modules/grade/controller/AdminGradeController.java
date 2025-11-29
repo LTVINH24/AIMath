@@ -19,7 +19,6 @@ public class AdminGradeController {
 
     @PostMapping
     public ApiResponse<GradeResponse> create(@RequestBody GradeCreationRequest request) {
-        System.out.println(request);
         return ApiResponse.<GradeResponse>builder()
                 .message("Grade created successfully")
                 .result(gradeService.createGrade(request))

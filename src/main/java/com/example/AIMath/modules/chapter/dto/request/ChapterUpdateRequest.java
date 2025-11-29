@@ -5,10 +5,8 @@ import java.math.BigDecimal;
 
 @Data
 public class ChapterUpdateRequest {
-
     Long gradeId;
     String name;
-    String code;
     String description;
     Integer displayOrder;
     Boolean isActive;

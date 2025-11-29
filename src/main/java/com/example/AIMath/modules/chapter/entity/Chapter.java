@@ -31,9 +31,6 @@ public class Chapter {
     @Column(name = "name", nullable = false)
     String name;
 
-    @Column(name = "code", nullable = false, unique = true)
-    String code;
-
     @Column(columnDefinition = "TEXT")
     String description;
 

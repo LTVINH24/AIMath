@@ -34,7 +34,7 @@ VALUES
 (
     gen_random_uuid(),
     'admin01@aimath.com',
-    '$2a$10$hWU3pQWbG4nR9OtU/eBHOO3iAXbiuZ494OCmdBWSzR6u5y5LVGHdG',
+    '$2a$10$JssRZUKGbt20WKYeTNZs8uaJOfp/R/hEqLj21EDa1GNUOqXPxkh0m',
     'Admin 01',
     0,
     'ADMIN',
@@ -43,7 +43,7 @@ VALUES
 (
     gen_random_uuid(),
     'student01@aimath.com',
-    '$2a$10$JssRZUKGbt20WKYeTNZs8uaJOfp/R/hEqLj21EDa1GNUOqXPxkh0m',
+    '$2a$12$lhSym3C0jFwfi4twFpTehOhDfSUTRZtodyYDtn9eeNcoSQYUQjPbe',
     'Student 01',
     1,
     'USER',

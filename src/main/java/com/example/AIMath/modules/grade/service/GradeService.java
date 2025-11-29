@@ -6,6 +6,8 @@ import com.example.AIMath.modules.grade.dto.response.GradeResponse;
 import com.example.AIMath.modules.grade.entity.Grade;
 import com.example.AIMath.modules.grade.mapper.GradeMapper;
 import com.example.AIMath.modules.grade.repository.GradeRepository;
+import com.example.AIMath.shared.exception.AppException;
+import com.example.AIMath.shared.exception.ErrorCode;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -28,8 +30,7 @@ public class GradeService {
 
     public GradeResponse getGrade(Long id) {
             Grade grade = gradeRepository.findById(id)
-                        .orElseThrow(() -> new EntityNotFoundException("Grade not found"));
-
+                        .orElseThrow(() -> new AppException(ErrorCode.ERROR_FIND_RESOURCE));
         return gradeMapper.toResponse(grade);
     }
 
@@ -43,7 +44,7 @@ public class GradeService {
 
     public GradeResponse updateGrade(Long id, GradeUpdateRequest request) {
         Grade grade = gradeRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Grade not found"));
+                .orElseThrow(() -> new AppException(ErrorCode.RESOURCE_NOT_FOUND));
 
         gradeMapper.updateEntityFromRequest(request, grade);
 
@@ -52,7 +53,7 @@ public class GradeService {
 
     public void deleteGrade(Long id) {
         if (!gradeRepository.existsById(id)) {
-            throw new EntityNotFoundException("Grade not found");
+            throw new AppException(ErrorCode.RESOURCE_NOT_FOUND);
         }
         gradeRepository.deleteById(id);
     }
