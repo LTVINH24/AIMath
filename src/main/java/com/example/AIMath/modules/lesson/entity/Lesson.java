@@ -29,6 +29,10 @@ public class Lesson {
     @Column(name = "display_order")
     Integer displayOrder;
 
+    @Column(name = "thumbnail_url")
+    String thumbnailUrl;
+
+
     @Builder.Default
     @Column(name = "is_active", nullable = false)
     Boolean isActive = true;

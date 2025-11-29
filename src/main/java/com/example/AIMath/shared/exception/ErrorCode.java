@@ -18,7 +18,8 @@ public enum ErrorCode {
     INVALID_GRADE(1009, "Grade must be between 1 and 5",HttpStatus.BAD_REQUEST),
     INVALID_OLD_PASSWORD(1010, "Old password is incorrect",HttpStatus.BAD_REQUEST),
     ERROR_FIND_RESOURCE(1011, "There was an error accessing the resource",HttpStatus.INTERNAL_SERVER_ERROR),
-    RESOURCE_NOT_FOUND(1012, "Resource not found",HttpStatus.INTERNAL_SERVER_ERROR)
+    RESOURCE_NOT_FOUND(1012, "Resource not found",HttpStatus.INTERNAL_SERVER_ERROR),
+    FIELD_CANNOT_BE_EMPTY(1013, "Field cannot be empty",HttpStatus.BAD_REQUEST)
 
             ;
     private int code;

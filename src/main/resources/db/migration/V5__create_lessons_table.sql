@@ -15,6 +15,9 @@ CREATE TABLE IF NOT EXISTS lessons (
     display_order INT NOT NULL DEFAULT 0,
     is_active BOOLEAN NOT NULL DEFAULT TRUE,
 
+    -- Metadata
+    thumbnail_url VARCHAR(500),
+
     -- Timestamps
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
