@@ -12,7 +12,6 @@ public class ChapterResponse {
     Long id;
     Long gradeId;
     String name;
-    String code;
     String description;
     Integer displayOrder;
     Boolean isActive;

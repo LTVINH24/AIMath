@@ -1,6 +1,7 @@
 package com.example.AIMath.modules.chapter.entity;
 
 import com.example.AIMath.modules.grade.entity.Grade;
+import com.example.AIMath.modules.lesson.entity.Lesson;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -9,6 +10,7 @@ import org.hibernate.annotations.UpdateTimestamp;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.List;
 
 @Data
 @Builder
@@ -46,6 +48,8 @@ public class Chapter {
     @Column(name = "estimated_hours")
     BigDecimal estimatedHours;
 
+    @OneToMany(mappedBy = "chapter", cascade = CascadeType.ALL, orphanRemoval = true)
+    List<Lesson> lessons;
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
     Instant createdAt;

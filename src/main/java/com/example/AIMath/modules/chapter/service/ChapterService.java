@@ -8,6 +8,8 @@ import com.example.AIMath.modules.chapter.mapper.ChapterMapper;
 import com.example.AIMath.modules.chapter.repository.ChapterRepository;
 import com.example.AIMath.modules.grade.entity.Grade;
 import com.example.AIMath.modules.grade.repository.GradeRepository;
+import com.example.AIMath.shared.exception.AppException;
+import com.example.AIMath.shared.exception.ErrorCode;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -81,11 +83,11 @@ public class ChapterService {
     // Helpers functions
     private Grade getGradeOrThrow(Long gradeId) {
         return gradeRepo.findById(gradeId)
-                .orElseThrow(() -> new RuntimeException("Grade not found"));
+                .orElseThrow(() -> new AppException(ErrorCode.RESOURCE_NOT_FOUND));
     }
 
     private Chapter getChapterOrThrow(Long chapterId) {
         return chapterRepo.findById(chapterId)
-                .orElseThrow(() -> new RuntimeException("Chapter not found"));
+                .orElseThrow(() -> new AppException(ErrorCode.RESOURCE_NOT_FOUND));
     }
 }
