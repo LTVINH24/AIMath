@@ -17,22 +17,15 @@ public class GradeController {
 
     @GetMapping
     public ApiResponse<List<GradeResponse>> getAllGrades() {
-        List<GradeResponse> grades = gradeService.getAllGrades();
         return ApiResponse.<List<GradeResponse>>builder()
-                .code(1000)
-                .message("Success")
-                .result(grades)
+                .result(gradeService.getAllGrades())
                 .build();
     }
 
     @GetMapping("/{id}")
     public ApiResponse<GradeResponse> getGrade(@PathVariable Long id) {
-        GradeResponse grade = gradeService.getGrade(id);
         return ApiResponse.<GradeResponse>builder()
-                .code(1000)
-                .message("Success")
-                .result(grade)
+                .result(gradeService.getGrade(id))
                 .build();
     }
-
 }

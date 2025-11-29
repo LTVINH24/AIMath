@@ -3,7 +3,7 @@ package com.example.AIMath.modules.grade.dto.request;
 import lombok.Data;
 
 @Data
-public class GradeCreateRequest {
+public class GradeCreationRequest {
     private String name;
     private String code;
     private String description;
