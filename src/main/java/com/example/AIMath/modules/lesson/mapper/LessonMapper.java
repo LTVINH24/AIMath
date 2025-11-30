@@ -15,6 +15,7 @@ public interface LessonMapper {
 
     @Mapping(target = "chapter", ignore = true) // service automatically set grade
     Lesson toLessonEntity(LessonCreationRequest request);
+    @Mapping(target = "chapterId", source = "chapter.id")
     LessonResponse toLessonResponse(Lesson lesson);
 
     @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)

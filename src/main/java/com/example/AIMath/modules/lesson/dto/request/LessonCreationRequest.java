@@ -1,6 +1,7 @@
 package com.example.AIMath.modules.lesson.dto.request;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 
@@ -10,12 +11,12 @@ import lombok.experimental.FieldDefaults;
 @Builder
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class LessonCreationRequest {
-    @NotBlank(message = "FIELD_CANNOT_BE_EMPTY")
+    @NotNull(message = "FIELD_CANNOT_BE_EMPTY")
     Long chapterId;
     @NotBlank(message = "FIELD_CANNOT_BE_EMPTY")
     String name;
     String description;
-    @NotBlank(message = "FIELD_CANNOT_BE_EMPTY")
+    @NotNull(message = "FIELD_CANNOT_BE_EMPTY")
     Integer displayOrder;
     Boolean isActive;
     String thumbnailUrl;

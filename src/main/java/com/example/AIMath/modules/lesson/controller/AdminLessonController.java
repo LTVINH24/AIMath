@@ -7,6 +7,7 @@ import com.example.AIMath.modules.lesson.service.LessonService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -17,8 +18,9 @@ import org.springframework.web.bind.annotation.RestController;
 @FieldDefaults(level = lombok.AccessLevel.PRIVATE, makeFinal = true)
 public class AdminLessonController {
     LessonService lessonService;
-
+    @PostMapping
     LessonResponse createLesson(@RequestBody @Valid LessonCreationRequest request) {
+        System.out.println(request.toString());
         return lessonService.createLesson(request);
     }
 }

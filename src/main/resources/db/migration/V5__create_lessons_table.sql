@@ -29,9 +29,9 @@ CREATE TABLE IF NOT EXISTS lessons (
 );
 
 -- Indexes
-CREATE INDEX idx_lessons_chapter_id ON chapters (chapter_id);
-CREATE INDEX idx_lessons_display_order ON chapters (display_order);
-CREATE INDEX idx_lessons_is_active ON chapters (is_active);
+CREATE INDEX idx_lessons_chapter_id ON lessons (chapter_id);
+CREATE INDEX idx_lessons_display_order ON lessons (display_order);
+CREATE INDEX idx_lessons_is_active ON lessons (is_active);
 
 -- Trigger: auto-update updated_at
 CREATE OR REPLACE FUNCTION update_updated_at_column()
@@ -42,11 +42,11 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
-CREATE TRIGGER trg_chapters_updated_at
-    BEFORE UPDATE ON chapters
+CREATE TRIGGER trg_lessons_updated_at
+    BEFORE UPDATE ON lessons
     FOR EACH ROW
 EXECUTE FUNCTION update_updated_at_column();
 
 -- Insert sample data for Grade 1
-INSERT INTO chapters (chapter_id, name, description, display_order) VALUES
-(1, 'Bài 1: Làm quen với các số', 'Nhận biết số, đếm số từ 1 đến 10', 1)
+INSERT INTO lessons (chapter_id, name, description, display_order) VALUES
+(1, 'Bài 1: Làm quen với các số', 'Nhận biết số, đếm số từ 1 đến 10', 1);
