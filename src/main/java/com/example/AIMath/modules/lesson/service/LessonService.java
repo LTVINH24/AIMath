@@ -18,6 +18,8 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -43,6 +45,12 @@ public class LessonService {
     public void deleteLesson(Long id){
         Lesson lesson = getLessonOrThrow(id);
         lessonRepository.delete(lesson);
+    }
+    public List<LessonResponse> getLessonsByChapterId(Long chapterId){
+        return lessonRepository.findByChapterIdOrderByDisplayOrderAsc(chapterId)
+                .stream()
+                .map(lessonMapper::toLessonResponse)
+                .toList();
     }
     private Chapter getChapterOrThrow(Long id){
         return chapterRepository.findById(id)
