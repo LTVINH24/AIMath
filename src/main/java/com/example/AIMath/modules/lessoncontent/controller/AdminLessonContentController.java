@@ -2,9 +2,9 @@ package com.example.AIMath.modules.lessoncontent.controller;
 
 
 import com.example.AIMath.modules.lessoncontent.dto.request.LessonContentCreationRequest;
-import com.example.AIMath.modules.lessoncontent.dto.request.LessonUpdateRequest;
+import com.example.AIMath.modules.lessoncontent.dto.request.LessonContentUpdateRequest;
 import com.example.AIMath.modules.lessoncontent.dto.response.LessonContentResponse;
-import com.example.AIMath.modules.lessoncontent.service.LessonService;
+import com.example.AIMath.modules.lessoncontent.service.LessonContentService;
 import com.example.AIMath.shared.dto.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -18,22 +18,22 @@ import org.springframework.web.bind.annotation.*;
 @FieldDefaults(level = lombok.AccessLevel.PRIVATE, makeFinal = true)
 @PreAuthorize("hasRole('ADMIN')")
 public class AdminLessonContentController {
-    LessonService lessonService;
+    LessonContentService lessonContentService;
     @PostMapping
-    ApiResponse<LessonContentResponse> createLesson(@RequestBody @Valid LessonContentCreationRequest request) {
+    ApiResponse<LessonContentResponse> createLessonContent(@RequestBody @Valid LessonContentCreationRequest request) {
         return ApiResponse.<LessonContentResponse>builder()
-                .result(lessonService.createLesson(request))
+                .result(lessonContentService.createLesson(request))
                 .build();
     }
     @PutMapping
-    ApiResponse<LessonContentResponse> updateLesson(@RequestBody @Valid LessonUpdateRequest request) {
+    ApiResponse<LessonContentResponse> updateLesson(@RequestBody @Valid LessonContentUpdateRequest request) {
         return ApiResponse.<LessonContentResponse>builder()
-                .result(lessonService.updateLesson(request))
+                .result(lessonContentService.updateLesson(request))
                 .build();
     }
     @DeleteMapping("/{id}")
     ApiResponse<Void> deleteLesson(@PathVariable Long id) {
-        lessonService.deleteLesson(id);
+        lessonContentService.deleteLesson(id);
         return ApiResponse.<Void>builder()
                 .message("Lesson deleted successfully")
                 .build();

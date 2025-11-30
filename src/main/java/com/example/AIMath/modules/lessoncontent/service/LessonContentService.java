@@ -1,9 +1,10 @@
 package com.example.AIMath.modules.lessoncontent.service;
 
 import com.example.AIMath.modules.chapter.entity.Chapter;
-import com.example.AIMath.modules.chapter.repository.ChapterRepository;
+import com.example.AIMath.modules.lesson.entity.Lesson;
+import com.example.AIMath.modules.lesson.repository.LessonRepository;
 import com.example.AIMath.modules.lessoncontent.dto.request.LessonContentCreationRequest;
-import com.example.AIMath.modules.lessoncontent.dto.request.LessonUpdateRequest;
+import com.example.AIMath.modules.lessoncontent.dto.request.LessonContentUpdateRequest;
 import com.example.AIMath.modules.lessoncontent.dto.response.LessonContentResponse;
 import com.example.AIMath.modules.lessoncontent.entity.LessonContent;
 import com.example.AIMath.modules.lessoncontent.mapper.LessonContentMapper;
@@ -21,18 +22,19 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class LessonService {
+public class LessonContentService {
     LessonContentRepository lessonContentRepository;
     LessonContentMapper lessonContentMapper;
-    ChapterRepository chapterRepository;
-    public LessonContentResponse createLesson(LessonContentCreationRequest request){
-        LessonContent lessonContent = lessonContentMapper.toLessonEntity(request);
-        Chapter chapter = getChapterOrThrow(request.getChapterId());
-        lessonContent.setChapter(chapter);
+    LessonRepository lessonRepository;
+    public LessonContentResponse createLessonContent(LessonContentCreationRequest request){
+        LessonContent lessonContent = lessonContentMapper.toLessonContentEntity(request);
+        Lesson lesson = getLessonOrThrow(request.getLessonId());
+        lessonContent.setLesson(lesson);
         return lessonContentMapper.toLessonResponse(lessonContentRepository.save(lessonContent));
     }
+
     @Transactional
-    public LessonContentResponse updateLesson(LessonUpdateRequest request){
+    public LessonContentResponse updateLesson(LessonContentUpdateRequest request){
         LessonContent lessonContent = getLessonOrThrow(request.getId());
         lessonContentMapper.updateLesson(lessonContent, request);
         Chapter chapter = getChapterOrThrow(request.getChapterId());
@@ -54,11 +56,12 @@ public class LessonService {
         LessonContent lessonContent = getLessonOrThrow(id);
         return lessonContentMapper.toLessonResponse(lessonContent);
     }
-    private Chapter getChapterOrThrow(Long id){
-        return chapterRepository.findById(id)
+
+    private Lesson getLessonOrThrow(Long id){
+        return lessonRepository.findById(id)
                 .orElseThrow(()->new AppException(ErrorCode.RESOURCE_NOT_FOUND));
     }
-    private LessonContent getLessonOrThrow(Long id){
+    private LessonContent getLessonContentOrThrow(Long id){
         return lessonContentRepository.findById(id)
                 .orElseThrow(()->new AppException(ErrorCode.RESOURCE_NOT_FOUND));
     }

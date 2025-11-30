@@ -1,7 +1,7 @@
 package com.example.AIMath.modules.lessoncontent.controller;
 
 import com.example.AIMath.modules.lessoncontent.dto.response.LessonContentResponse;
-import com.example.AIMath.modules.lessoncontent.service.LessonService;
+import com.example.AIMath.modules.lessoncontent.service.LessonContentService;
 import com.example.AIMath.shared.dto.ApiResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -17,17 +17,17 @@ import java.util.List;
 @RequiredArgsConstructor
 @FieldDefaults(level = lombok.AccessLevel.PRIVATE, makeFinal = true)
 public class LessonController {
-    LessonService lessonService;
+    LessonContentService lessonContentService;
     @GetMapping("/chapters/{chapterId}/lessons")
     ApiResponse<List<LessonContentResponse>> getLessonsByChapterId(@PathVariable Long chapterId) {
         return ApiResponse.<List<LessonContentResponse>>builder()
-                .result(lessonService.getLessonsByChapterId(chapterId))
+                .result(lessonContentService.getLessonsByChapterId(chapterId))
                 .build();
     }
     @GetMapping("/lessons/{id}")
     ApiResponse<LessonContentResponse> getLessonById(@PathVariable Long id) {
         return ApiResponse.<LessonContentResponse>builder()
-                .result(lessonService.getLessonById(id))
+                .result(lessonContentService.getLessonById(id))
                 .build();
     }
 }

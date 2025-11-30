@@ -10,7 +10,7 @@ import lombok.experimental.FieldDefaults;
 @AllArgsConstructor
 @Builder
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class LessonUpdateRequest {
+public class LessonContentUpdateRequest {
     @NotNull(message = "FIELD_CANNOT_BE_EMPTY")
     Long id;
     @NotNull(message = "FIELD_CANNOT_BE_EMPTY")
