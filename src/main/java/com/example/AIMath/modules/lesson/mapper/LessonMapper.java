@@ -2,6 +2,7 @@ package com.example.AIMath.modules.lesson.mapper;
 
 import com.example.AIMath.modules.lesson.dto.request.LessonCreationRequest;
 import com.example.AIMath.modules.lesson.dto.request.LessonUpdateRequest;
+import com.example.AIMath.modules.lesson.dto.response.LessonDetailResponse;
 import com.example.AIMath.modules.lesson.dto.response.LessonResponse;
 import com.example.AIMath.modules.lesson.entity.Lesson;
 import com.example.AIMath.modules.user.dto.request.UserCreationRequest;
@@ -17,6 +18,9 @@ public interface LessonMapper {
     Lesson toLessonEntity(LessonCreationRequest request);
     @Mapping(target = "chapterId", source = "chapter.id")
     LessonResponse toLessonResponse(Lesson lesson);
+
+    @Mapping(target = "chapterId", source = "chapter.id")
+    LessonDetailResponse toLessonDetailResponse(Lesson lesson);
 
     @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
     @Mapping(target = "id", ignore = true) // update in service if needed

@@ -2,11 +2,15 @@ package com.example.AIMath.modules.lesson.entity;
 
 import com.example.AIMath.modules.chapter.entity.Chapter;
 import com.example.AIMath.modules.grade.entity.Grade;
+import com.example.AIMath.modules.lessoncontent.entity.LessonContent;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
+
+import java.time.Instant;
+import java.util.List;
 
 @Entity
 @Data
@@ -42,11 +46,13 @@ public class Lesson {
     @JoinColumn(name = "chapter_id", nullable = false)
     Chapter chapter;
 
+    @OneToMany(mappedBy = "lesson",fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval = true)
+    List<LessonContent> lessonContents;
+
     @CreationTimestamp
     @Column(name="created_at", nullable = false,  updatable = false)
-    private java.time.LocalDateTime createdAt;
-
+    Instant createdAt;
     @UpdateTimestamp
     @Column(name="updated_at")
-    private java.time.LocalDateTime updatedAt;
+    Instant updatedAt;
 }

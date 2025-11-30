@@ -8,6 +8,8 @@ import lombok.experimental.FieldDefaults;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
+import java.time.Instant;
+
 @Entity
 @Data
 @Builder
@@ -33,9 +35,8 @@ public class LessonContent {
 
     @CreationTimestamp
     @Column(name="created_at", nullable = false,  updatable = false)
-    private java.time.LocalDateTime createdAt;
-
+    Instant createdAt;
     @UpdateTimestamp
     @Column(name="updated_at")
-    private java.time.LocalDateTime updatedAt;
+    Instant updatedAt;
 }

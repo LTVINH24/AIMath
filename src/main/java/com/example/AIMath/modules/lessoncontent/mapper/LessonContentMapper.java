@@ -6,6 +6,8 @@ import com.example.AIMath.modules.lessoncontent.dto.response.LessonContentRespon
 import com.example.AIMath.modules.lessoncontent.entity.LessonContent;
 import org.mapstruct.*;
 
+import java.util.List;
+
 @Mapper(componentModel = "spring")
 public interface LessonContentMapper {
 
@@ -13,11 +15,12 @@ public interface LessonContentMapper {
     LessonContent toLessonContentEntity(LessonContentCreationRequest request);
 
     @Mapping(target = "lessonId", source = "lesson.id")
-    LessonContentResponse toLessonResponse(LessonContent lessonContent);
+    LessonContentResponse toLessonContentResponse(LessonContent lessonContent);
+    List<LessonContentResponse> toLessonContentResponses(List<LessonContent> lessonContents);
 
     @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
     @Mapping(target = "id", ignore = true) // update in service if needed
-    @Mapping(target = "chapter", ignore = true)
+    @Mapping(target = "lesson", ignore = true)
     @Mapping(target = "updatedAt", ignore = true)
-    void updateLesson(@MappingTarget LessonContent lessonContent, LessonContentUpdateRequest request);
+    void updateLessonContent(@MappingTarget LessonContent lessonContent, LessonContentUpdateRequest request);
 }

@@ -10,24 +10,17 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.List;
-
 @RestController
-@RequestMapping("/api")
+@RequestMapping("/api/lesson_contents")
 @RequiredArgsConstructor
 @FieldDefaults(level = lombok.AccessLevel.PRIVATE, makeFinal = true)
-public class LessonController {
+public class LessonContentController {
     LessonContentService lessonContentService;
-    @GetMapping("/chapters/{chapterId}/lessons")
-    ApiResponse<List<LessonContentResponse>> getLessonsByChapterId(@PathVariable Long chapterId) {
-        return ApiResponse.<List<LessonContentResponse>>builder()
-                .result(lessonContentService.getLessonsByChapterId(chapterId))
-                .build();
-    }
-    @GetMapping("/lessons/{id}")
-    ApiResponse<LessonContentResponse> getLessonById(@PathVariable Long id) {
+
+    @GetMapping("/{id}")
+    ApiResponse<LessonContentResponse> getLessonContentById(@PathVariable Long id) {
         return ApiResponse.<LessonContentResponse>builder()
-                .result(lessonContentService.getLessonById(id))
+                .result(lessonContentService.getLessonContentById(id))
                 .build();
     }
 }

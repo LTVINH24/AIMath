@@ -5,6 +5,7 @@ import com.example.AIMath.modules.chapter.repository.ChapterRepository;
 import com.example.AIMath.modules.chapter.service.ChapterService;
 import com.example.AIMath.modules.lesson.dto.request.LessonCreationRequest;
 import com.example.AIMath.modules.lesson.dto.request.LessonUpdateRequest;
+import com.example.AIMath.modules.lesson.dto.response.LessonDetailResponse;
 import com.example.AIMath.modules.lesson.dto.response.LessonResponse;
 import com.example.AIMath.modules.lesson.entity.Lesson;
 import com.example.AIMath.modules.lesson.mapper.LessonMapper;
@@ -18,6 +19,8 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Instant;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -39,6 +42,7 @@ public class LessonService {
         lessonMapper.updateLesson(lesson, request);
         Chapter chapter = getChapterOrThrow(request.getChapterId());
         lesson.setChapter(chapter);
+        lesson.setUpdatedAt(Instant.now());
         return lessonMapper.toLessonResponse(lesson);
     }
     @Transactional
@@ -52,9 +56,9 @@ public class LessonService {
                 .map(lessonMapper::toLessonResponse)
                 .toList();
     }
-    public LessonResponse getLessonById(Long id){
+    public LessonDetailResponse getLessonById(Long id){
         Lesson lesson = getLessonOrThrow(id);
-        return lessonMapper.toLessonResponse(lesson);
+        return lessonMapper.toLessonDetailResponse(lesson);
     }
     private Chapter getChapterOrThrow(Long id){
         return chapterRepository.findById(id)

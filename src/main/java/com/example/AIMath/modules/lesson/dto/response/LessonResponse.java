@@ -1,9 +1,12 @@
 package com.example.AIMath.modules.lesson.dto.response;
 
+import com.example.AIMath.modules.lessoncontent.dto.response.LessonContentResponse;
+import com.example.AIMath.modules.lessoncontent.entity.LessonContent;
 import lombok.Builder;
 import lombok.Data;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 @Data
 @Builder

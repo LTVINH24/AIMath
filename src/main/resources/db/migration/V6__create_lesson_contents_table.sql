@@ -1,37 +1,27 @@
--- Migration: V4__create_chapters_table.sql
--- Description: Create chapters table for organizing lessons by chapter
+-- Migration: V5__create_lesson_contents_table.sql
+-- Description: Create lesson_contents table for organizing lesson_contents by lesson_contents
 
-CREATE TABLE IF NOT EXISTS lessons (
+CREATE TABLE IF NOT EXISTS lesson_contents (
     id BIGSERIAL PRIMARY KEY,
 
     -- Relationship
-    chapter_id BIGINT NOT NULL,
+    lesson_id BIGINT NOT NULL,
 
     -- Basic info
-    name VARCHAR(255) NOT NULL,
-    description TEXT,
-
-    -- Display & Status
-    display_order INT NOT NULL DEFAULT 0,
-    is_active BOOLEAN NOT NULL DEFAULT TRUE,
+    content_type VARCHAR(20) NOT NULL,
 
     -- Metadata
-    thumbnail_url VARCHAR(500),
+    content_url VARCHAR(500),
 
     -- Timestamps
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     -- Foreign key
-    CONSTRAINT fk_chapter_grade
-        FOREIGN KEY (chapter_id) REFERENCES chapters(id)
+    CONSTRAINT fk_lesson_contents_lessons
+        FOREIGN KEY (lesson_id) REFERENCES lessons(id)
             ON DELETE CASCADE
 );
-
--- Indexes
-CREATE INDEX idx_lessons_chapter_id ON lessons (chapter_id);
-CREATE INDEX idx_lessons_display_order ON lessons (display_order);
-CREATE INDEX idx_lessons_is_active ON lessons (is_active);
 
 -- Trigger: auto-update updated_at
 CREATE OR REPLACE FUNCTION update_updated_at_column()
@@ -42,11 +32,8 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
-CREATE TRIGGER trg_lessons_updated_at
-    BEFORE UPDATE ON lessons
+CREATE TRIGGER trg_lesson_contents_updated_at
+    BEFORE UPDATE ON lesson_contents
     FOR EACH ROW
 EXECUTE FUNCTION update_updated_at_column();
 
--- Insert sample data for Grade 1
-INSERT INTO lessons (chapter_id, name, description, display_order) VALUES
-(1, 'Bài 1: Làm quen với các số', 'Nhận biết số, đếm số từ 1 đến 10', 1);

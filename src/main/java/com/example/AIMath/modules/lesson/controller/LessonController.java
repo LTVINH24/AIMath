@@ -1,5 +1,6 @@
 package com.example.AIMath.modules.lesson.controller;
 
+import com.example.AIMath.modules.lesson.dto.response.LessonDetailResponse;
 import com.example.AIMath.modules.lesson.dto.response.LessonResponse;
 import com.example.AIMath.modules.lesson.service.LessonService;
 import com.example.AIMath.shared.dto.ApiResponse;
@@ -22,8 +23,8 @@ public class LessonController {
                 .build();
     }
     @GetMapping("/lessons/{id}")
-    ApiResponse<LessonResponse> getLessonById(@PathVariable Long id) {
-        return ApiResponse.<LessonResponse>builder()
+    ApiResponse<LessonDetailResponse> getLessonById(@PathVariable Long id) {
+        return ApiResponse.<LessonDetailResponse>builder()
                 .result(lessonService.getLessonById(id))
                 .build();
     }

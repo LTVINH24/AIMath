@@ -17,6 +17,7 @@ import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Instant;
 import java.util.List;
 
 @Service
@@ -28,18 +29,20 @@ public class LessonContentService {
     LessonRepository lessonRepository;
     public LessonContentResponse createLessonContent(LessonContentCreationRequest request){
         LessonContent lessonContent = lessonContentMapper.toLessonContentEntity(request);
+        System.out.println(lessonContent);
         Lesson lesson = getLessonOrThrow(request.getLessonId());
         lessonContent.setLesson(lesson);
-        return lessonContentMapper.toLessonResponse(lessonContentRepository.save(lessonContent));
+        return lessonContentMapper.toLessonContentResponse(lessonContentRepository.save(lessonContent));
     }
 
     @Transactional
     public LessonContentResponse updateLessonContent(LessonContentUpdateRequest request){
         LessonContent lessonContent = getLessonContentOrThrow(request.getId());
-        lessonContentMapper.updateLesson(lessonContent, request);
+        lessonContentMapper.updateLessonContent(lessonContent, request);
         Lesson lesson = getLessonOrThrow(request.getLessonId());
         lessonContent.setLesson(lesson);
-        return lessonContentMapper.toLessonResponse(lessonContent);
+        lessonContent.setUpdatedAt(Instant.now());
+        return lessonContentMapper.toLessonContentResponse(lessonContent);
     }
     @Transactional
     public void deleteLesson(Long id){
@@ -47,15 +50,9 @@ public class LessonContentService {
         lessonContentRepository.delete(lessonContent);
     }
 
-    public List<LessonContentResponse> getLessonsByChapterId(Long chapterId){
-        return lessonContentRepository.findByChapterIdOrderByDisplayOrderAsc(chapterId)
-                .stream()
-                .map(lessonContentMapper::toLessonResponse)
-                .toList();
-    }
-    public LessonContentResponse getLessonById(Long id){
-        LessonContent lessonContent = getLessonOrThrow(id);
-        return lessonContentMapper.toLessonResponse(lessonContent);
+    public LessonContentResponse getLessonContentById(Long id){
+        LessonContent lessonContent = getLessonContentOrThrow(id);
+        return lessonContentMapper.toLessonContentResponse(lessonContent);
     }
 
     private Lesson getLessonOrThrow(Long id){
