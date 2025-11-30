@@ -52,6 +52,10 @@ public class LessonService {
                 .map(lessonMapper::toLessonResponse)
                 .toList();
     }
+    public LessonResponse getLessonById(Long id){
+        Lesson lesson = getLessonOrThrow(id);
+        return lessonMapper.toLessonResponse(lesson);
+    }
     private Chapter getChapterOrThrow(Long id){
         return chapterRepository.findById(id)
                 .orElseThrow(()->new AppException(ErrorCode.RESOURCE_NOT_FOUND));

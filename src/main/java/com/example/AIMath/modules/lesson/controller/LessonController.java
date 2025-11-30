@@ -21,4 +21,10 @@ public class LessonController {
                 .result(lessonService.getLessonsByChapterId(chapterId))
                 .build();
     }
+    @GetMapping("/lessons/{id}")
+    ApiResponse<LessonResponse> getLessonById(@PathVariable Long id) {
+        return ApiResponse.<LessonResponse>builder()
+                .result(lessonService.getLessonById(id))
+                .build();
+    }
 }
