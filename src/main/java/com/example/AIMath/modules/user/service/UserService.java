@@ -16,6 +16,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.UUID;
+
 @Service
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -50,7 +52,13 @@ public class UserService {
     {
         var context = SecurityContextHolder.getContext();
         String name = context.getAuthentication().getName();
-        return userRepository.findById(name)
+        UUID userId;
+        try {
+            userId = UUID.fromString(name);
+        } catch (IllegalArgumentException e) {
+            throw new AppException(ErrorCode.USER_NOT_EXISTS);
+        }
+        return userRepository.findById(userId)
                 .orElseThrow(()-> new AppException(ErrorCode.USER_NOT_EXISTS));
     }
 }
