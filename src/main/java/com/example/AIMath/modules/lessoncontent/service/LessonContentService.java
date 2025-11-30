@@ -43,9 +43,10 @@ public class LessonContentService {
     }
     @Transactional
     public void deleteLesson(Long id){
-        LessonContent lessonContent = getLessonOrThrow(id);
+        LessonContent lessonContent = getLessonContentOrThrow(id);
         lessonContentRepository.delete(lessonContent);
     }
+
     public List<LessonContentResponse> getLessonsByChapterId(Long chapterId){
         return lessonContentRepository.findByChapterIdOrderByDisplayOrderAsc(chapterId)
                 .stream()
