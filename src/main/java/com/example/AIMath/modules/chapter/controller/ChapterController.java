@@ -15,21 +15,12 @@ public class ChapterController {
 
     private final ChapterService chapterService;
 
-    @GetMapping("/grades/{gradeId}/chapters")
-    public ApiResponse<List<ChapterResponse>> getChapters(
-            @PathVariable Long gradeId
+
+    @GetMapping("/chapters")
+    public ApiResponse<List<ChapterResponse>> getUserChapters(
     ) {
         return ApiResponse.<List<ChapterResponse>>builder()
-                .result(chapterService.getChaptersByGrade(gradeId))
-                .build();
-    }
-
-    @GetMapping("/chapters/{id}")
-    public ApiResponse<ChapterResponse> getChapter(
-            @PathVariable Long id
-    ) {
-        return ApiResponse.<ChapterResponse>builder()
-                .result(chapterService.getById(id))
+                .result(chapterService.getUserChaptersById())
                 .build();
     }
 }

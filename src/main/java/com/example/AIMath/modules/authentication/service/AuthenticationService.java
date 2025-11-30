@@ -124,7 +124,7 @@ public class AuthenticationService {
                     .email(email)
                     .password(passwordEncoder.encode(UUID.randomUUID().toString()))
                     .fullName(name)
-                    .grade(1)
+                    .grade(1L)
                     .role(Role.USER)
                     .build();
             try {

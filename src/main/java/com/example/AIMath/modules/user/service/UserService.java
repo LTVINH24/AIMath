@@ -7,40 +7,39 @@ import com.example.AIMath.modules.user.entity.User;
 import com.example.AIMath.shared.exception.AppException;
 import com.example.AIMath.shared.exception.ErrorCode;
 import com.example.AIMath.modules.user.mapper.UserMapper;
-import com.example.AIMath.modules.user.repository.UserRepository;
+import com.example.AIMath.shared.helper.HelperGetUser;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.UUID;
+
 
 @Service
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class UserService {
-    UserRepository userRepository;
     UserMapper userMapper;
     PasswordEncoder passwordEncoder;
+    HelperGetUser helperGetUser;
     public UserResponse getMyInfo()
     {
-        User user = getCurrentUser();
+        User user = helperGetUser.getCurrentUser();
         return userMapper.toUserResponse(user);
     }
     @Transactional
     public UserResponse updateUserInfo(UserUpdateRequest request)
     {
-        User user = getCurrentUser();
+        User user = helperGetUser.getCurrentUser();
         userMapper.updateUser(user, request);
         return userMapper.toUserResponse(user);
     }
     @Transactional
     public void changePassword(UserChangePasswordRequest request)
     {
-        User user = getCurrentUser();
+        User user = helperGetUser.getCurrentUser();
         boolean matches = passwordEncoder.matches(request.getOldPassword(), user.getPassword());
         if(!matches)
         {
@@ -48,17 +47,5 @@ public class UserService {
         }
         user.setPassword(passwordEncoder.encode(request.getNewPassword()));
     }
-    private User getCurrentUser()
-    {
-        var context = SecurityContextHolder.getContext();
-        String name = context.getAuthentication().getName();
-        UUID userId;
-        try {
-            userId = UUID.fromString(name);
-        } catch (IllegalArgumentException e) {
-            throw new AppException(ErrorCode.USER_NOT_EXISTS);
-        }
-        return userRepository.findById(userId)
-                .orElseThrow(()-> new AppException(ErrorCode.USER_NOT_EXISTS));
-    }
+
 }

@@ -9,6 +9,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/admin/chapters")
 @RequiredArgsConstructor
@@ -51,6 +53,22 @@ public class AdminChapterController {
     ) {
         return ApiResponse.<ChapterResponse>builder()
                 .result(chapterService.reorder(id, displayOrder))
+                .build();
+    }
+    @GetMapping("/{id}")
+    public ApiResponse<ChapterResponse> getAdminChapter(
+            @PathVariable Long id
+    ) {
+        return ApiResponse.<ChapterResponse>builder()
+                .result(chapterService.getById(id))
+                .build();
+    }
+    @GetMapping("/grade/{gradeId}")
+    public ApiResponse<List<ChapterResponse>> getChapters(
+            @PathVariable Long gradeId
+    ) {
+        return ApiResponse.<List<ChapterResponse>>builder()
+                .result(chapterService.getChaptersByGrade(gradeId))
                 .build();
     }
 }

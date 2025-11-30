@@ -8,8 +8,10 @@ import com.example.AIMath.modules.chapter.mapper.ChapterMapper;
 import com.example.AIMath.modules.chapter.repository.ChapterRepository;
 import com.example.AIMath.modules.grade.entity.Grade;
 import com.example.AIMath.modules.grade.repository.GradeRepository;
+import com.example.AIMath.modules.user.entity.User;
 import com.example.AIMath.shared.exception.AppException;
 import com.example.AIMath.shared.exception.ErrorCode;
+import com.example.AIMath.shared.helper.HelperGetUser;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -23,7 +25,7 @@ public class ChapterService {
     private final ChapterRepository chapterRepo;
     private final GradeRepository gradeRepo;
     private final ChapterMapper mapper;
-
+    private final HelperGetUser helperGetUser;
     public List<ChapterResponse> getChaptersByGrade(Long gradeId) {
         return chapterRepo.findByGradeIdOrderByDisplayOrderAsc(gradeId)
                 .stream()
@@ -34,6 +36,13 @@ public class ChapterService {
     public ChapterResponse getById(Long id) {
         Chapter chapter = getChapterOrThrow(id);
         return mapper.toResponse(chapter);
+    }
+    public List<ChapterResponse> getUserChaptersById( ){
+        User user = helperGetUser.getCurrentUser();
+        return chapterRepo.findByGradeIdOrderByDisplayOrderAsc(user.getGrade())
+                .stream()
+                .map(mapper::toResponse)
+                .toList();
     }
 
     public ChapterResponse create(ChapterCreationRequest req) {

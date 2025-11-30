@@ -9,6 +9,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/admin/grades")
 @RequiredArgsConstructor
@@ -35,6 +37,12 @@ public class AdminGradeController {
     public ApiResponse<Void> delete(@PathVariable Long id) {
         gradeService.deleteGrade(id);
         return ApiResponse.<Void>builder()
+                .build();
+    }
+    @GetMapping
+    public ApiResponse<List<GradeResponse>> getAllGrades() {
+        return ApiResponse.<List<GradeResponse>>builder()
+                .result(gradeService.getAllGrades())
                 .build();
     }
 }

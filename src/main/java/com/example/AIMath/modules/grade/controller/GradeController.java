@@ -15,12 +15,7 @@ public class GradeController {
 
     private final GradeService gradeService;
 
-    @GetMapping
-    public ApiResponse<List<GradeResponse>> getAllGrades() {
-        return ApiResponse.<List<GradeResponse>>builder()
-                .result(gradeService.getAllGrades())
-                .build();
-    }
+
 
     @GetMapping("/{id}")
     public ApiResponse<GradeResponse> getGrade(@PathVariable Long id) {

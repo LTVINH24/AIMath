@@ -29,7 +29,7 @@ public class User {
     String password;
 
     @Column(name="grade", nullable = false)
-    int grade;
+    Long grade;
 
     @Column(name="full_name")
     String fullName;
