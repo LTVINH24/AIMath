@@ -20,17 +20,14 @@ public class AdminGradeController {
     @PostMapping
     public ApiResponse<GradeResponse> create(@RequestBody GradeCreationRequest request) {
         return ApiResponse.<GradeResponse>builder()
-                .message("Grade created successfully")
                 .result(gradeService.createGrade(request))
                 .build();
     }
 
-    @PatchMapping("/{id}")
-    public ApiResponse<GradeResponse> update(@PathVariable Long id,
-                                             @RequestBody GradeUpdateRequest request) {
+    @PutMapping
+    public ApiResponse<GradeResponse> update(@RequestBody GradeUpdateRequest request) {
         return ApiResponse.<GradeResponse>builder()
-                .message("Grade updated successfully")
-                .result(gradeService.updateGrade(id, request))
+                .result(gradeService.updateGrade(request))
                 .build();
     }
 
@@ -38,7 +35,6 @@ public class AdminGradeController {
     public ApiResponse<Void> delete(@PathVariable Long id) {
         gradeService.deleteGrade(id);
         return ApiResponse.<Void>builder()
-                .message("Grade deleted successfully")
                 .build();
     }
 }

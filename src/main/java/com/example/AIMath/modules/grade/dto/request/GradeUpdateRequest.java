@@ -4,10 +4,10 @@ import lombok.Data;
 
 @Data
 public class GradeUpdateRequest {
+    private Long id;
     private String name;
     private String description;
     private Integer displayOrder;
     private Boolean isActive;
     private String iconUrl;
-    private String colorCode;
 }

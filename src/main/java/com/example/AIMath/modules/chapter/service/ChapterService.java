@@ -49,8 +49,8 @@ public class ChapterService {
         return mapper.toResponse(chapter);
     }
 
-    public ChapterResponse update(Long id, ChapterUpdateRequest req) {
-        Chapter chapter = getChapterOrThrow(id);
+    public ChapterResponse update( ChapterUpdateRequest req) {
+        Chapter chapter = getChapterOrThrow(req.getId());
 
         // Update normal fields
         mapper.updateChapter(chapter, req);

@@ -35,7 +35,6 @@ public class AdminLessonController {
     ApiResponse<Void> deleteLesson(@PathVariable Long id) {
         lessonService.deleteLesson(id);
         return ApiResponse.<Void>builder()
-                .message("Lesson deleted successfully")
                 .build();
     }
 }

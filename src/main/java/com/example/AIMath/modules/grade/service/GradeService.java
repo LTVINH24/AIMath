@@ -42,8 +42,8 @@ public class GradeService {
         return gradeMapper.toResponse(gradeRepository.save(grade));
     }
 
-    public GradeResponse updateGrade(Long id, GradeUpdateRequest request) {
-        Grade grade = gradeRepository.findById(id)
+    public GradeResponse updateGrade(GradeUpdateRequest request) {
+        Grade grade = gradeRepository.findById(request.getId())
                 .orElseThrow(() -> new AppException(ErrorCode.RESOURCE_NOT_FOUND));
 
         gradeMapper.updateEntityFromRequest(request, grade);

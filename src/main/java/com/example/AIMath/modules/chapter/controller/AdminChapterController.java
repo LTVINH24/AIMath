@@ -26,13 +26,12 @@ public class AdminChapterController {
                 .build();
     }
 
-    @PutMapping("/{id}")
+    @PutMapping
     public ApiResponse<ChapterResponse> update(
-            @PathVariable Long id,
             @RequestBody ChapterUpdateRequest req
     ) {
         return ApiResponse.<ChapterResponse>builder()
-                .result(chapterService.update(id, req))
+                .result(chapterService.update(req))
                 .build();
     }
 
@@ -42,7 +41,6 @@ public class AdminChapterController {
     ) {
         chapterService.delete(id);
         return ApiResponse.<Void>builder()
-                .message("Chapter deleted successfully")
                 .build();
     }
 
