@@ -34,11 +34,11 @@ public class LessonContentService {
     }
 
     @Transactional
-    public LessonContentResponse updateLesson(LessonContentUpdateRequest request){
-        LessonContent lessonContent = getLessonOrThrow(request.getId());
+    public LessonContentResponse updateLessonContent(LessonContentUpdateRequest request){
+        LessonContent lessonContent = getLessonContentOrThrow(request.getId());
         lessonContentMapper.updateLesson(lessonContent, request);
-        Chapter chapter = getChapterOrThrow(request.getChapterId());
-        lessonContent.setChapter(chapter);
+        Lesson lesson = getLessonOrThrow(request.getLessonId());
+        lessonContent.setLesson(lesson);
         return lessonContentMapper.toLessonResponse(lessonContent);
     }
     @Transactional
