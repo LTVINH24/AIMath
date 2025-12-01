@@ -24,6 +24,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
@@ -66,8 +67,12 @@ public class QuestionService {
         Lesson lesson = lessonService.getLessonOrThrow(request.getLessonId());
         question.setLesson(lesson);
         question.setUpdatedAt(Instant.now());
-        updateQuestionAnswers(question, request.getQuestionAnswers());
-        updateQuestionFillBlankAnswers(question, request.getQuestionFillBlankAnswers());
+        if(request.getQuestionAnswers() != null){
+            updateQuestionAnswers(question, request.getQuestionAnswers());
+        }
+        if(request.getQuestionFillBlankAnswers() != null){
+            updateQuestionFillBlankAnswers(question, request.getQuestionFillBlankAnswers());
+        }
         return questionMapper.toQuestionAdminResponse(questionRepository.save(question));
     }
 
@@ -78,17 +83,20 @@ public class QuestionService {
                 .filter(Objects::nonNull)
                 .collect(Collectors.toSet());
         // Remove answers not in the request
-        question.getQuestionAnswers().forEach(answer -> {
+        Iterator<QuestionAnswer> iterator = question.getQuestionAnswers().iterator();
+        while (iterator.hasNext()) {
+            QuestionAnswer answer = iterator.next();
             if (!requestAnswerIds.contains(answer.getId())) {
-                question.removeQuestionAnswer(answer);
+                answer.setQuestion(null);
+                iterator.remove();
             }
-        });
+        }
         // Update existing answers and add new ones
         request.forEach(answerRequest -> {
             if(answerRequest.getId() == null)
             {
                QuestionAnswer questionAnswer = questionAnswerMapper.toQuestionAnswerEntity(answerRequest);
-                question.addQuestionAnswer(questionAnswer);
+               question.addQuestionAnswer(questionAnswer);
             }
             else{
                question.getQuestionAnswers().stream()
@@ -108,11 +116,14 @@ public class QuestionService {
                 .filter(Objects::nonNull)
                 .collect(Collectors.toSet());
         // Remove answers not in the request
-        question.getQuestionAnswers().forEach(answer -> {
+        Iterator<QuestionFillBlankAnswer> iterator = question.getQuestionFillBlankAnswers().iterator();
+        while (iterator.hasNext()) {
+            QuestionFillBlankAnswer answer = iterator.next();
             if (!requestAnswerIds.contains(answer.getId())) {
-                question.removeQuestionAnswer(answer);
+                answer.setQuestion(null);
+                iterator.remove();
             }
-        });
+        }
         // Update existing answers and add new ones
         request.forEach(answerRequest -> {
             if(answerRequest.getId() == null)

@@ -2,6 +2,7 @@ package com.example.AIMath.modules.question.controller;
 
 
 import com.example.AIMath.modules.question.dto.request.QuestionCreationRequest;
+import com.example.AIMath.modules.question.dto.request.QuestionUpdateRequest;
 import com.example.AIMath.modules.question.dto.response.QuestionAdminResponse;
 import com.example.AIMath.modules.question.service.QuestionService;
 import com.example.AIMath.shared.dto.ApiResponse;
@@ -25,9 +26,9 @@ public class AdminQuestionController {
                 .build();
     }
     @PutMapping
-    ApiResponse<QuestionResponse> updateLessonContent(@RequestBody @Valid QuestionUpdateRequest request) {
-        return ApiResponse.<QuestionResponse>builder()
-                .result(questionService.updateLessonContent(request))
+    ApiResponse<QuestionAdminResponse> updateLessonContent(@RequestBody @Valid QuestionUpdateRequest request) {
+        return ApiResponse.<QuestionAdminResponse>builder()
+                .result(questionService.updateQuestion(request))
                 .build();
     }
 //    @DeleteMapping("/{id}")
