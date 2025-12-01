@@ -1,6 +1,7 @@
 package com.example.AIMath.modules.questionanswer.entity;
 
 import com.example.AIMath.modules.lesson.entity.Lesson;
+import com.example.AIMath.modules.question.entity.Question;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -23,7 +24,7 @@ public class QuestionAnswer {
     // Many lesson content belong to 1 lesson
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "question_id", nullable = false)
-    Lesson questionId;
+    Question question;
 
     @Column(name = "content", nullable = false)
     String content;

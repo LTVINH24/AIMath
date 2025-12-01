@@ -1,6 +1,8 @@
 package com.example.AIMath.modules.question.entity;
 
 import com.example.AIMath.modules.lesson.entity.Lesson;
+import com.example.AIMath.modules.questionanswer.entity.QuestionAnswer;
+import com.example.AIMath.modules.questionfillblank.entity.QuestionFillBlankAnswer;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -8,6 +10,7 @@ import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.Instant;
+import java.util.List;
 
 @Entity
 @Data
@@ -38,10 +41,33 @@ public class Question {
     @Column(name="explanation")
     String explanation;
 
+    @OneToMany(mappedBy = "question", cascade = CascadeType.ALL, orphanRemoval = true)
+    List<QuestionAnswer> questionAnswers;
+
+    @OneToMany(mappedBy = "question", cascade = CascadeType.ALL, orphanRemoval = true)
+    List<QuestionFillBlankAnswer> questionFillBlankAnswers ;
+
     @CreationTimestamp
     @Column(name="created_at", nullable = false,  updatable = false)
     Instant createdAt;
     @UpdateTimestamp
     @Column(name="updated_at")
     Instant updatedAt;
+
+    public void addQuestionAnswer(QuestionAnswer answer) {
+        questionAnswers.add(answer);
+        answer.setQuestion(this);
+    }
+    public void removeQuestionAnswer(QuestionAnswer answer) {
+        questionAnswers.remove(answer);
+        answer.setQuestion(null);
+    }
+    public void addQuestionFillBlankAnswer(QuestionFillBlankAnswer answer) {
+        questionFillBlankAnswers.add(answer);
+        answer.setQuestion(this);
+    }
+    public void removeQuestionFillBlankAnswer(QuestionFillBlankAnswer answer) {
+        questionFillBlankAnswers.remove(answer);
+        answer.setQuestion(null);
+    }
 }
