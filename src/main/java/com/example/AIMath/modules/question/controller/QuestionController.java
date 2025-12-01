@@ -15,12 +15,12 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 @FieldDefaults(level = lombok.AccessLevel.PRIVATE, makeFinal = true)
 public class QuestionController {
-    QuestionService questionService;
-
-    @GetMapping("/{id}")
-    ApiResponse<QuestionAdminResponse> getLessonContentById(@PathVariable Long id) {
-        return ApiResponse.<QuestionAdminResponse>builder()
-                .result(questionService.getLessonContentById(id))
-                .build();
-    }
+//    QuestionService questionService;
+//
+//    @GetMapping("/{id}")
+//    ApiResponse<QuestionAdminResponse> getLessonContentById(@PathVariable Long id) {
+//        return ApiResponse.<QuestionAdminResponse>builder()
+//                .result(questionService.getLessonContentById(id))
+//                .build();
+//    }
 }

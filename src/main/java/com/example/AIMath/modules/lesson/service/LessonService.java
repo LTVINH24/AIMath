@@ -64,7 +64,7 @@ public class LessonService {
         return chapterRepository.findById(id)
                 .orElseThrow(()->new AppException(ErrorCode.RESOURCE_NOT_FOUND));
     }
-    private Lesson getLessonOrThrow(Long id){
+    public Lesson getLessonOrThrow(Long id){
         return lessonRepository.findById(id)
                 .orElseThrow(()->new AppException(ErrorCode.RESOURCE_NOT_FOUND));
     }

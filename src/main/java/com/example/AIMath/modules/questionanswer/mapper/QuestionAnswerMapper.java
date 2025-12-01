@@ -7,6 +7,8 @@ import org.mapstruct.*;
 
 @Mapper(componentModel = "spring")
 public interface QuestionAnswerMapper {
+    @Mapping(target = "question", ignore = true)
     QuestionAnswer toQuestionAnswerEntity(AnswerCreationRequest request);
+    @Mapping(source = "question.id", target = "questionId")
     QuestionAnswerAdminResponse toQuestionAnswerAdminResponse(QuestionAnswer answer);
 }

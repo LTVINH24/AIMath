@@ -1,10 +1,14 @@
 package com.example.AIMath.modules.question.dto.request;
 
 import com.example.AIMath.modules.question.enums.QuestionType;
+import com.example.AIMath.modules.questionanswer.dto.request.AnswerCreationRequest;
+import com.example.AIMath.modules.questionfillblank.dto.request.FillBlankAnswerCreationRequest;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
+
+import java.util.List;
 
 @Data
 @NoArgsConstructor
@@ -20,4 +24,6 @@ public class QuestionCreationRequest {
     String content;
     String difficulty;
     String explanation;
+    List<AnswerCreationRequest> questionAnswers;
+    List<FillBlankAnswerCreationRequest>questionFillBlankAnswers;
 }

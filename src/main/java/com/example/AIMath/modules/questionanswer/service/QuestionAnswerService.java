@@ -1,24 +1,14 @@
 package com.example.AIMath.modules.questionanswer.service;
 
-import com.example.AIMath.modules.lesson.entity.Lesson;
-import com.example.AIMath.modules.lesson.repository.LessonRepository;
-import com.example.AIMath.modules.questionanswer.dto.response.QuestionAnswerAdminResponse;
-import com.example.AIMath.modules.questionanswer.mapper.QuestionAnswerMapper;
-import com.example.AIMath.modules.questionanswer.repository.QuestionRepository;
-import com.example.AIMath.shared.exception.AppException;
-import com.example.AIMath.shared.exception.ErrorCode;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
-import java.time.Instant;
 
 @Service
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class QuestionService {
+public class QuestionAnswerService {
 //    QuestionRepository questionRepository;
 //    QuestionAnswerMapper questionMapper;
 //    LessonRepository lessonRepository;

@@ -21,7 +21,7 @@ public class AdminQuestionController {
     @PostMapping
     ApiResponse<QuestionAdminResponse> createQuestion(@RequestBody @Valid QuestionCreationRequest request) {
         return ApiResponse.<QuestionAdminResponse>builder()
-                .result(questionService.createLessonContent(request))
+                .result(questionService.createQuestion(request))
                 .build();
     }
 //    @PutMapping

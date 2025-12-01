@@ -10,6 +10,7 @@ import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -42,10 +43,12 @@ public class Question {
     String explanation;
 
     @OneToMany(mappedBy = "question", cascade = CascadeType.ALL, orphanRemoval = true)
-    List<QuestionAnswer> questionAnswers;
+    @Builder.Default
+    List<QuestionAnswer> questionAnswers = new ArrayList<>();
 
     @OneToMany(mappedBy = "question", cascade = CascadeType.ALL, orphanRemoval = true)
-    List<QuestionFillBlankAnswer> questionFillBlankAnswers ;
+    @Builder.Default
+    List<QuestionFillBlankAnswer> questionFillBlankAnswers = new ArrayList<>();
 
     @CreationTimestamp
     @Column(name="created_at", nullable = false,  updatable = false)
