@@ -13,28 +13,28 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/admin/lesson_contents")
+@RequestMapping("/api/admin/questions")
 @RequiredArgsConstructor
 @FieldDefaults(level = lombok.AccessLevel.PRIVATE, makeFinal = true)
 @PreAuthorize("hasRole('ADMIN')")
 public class AdminQuestionController {
     QuestionService questionService;
     @PostMapping
-    ApiResponse<QuestionResponse> createLessonContent(@RequestBody @Valid QuestionCreationRequest request) {
+    ApiResponse<QuestionResponse> createQuestion(@RequestBody @Valid QuestionCreationRequest request) {
         return ApiResponse.<QuestionResponse>builder()
                 .result(questionService.createLessonContent(request))
                 .build();
     }
-    @PutMapping
-    ApiResponse<QuestionResponse> updateLessonContent(@RequestBody @Valid QuestionUpdateRequest request) {
-        return ApiResponse.<QuestionResponse>builder()
-                .result(questionService.updateLessonContent(request))
-                .build();
-    }
-    @DeleteMapping("/{id}")
-    ApiResponse<Void> deleteLesson(@PathVariable Long id) {
-        questionService.deleteLesson(id);
-        return ApiResponse.<Void>builder()
-                .build();
-    }
+//    @PutMapping
+//    ApiResponse<QuestionResponse> updateLessonContent(@RequestBody @Valid QuestionUpdateRequest request) {
+//        return ApiResponse.<QuestionResponse>builder()
+//                .result(questionService.updateLessonContent(request))
+//                .build();
+//    }
+//    @DeleteMapping("/{id}")
+//    ApiResponse<Void> deleteLesson(@PathVariable Long id) {
+//        questionService.deleteLesson(id);
+//        return ApiResponse.<Void>builder()
+//                .build();
+//    }
 }

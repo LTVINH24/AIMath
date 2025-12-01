@@ -33,7 +33,7 @@ public class QuestionAnswer {
     Boolean isCorrect;
 
     @Column(name= "match_key")
-    Boolean matchKey;
+    String matchKey;
 
     @Column(name = "display_order")
     Integer displayOrder;
