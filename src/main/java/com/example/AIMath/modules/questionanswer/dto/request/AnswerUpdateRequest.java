@@ -11,7 +11,6 @@ import lombok.experimental.FieldDefaults;
 @Builder
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class AnswerUpdateRequest {
-    @NotNull(message = "FIELD_CANNOT_BE_EMPTY")
     Long id;
     @NotBlank(message = "FIELD_CANNOT_BE_EMPTY")
     String content;

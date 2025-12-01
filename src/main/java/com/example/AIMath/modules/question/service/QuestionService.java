@@ -9,8 +9,10 @@ import com.example.AIMath.modules.question.dto.response.QuestionAdminResponse;
 import com.example.AIMath.modules.question.entity.Question;
 import com.example.AIMath.modules.question.mapper.QuestionMapper;
 import com.example.AIMath.modules.question.repository.QuestionRepository;
+import com.example.AIMath.modules.questionanswer.dto.request.AnswerUpdateRequest;
 import com.example.AIMath.modules.questionanswer.entity.QuestionAnswer;
 import com.example.AIMath.modules.questionanswer.mapper.QuestionAnswerMapper;
+import com.example.AIMath.modules.questionfillblank.dto.request.FillBlankAnswerUpdateRequest;
 import com.example.AIMath.modules.questionfillblank.entity.QuestionFillBlankAnswer;
 import com.example.AIMath.modules.questionfillblank.mapper.QuestionFillBlankAnswerMapper;
 import com.example.AIMath.shared.exception.AppException;
@@ -22,6 +24,10 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
+import java.util.List;
+import java.util.Objects;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -53,32 +59,80 @@ public class QuestionService {
         return questionMapper.toQuestionAdminResponse(questionRepository.save(question));
     }
 //
-//    @Transactional
-//    public QuestionAdminResponse updateLessonContent(QuestionUpdateRequest request){
-//        Question question = getLessonContentOrThrow(request.getId());
-//        questionMapper.updateLessonContent(question, request);
-//        Lesson lesson = getLessonOrThrow(request.getLessonId());
-//        question.setLesson(lesson);
-//        question.setUpdatedAt(Instant.now());
-//        return questionMapper.toLessonContentResponse(question);
-//    }
-//    @Transactional
-//    public void deleteLesson(Long id){
-//        Question question = getLessonContentOrThrow(id);
-//        questionRepository.delete(question);
-//    }
-//
-//    public QuestionAdminResponse getLessonContentById(Long id){
-//        Question question = getLessonContentOrThrow(id);
-//        return questionMapper.toLessonContentResponse(question);
-//    }
-//
-//    private Lesson getLessonOrThrow(Long id){
-//        return lessonRepository.findById(id)
-//                .orElseThrow(()->new AppException(ErrorCode.RESOURCE_NOT_FOUND));
-//    }
-//    private Question getLessonContentOrThrow(Long id){
-//        return questionRepository.findById(id)
-//                .orElseThrow(()->new AppException(ErrorCode.RESOURCE_NOT_FOUND));
-//    }
+    @Transactional
+    public QuestionAdminResponse updateQuestion(QuestionUpdateRequest request){
+        Question question = getQuestionOrThrow(request.getId());
+        questionMapper.updateQuestion(question, request);
+        Lesson lesson = lessonService.getLessonOrThrow(request.getLessonId());
+        question.setLesson(lesson);
+        question.setUpdatedAt(Instant.now());
+        updateQuestionAnswers(question, request.getQuestionAnswers());
+        updateQuestionFillBlankAnswers(question, request.getQuestionFillBlankAnswers());
+        return questionMapper.toQuestionAdminResponse(questionRepository.save(question));
+    }
+
+    private void updateQuestionAnswers(Question question, List<AnswerUpdateRequest> request)
+    {
+        Set<Long> requestAnswerIds = request.stream()
+                .map(AnswerUpdateRequest::getId)
+                .filter(Objects::nonNull)
+                .collect(Collectors.toSet());
+        // Remove answers not in the request
+        question.getQuestionAnswers().forEach(answer -> {
+            if (!requestAnswerIds.contains(answer.getId())) {
+                question.removeQuestionAnswer(answer);
+            }
+        });
+        // Update existing answers and add new ones
+        request.forEach(answerRequest -> {
+            if(answerRequest.getId() == null)
+            {
+               QuestionAnswer questionAnswer = questionAnswerMapper.toQuestionAnswerEntity(answerRequest);
+                question.addQuestionAnswer(questionAnswer);
+            }
+            else{
+               question.getQuestionAnswers().stream()
+                       .filter(answer ->answer.getId().equals(answerRequest.getId()))
+                       .findFirst()
+                       .ifPresent(answer -> {
+                            questionAnswerMapper.updateQuestionAnswer(answer, answerRequest);
+                       });
+            }
+        });
+    }
+
+    private void updateQuestionFillBlankAnswers(Question question, List<FillBlankAnswerUpdateRequest> request)
+    {
+        Set<Long> requestAnswerIds = request.stream()
+                .map(FillBlankAnswerUpdateRequest::getId)
+                .filter(Objects::nonNull)
+                .collect(Collectors.toSet());
+        // Remove answers not in the request
+        question.getQuestionAnswers().forEach(answer -> {
+            if (!requestAnswerIds.contains(answer.getId())) {
+                question.removeQuestionAnswer(answer);
+            }
+        });
+        // Update existing answers and add new ones
+        request.forEach(answerRequest -> {
+            if(answerRequest.getId() == null)
+            {
+                QuestionFillBlankAnswer questionFillBlankAnswer = questionFillBlankAnswerMapper.toQuestionFillBlankAnswerEntity(answerRequest);
+                question.addQuestionFillBlankAnswer(questionFillBlankAnswer);
+            }
+            else{
+                question.getQuestionFillBlankAnswers().stream()
+                        .filter(answer ->answer.getId().equals(answerRequest.getId()))
+                        .findFirst()
+                        .ifPresent(answer -> {
+                            questionFillBlankAnswerMapper.updateQuestionFillBlankAnswer(answer, answerRequest);
+                        });
+            }
+        });
+    }
+
+    private Question getQuestionOrThrow(Long id){
+        return questionRepository.findById(id)
+                .orElseThrow(()->new AppException(ErrorCode.RESOURCE_NOT_FOUND));
+    }
 }

@@ -1,7 +1,10 @@
 package com.example.AIMath.modules.questionfillblank.mapper;
 
 
+import com.example.AIMath.modules.questionanswer.dto.request.AnswerUpdateRequest;
+import com.example.AIMath.modules.questionanswer.entity.QuestionAnswer;
 import com.example.AIMath.modules.questionfillblank.dto.request.FillBlankAnswerCreationRequest;
+import com.example.AIMath.modules.questionfillblank.dto.request.FillBlankAnswerUpdateRequest;
 import com.example.AIMath.modules.questionfillblank.dto.response.QuestionFillBlankAnswerAdminResponse;
 import com.example.AIMath.modules.questionfillblank.entity.QuestionFillBlankAnswer;
 import org.mapstruct.*;
@@ -12,4 +15,15 @@ public interface QuestionFillBlankAnswerMapper {
     QuestionFillBlankAnswer toQuestionFillBlankAnswerEntity(FillBlankAnswerCreationRequest request);
     @Mapping(source = "question.id", target = "questionId")
     QuestionFillBlankAnswerAdminResponse toQuestionAnswerAdminResponse(QuestionFillBlankAnswer answer);
+
+    @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "question", ignore = true)
+    QuestionFillBlankAnswer toQuestionFillBlankAnswerEntity(FillBlankAnswerUpdateRequest request);
+
+    @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "question", ignore = true)
+    void updateQuestionFillBlankAnswer(@MappingTarget QuestionFillBlankAnswer answer, FillBlankAnswerUpdateRequest request);
+
 }
