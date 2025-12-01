@@ -1,9 +1,7 @@
 package com.example.AIMath.modules.questionanswer.controller;
 
 
-import com.example.AIMath.modules.questionanswer.dto.request.QuestionCreationRequest;
-import com.example.AIMath.modules.questionanswer.dto.request.QuestionUpdateRequest;
-import com.example.AIMath.modules.questionanswer.dto.response.QuestionResponse;
+import com.example.AIMath.modules.questionanswer.dto.response.QuestionAnswerAdminResponse;
 import com.example.AIMath.modules.questionanswer.service.QuestionService;
 import com.example.AIMath.shared.dto.ApiResponse;
 import jakarta.validation.Valid;
@@ -20,14 +18,14 @@ import org.springframework.web.bind.annotation.*;
 public class AdminQuestionController {
     QuestionService questionService;
     @PostMapping
-    ApiResponse<QuestionResponse> createLessonContent(@RequestBody @Valid QuestionCreationRequest request) {
-        return ApiResponse.<QuestionResponse>builder()
+    ApiResponse<QuestionAnswerAdminResponse> createLessonContent(@RequestBody @Valid QuestionCreationRequest request) {
+        return ApiResponse.<QuestionAnswerAdminResponse>builder()
                 .result(questionService.createLessonContent(request))
                 .build();
     }
     @PutMapping
-    ApiResponse<QuestionResponse> updateLessonContent(@RequestBody @Valid QuestionUpdateRequest request) {
-        return ApiResponse.<QuestionResponse>builder()
+    ApiResponse<QuestionAnswerAdminResponse> updateLessonContent(@RequestBody @Valid QuestionUpdateRequest request) {
+        return ApiResponse.<QuestionAnswerAdminResponse>builder()
                 .result(questionService.updateLessonContent(request))
                 .build();
     }

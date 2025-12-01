@@ -2,8 +2,7 @@ package com.example.AIMath.modules.question.controller;
 
 
 import com.example.AIMath.modules.question.dto.request.QuestionCreationRequest;
-import com.example.AIMath.modules.question.dto.request.QuestionUpdateRequest;
-import com.example.AIMath.modules.question.dto.response.QuestionResponse;
+import com.example.AIMath.modules.question.dto.response.QuestionAdminResponse;
 import com.example.AIMath.modules.question.service.QuestionService;
 import com.example.AIMath.shared.dto.ApiResponse;
 import jakarta.validation.Valid;
@@ -20,8 +19,8 @@ import org.springframework.web.bind.annotation.*;
 public class AdminQuestionController {
     QuestionService questionService;
     @PostMapping
-    ApiResponse<QuestionResponse> createQuestion(@RequestBody @Valid QuestionCreationRequest request) {
-        return ApiResponse.<QuestionResponse>builder()
+    ApiResponse<QuestionAdminResponse> createQuestion(@RequestBody @Valid QuestionCreationRequest request) {
+        return ApiResponse.<QuestionAdminResponse>builder()
                 .result(questionService.createLessonContent(request))
                 .build();
     }

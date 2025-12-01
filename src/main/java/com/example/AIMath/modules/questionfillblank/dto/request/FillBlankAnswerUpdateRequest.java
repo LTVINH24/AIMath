@@ -10,13 +10,9 @@ import lombok.experimental.FieldDefaults;
 @AllArgsConstructor
 @Builder
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class QuestionUpdateRequest {
-    @NotNull(message = "FIELD_CANNOT_BE_EMPTY")
-    Long id;
-    @NotNull(message = "FIELD_CANNOT_BE_EMPTY")
-    Long lessonId;
+public class FillBlankAnswerUpdateRequest {
+    @NotNull (message = "FIELD_CANNOT_BE_EMPTY")
+    Integer blankIndex;
     @NotBlank(message = "FIELD_CANNOT_BE_EMPTY")
-    String contentType;
-    @NotBlank(message = "FIELD_CANNOT_BE_EMPTY")
-    String contentUrl;
+    String answerText;
 }

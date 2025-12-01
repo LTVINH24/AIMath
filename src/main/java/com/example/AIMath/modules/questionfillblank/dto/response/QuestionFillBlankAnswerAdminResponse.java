@@ -5,9 +5,9 @@ import lombok.Data;
 
 @Data
 @Builder
-public class QuestionResponse {
+public class QuestionFillBlankAnswerAdminResponse {
     Long id;
-    Long lessonId;
-    String contentType;
-    String contentUrl;
+    Long questionId;
+    Integer blankIndex;
+    String answerText;
 }

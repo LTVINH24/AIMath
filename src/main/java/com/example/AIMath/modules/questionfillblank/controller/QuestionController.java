@@ -1,6 +1,6 @@
 package com.example.AIMath.modules.questionfillblank.controller;
 
-import com.example.AIMath.modules.questionfillblank.dto.response.QuestionResponse;
+import com.example.AIMath.modules.questionfillblank.dto.response.QuestionFillBlankAnswerAdminResponse;
 import com.example.AIMath.modules.questionfillblank.service.QuestionService;
 import com.example.AIMath.shared.dto.ApiResponse;
 import lombok.RequiredArgsConstructor;
@@ -18,8 +18,8 @@ public class QuestionController {
     QuestionService questionService;
 
     @GetMapping("/{id}")
-    ApiResponse<QuestionResponse> getLessonContentById(@PathVariable Long id) {
-        return ApiResponse.<QuestionResponse>builder()
+    ApiResponse<QuestionFillBlankAnswerAdminResponse> getLessonContentById(@PathVariable Long id) {
+        return ApiResponse.<QuestionFillBlankAnswerAdminResponse>builder()
                 .result(questionService.getLessonContentById(id))
                 .build();
     }

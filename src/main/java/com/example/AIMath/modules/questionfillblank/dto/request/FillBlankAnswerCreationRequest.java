@@ -1,4 +1,4 @@
-package com.example.AIMath.modules.question.dto;
+package com.example.AIMath.modules.questionfillblank.dto.request;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -10,12 +10,9 @@ import lombok.experimental.FieldDefaults;
 @AllArgsConstructor
 @Builder
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class AnswerUpdateDTO {
-    @NotNull(message = "FIELD_CANNOT_BE_EMPTY")
-    Long id;
+public class FillBlankAnswerCreationRequest {
+    @NotNull (message = "FIELD_CANNOT_BE_EMPTY")
+    Integer blankIndex;
     @NotBlank(message = "FIELD_CANNOT_BE_EMPTY")
-    String content;
-    Boolean isCorrect;
-    String matchKey;
-    Integer displayOrder;
+    String answerText;
 }

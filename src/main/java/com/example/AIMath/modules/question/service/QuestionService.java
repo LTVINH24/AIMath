@@ -4,7 +4,7 @@ import com.example.AIMath.modules.lesson.entity.Lesson;
 import com.example.AIMath.modules.lesson.repository.LessonRepository;
 import com.example.AIMath.modules.question.dto.request.QuestionCreationRequest;
 import com.example.AIMath.modules.question.dto.request.QuestionUpdateRequest;
-import com.example.AIMath.modules.question.dto.response.QuestionResponse;
+import com.example.AIMath.modules.question.dto.response.QuestionAdminResponse;
 import com.example.AIMath.modules.question.entity.Question;
 import com.example.AIMath.modules.question.mapper.QuestionMapper;
 import com.example.AIMath.modules.question.repository.QuestionRepository;
@@ -25,7 +25,7 @@ public class QuestionService {
     QuestionRepository questionRepository;
     QuestionMapper questionMapper;
     LessonRepository lessonRepository;
-    public QuestionResponse createLessonContent(QuestionCreationRequest request){
+    public QuestionAdminResponse createLessonContent(QuestionCreationRequest request){
         Question question = questionMapper.toLessonContentEntity(request);
         System.out.println(question);
         Lesson lesson = getLessonOrThrow(request.getLessonId());
@@ -34,7 +34,7 @@ public class QuestionService {
     }
 
     @Transactional
-    public QuestionResponse updateLessonContent(QuestionUpdateRequest request){
+    public QuestionAdminResponse updateLessonContent(QuestionUpdateRequest request){
         Question question = getLessonContentOrThrow(request.getId());
         questionMapper.updateLessonContent(question, request);
         Lesson lesson = getLessonOrThrow(request.getLessonId());
@@ -48,7 +48,7 @@ public class QuestionService {
         questionRepository.delete(question);
     }
 
-    public QuestionResponse getLessonContentById(Long id){
+    public QuestionAdminResponse getLessonContentById(Long id){
         Question question = getLessonContentOrThrow(id);
         return questionMapper.toLessonContentResponse(question);
     }
