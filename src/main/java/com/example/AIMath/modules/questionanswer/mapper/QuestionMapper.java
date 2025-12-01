@@ -3,7 +3,6 @@ package com.example.AIMath.modules.questionanswer.mapper;
 import com.example.AIMath.modules.questionanswer.dto.request.QuestionCreationRequest;
 import com.example.AIMath.modules.questionanswer.dto.request.QuestionUpdateRequest;
 import com.example.AIMath.modules.questionanswer.dto.response.QuestionResponse;
-import com.example.AIMath.modules.questionanswer.entity.Question;
 import org.mapstruct.*;
 
 import java.util.List;

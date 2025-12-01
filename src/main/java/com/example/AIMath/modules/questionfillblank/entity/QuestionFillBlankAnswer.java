@@ -15,8 +15,8 @@ import java.time.Instant;
 @NoArgsConstructor
 @AllArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
-@Table(name = "question_answers")
-public class AnswerQuestion {
+@Table(name = "fill_blank_answers")
+public class QuestionFillBlankAnswer {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     Long id;
@@ -25,17 +25,11 @@ public class AnswerQuestion {
     @JoinColumn(name = "question_id", nullable = false)
     Lesson questionId;
 
-    @Column(name = "content", nullable = false)
-    String content;
+    @Column(name = "blank_index")
+    Integer blankIndex;
 
-    @Column(name= "is_correct")
-    Boolean isCorrect;
-
-    @Column(name= "match_key")
-    Boolean matchKey;
-
-    @Column(name = "display_order")
-    Integer displayOrder;
+    @Column(name = "answer_text", nullable = false)
+    String answerText;
 
     @CreationTimestamp
     @Column(name="created_at", nullable = false,  updatable = false)

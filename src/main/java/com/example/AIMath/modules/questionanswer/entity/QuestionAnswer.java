@@ -15,28 +15,27 @@ import java.time.Instant;
 @NoArgsConstructor
 @AllArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
-@Table(name = "questions")
-public class Question {
+@Table(name = "question_answers")
+public class QuestionAnswer {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     Long id;
-
     // Many lesson content belong to 1 lesson
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "lesson_id", nullable = false)
-    Lesson lesson;
+    @JoinColumn(name = "question_id", nullable = false)
+    Lesson questionId;
 
-    @Column(name = "question_type", nullable = false)
-    String questionType;
-
-    @Column(name= "content", nullable = false)
+    @Column(name = "content", nullable = false)
     String content;
 
-    @Column (name="difficulty")
-    String difficulty;
+    @Column(name= "is_correct")
+    Boolean isCorrect;
 
-    @Column(name="explanation")
-    String explanation;
+    @Column(name= "match_key")
+    Boolean matchKey;
+
+    @Column(name = "display_order")
+    Integer displayOrder;
 
     @CreationTimestamp
     @Column(name="created_at", nullable = false,  updatable = false)

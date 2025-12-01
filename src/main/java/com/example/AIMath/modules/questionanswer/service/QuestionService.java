@@ -5,7 +5,6 @@ import com.example.AIMath.modules.lesson.repository.LessonRepository;
 import com.example.AIMath.modules.questionanswer.dto.request.QuestionCreationRequest;
 import com.example.AIMath.modules.questionanswer.dto.request.QuestionUpdateRequest;
 import com.example.AIMath.modules.questionanswer.dto.response.QuestionResponse;
-import com.example.AIMath.modules.questionanswer.entity.Question;
 import com.example.AIMath.modules.questionanswer.mapper.QuestionMapper;
 import com.example.AIMath.modules.questionanswer.repository.QuestionRepository;
 import com.example.AIMath.shared.exception.AppException;
