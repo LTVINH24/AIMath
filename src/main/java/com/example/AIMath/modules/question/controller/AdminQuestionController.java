@@ -24,12 +24,12 @@ public class AdminQuestionController {
                 .result(questionService.createQuestion(request))
                 .build();
     }
-//    @PutMapping
-//    ApiResponse<QuestionResponse> updateLessonContent(@RequestBody @Valid QuestionUpdateRequest request) {
-//        return ApiResponse.<QuestionResponse>builder()
-//                .result(questionService.updateLessonContent(request))
-//                .build();
-//    }
+    @PutMapping
+    ApiResponse<QuestionResponse> updateLessonContent(@RequestBody @Valid QuestionUpdateRequest request) {
+        return ApiResponse.<QuestionResponse>builder()
+                .result(questionService.updateLessonContent(request))
+                .build();
+    }
 //    @DeleteMapping("/{id}")
 //    ApiResponse<Void> deleteLesson(@PathVariable Long id) {
 //        questionService.deleteLesson(id);
