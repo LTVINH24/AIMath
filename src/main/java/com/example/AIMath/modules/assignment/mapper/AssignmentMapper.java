@@ -3,10 +3,11 @@ package com.example.AIMath.modules.assignment.mapper;
 import com.example.AIMath.modules.assignment.dto.request.AssignmentCreationRequest;
 import com.example.AIMath.modules.assignment.dto.response.AssignmentResponse;
 import com.example.AIMath.modules.assignment.entity.Assignment;
+import com.example.AIMath.modules.assignmentquestion.mapper.AssignmentQuestionMapper;
 import org.mapstruct.*;
 
 @Mapper(componentModel = "spring", uses = {
-        AssignmentMapper.class
+        AssignmentQuestionMapper.class
 })
 public interface AssignmentMapper {
     @Mapping(target = "lesson", ignore = true)
