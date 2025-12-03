@@ -1,10 +1,12 @@
 package com.example.AIMath.modules.assignment.service;
 
 import com.example.AIMath.modules.assignment.dto.request.AssignmentCreationRequest;
+import com.example.AIMath.modules.assignment.dto.request.AssignmentUpdateRequest;
 import com.example.AIMath.modules.assignment.dto.response.AssignmentResponse;
 import com.example.AIMath.modules.assignment.entity.Assignment;
 import com.example.AIMath.modules.assignment.mapper.AssignmentMapper;
 import com.example.AIMath.modules.assignment.repository.AssignmentRepository;
+import com.example.AIMath.modules.assignmentquestion.dto.request.AssignmentQuestionUpdateRequest;
 import com.example.AIMath.modules.assignmentquestion.dto.response.AssignmentQuestionResponse;
 import com.example.AIMath.modules.assignmentquestion.entity.AssignmentQuestion;
 import com.example.AIMath.modules.assignmentquestion.mapper.AssignmentQuestionMapper;
@@ -19,6 +21,12 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.Iterator;
+import java.util.List;
+import java.util.Objects;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -45,6 +53,14 @@ public class AssignmentService {
         return assignmentMapper.toAssignmentResponse(assignmentRepository.save(assignment));
     }
 
+    @Transactional
+    public AssignmentResponse updateAssignment(AssignmentUpdateRequest request){
+        Assignment assignment = assignmentMapper.toAssignmentEntity(request);
+        updateAssignmentQuestion(assignment,request.getAssignmentQuestions());
+        return assignmentMapper.toAssignmentResponse(assignmentRepository.save(assignment));
+    }
+
+
     private void assignmentLinkToParent(Assignment assignment,AssignmentCreationRequest request) {
         int count=0;
         if(request.getLessonId()!=null)count++;
@@ -63,5 +79,37 @@ public class AssignmentService {
         else{
             assignment.setGrade(chapterService.getGradeOrThrow(request.getGradeId()));
         }
+    }
+
+    private void updateAssignmentQuestion(Assignment assignment, List<AssignmentQuestionUpdateRequest> requestQuestions){
+        Set<Long> requestIds = requestQuestions.stream()
+                .map(AssignmentQuestionUpdateRequest::getQuestionId)
+                .filter(Objects::nonNull)
+                .collect(Collectors.toSet());
+
+        Iterator<AssignmentQuestion> iterator = assignment.getAssignmentQuestions().iterator();
+        while(iterator.hasNext()){
+            AssignmentQuestion existing = iterator.next();
+            if(!requestIds.contains(existing.getQuestion().getId())){
+                existing.setAssignment(null);
+                iterator.remove();
+
+            }
+        }
+        requestQuestions.forEach(requestQuestion -> {
+            AssignmentQuestion existing = assignment.getAssignmentQuestions().stream()
+                    .filter(aq->aq.getQuestion().getId().equals(requestQuestion.getQuestionId()))
+                    .findFirst()
+                    .orElse(null);
+            if(existing!=null){
+                assignmentQuestionMapper.updateAssignmentQuestion(existing, requestQuestion);
+            }
+            else{
+                Question question = questionService.getQuestionOrThrow(requestQuestion.getQuestionId());
+                AssignmentQuestion assignmentQuestion = assignmentQuestionMapper.toAssignmentQuestionEntity(requestQuestion);
+                assignmentQuestion.setQuestion(question);
+                assignment.addAssignmentQuestion(assignmentQuestion);
+            }
+        });
     }
 }

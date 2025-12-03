@@ -26,12 +26,16 @@ public class AdminAssignmentController {
                 .result(assignmentService.createAssignment(request))
                 .build();
     }
-//    @PutMapping
-//    ApiResponse<AssignmentResponse> updateLessonContent(@RequestBody @Valid AssignmentUpdateRequest request) {
-//        return ApiResponse.<AssignmentResponse>builder()
-//                .result(assignmentService.updateQuestion(request))
-//                .build();
-//    }
+    @PutMapping
+    ApiResponse<AssignmentResponse> updateAssignment(@RequestBody @Valid AssignmentUpdateRequest request) {
+        return ApiResponse.<AssignmentResponse>builder()
+                .result(assignmentService.updateAssignment(request))
+                .build();
+    }
+
+
+
+
 //    @DeleteMapping("/{id}")
 //    ApiResponse<Void> deleteQuestion(@PathVariable Long id) {
 //        assignmentService.deleteQuestion(id);
