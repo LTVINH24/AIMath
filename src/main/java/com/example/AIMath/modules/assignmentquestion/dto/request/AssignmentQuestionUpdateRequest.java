@@ -1,6 +1,6 @@
 package com.example.AIMath.modules.assignmentquestion.dto.request;
 
-import com.example.AIMath.modules.assignmentquestion.enums.AssignmentType;
+
 import com.example.AIMath.modules.questionanswer.dto.request.AnswerUpdateRequest;
 import com.example.AIMath.modules.questionfillblank.dto.request.FillBlankAnswerUpdateRequest;
 import jakarta.validation.constraints.NotBlank;
@@ -17,15 +17,9 @@ import java.util.List;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class AssignmentQuestionUpdateRequest {
     @NotNull(message = "FIELD_CANNOT_BE_EMPTY")
-    Long id;
+    Long questionId;
     @NotNull(message = "FIELD_CANNOT_BE_EMPTY")
-    Long lessonId;
-    @NotNull(message = "FIELD_CANNOT_BE_EMPTY")
-    AssignmentType assignmentType;
-    @NotBlank(message = "FIELD_CANNOT_BE_EMPTY")
-    String content;
-    String difficulty;
-    String explanation;
-    List<AnswerUpdateRequest> questionAnswers;
-    List<FillBlankAnswerUpdateRequest>questionFillBlankAnswers;
+    Double points;
+    @NotNull (message = "FIELD_CANNOT_BE_EMPTY")
+    Integer displayOrder;
 }

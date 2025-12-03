@@ -17,5 +17,5 @@ public class AssignmentResponse {
     Long lessonId;
     Long chapterId;
     Long gradeId;
-    List<AssignmentQuestionResponse> questions;
+    List<AssignmentQuestionResponse> assignmentQuestions;
 }

@@ -13,28 +13,29 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/admin/questions")
+@RequestMapping("/api/admin/assignments")
 @RequiredArgsConstructor
 @FieldDefaults(level = lombok.AccessLevel.PRIVATE, makeFinal = true)
 @PreAuthorize("hasRole('ADMIN')")
 public class AdminAssignmentController {
     AssignmentService assignmentService;
     @PostMapping
-    ApiResponse<AssignmentResponse> createQuestion(@RequestBody @Valid AssignmentCreationRequest request) {
+    ApiResponse<AssignmentResponse> createAssignment(@RequestBody @Valid AssignmentCreationRequest request) {
+        System.out.println(request.getName());
         return ApiResponse.<AssignmentResponse>builder()
-                .result(assignmentService.createQuestion(request))
+                .result(assignmentService.createAssignment(request))
                 .build();
     }
-    @PutMapping
-    ApiResponse<AssignmentResponse> updateLessonContent(@RequestBody @Valid AssignmentUpdateRequest request) {
-        return ApiResponse.<AssignmentResponse>builder()
-                .result(assignmentService.updateQuestion(request))
-                .build();
-    }
-    @DeleteMapping("/{id}")
-    ApiResponse<Void> deleteQuestion(@PathVariable Long id) {
-        assignmentService.deleteQuestion(id);
-        return ApiResponse.<Void>builder()
-                .build();
-    }
+//    @PutMapping
+//    ApiResponse<AssignmentResponse> updateLessonContent(@RequestBody @Valid AssignmentUpdateRequest request) {
+//        return ApiResponse.<AssignmentResponse>builder()
+//                .result(assignmentService.updateQuestion(request))
+//                .build();
+//    }
+//    @DeleteMapping("/{id}")
+//    ApiResponse<Void> deleteQuestion(@PathVariable Long id) {
+//        assignmentService.deleteQuestion(id);
+//        return ApiResponse.<Void>builder()
+//                .build();
+//    }
 }

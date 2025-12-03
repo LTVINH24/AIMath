@@ -36,6 +36,7 @@ public class Assignment {
     String description;
 
     @Column(name = "assignment_type", nullable = false)
+    @Enumerated(EnumType.STRING)
     AssignmentType assignmentType;
 
     @Column(name="duration_minutes")
