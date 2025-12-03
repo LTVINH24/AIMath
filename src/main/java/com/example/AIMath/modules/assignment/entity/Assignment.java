@@ -1,8 +1,9 @@
 package com.example.AIMath.modules.assignment.entity;
 
+import com.example.AIMath.modules.assignment.enums.AssignmentType;
+import com.example.AIMath.modules.chapter.entity.Chapter;
+import com.example.AIMath.modules.grade.entity.Grade;
 import com.example.AIMath.modules.lesson.entity.Lesson;
-import com.example.AIMath.modules.questionanswer.entity.QuestionAnswer;
-import com.example.AIMath.modules.questionfillblank.entity.QuestionFillBlankAnswer;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -10,8 +11,7 @@ import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.Instant;
-import java.util.ArrayList;
-import java.util.List;
+
 
 @Entity
 @Setter
@@ -20,36 +20,35 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
-@Table(name = "questions")
+@Table(name = "assignments")
 public class Assignment {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     Long id;
 
-    // Many lesson content belong to 1 lesson
+    @Column(name = "name", nullable = false)
+    String name;
+
+    @Column(name = "description")
+    String description;
+
+    @Column(name = "assignment_type", nullable = false)
+    AssignmentType assignmentType;
+
+    @Column(name="duration_minutes")
+    Integer durationMinutes;
+
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "lesson_id", nullable = false)
+    @JoinColumn(name = "lesson_id")
     Lesson lesson;
 
-    @Column(name = "question_type", nullable = false)
-    String questionType;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "chapter_id")
+    Chapter chapter;
 
-    @Column(name= "content", nullable = false)
-    String content;
-
-    @Column (name="difficulty")
-    String difficulty;
-
-    @Column(name="explanation")
-    String explanation;
-
-    @OneToMany(mappedBy = "question", cascade = CascadeType.ALL, orphanRemoval = true)
-    @Builder.Default
-    List<QuestionAnswer> questionAnswers = new ArrayList<>();
-
-    @OneToMany(mappedBy = "question", cascade = CascadeType.ALL, orphanRemoval = true)
-    @Builder.Default
-    List<QuestionFillBlankAnswer> questionFillBlankAnswers = new ArrayList<>();
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "grade_id")
+    Grade grade;
 
     @CreationTimestamp
     @Column(name="created_at", nullable = false,  updatable = false)
@@ -58,20 +57,5 @@ public class Assignment {
     @Column(name="updated_at")
     Instant updatedAt;
 
-    public void addQuestionAnswer(QuestionAnswer answer) {
-        questionAnswers.add(answer);
-        answer.setQuestion(this);
-    }
-    public void removeQuestionAnswer(QuestionAnswer answer) {
-        questionAnswers.remove(answer);
-        answer.setQuestion(null);
-    }
-    public void addQuestionFillBlankAnswer(QuestionFillBlankAnswer answer) {
-        questionFillBlankAnswers.add(answer);
-        answer.setQuestion(this);
-    }
-    public void removeQuestionFillBlankAnswer(QuestionFillBlankAnswer answer) {
-        questionFillBlankAnswers.remove(answer);
-        answer.setQuestion(null);
-    }
+
 }
