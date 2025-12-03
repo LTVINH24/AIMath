@@ -22,6 +22,7 @@ import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Instant;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Objects;
@@ -58,6 +59,7 @@ public class AssignmentService {
 
         Assignment assignment = getAssignmentOrThrow(request.getId());
         assignmentMapper.updateAssignment(assignment,request);
+        assignment.setUpdatedAt(Instant.now());
         assignmentLinkToParent(assignment,assignmentMapper.toAssignmentCreationRequest(request));
         updateAssignmentQuestion(assignment,request.getAssignmentQuestions());
         return assignmentMapper.toAssignmentResponse(assignmentRepository.save(assignment));

@@ -23,6 +23,7 @@ public interface AssignmentMapper {
     @Mapping(target = "lesson", ignore = true)
     @Mapping(target = "chapter", ignore = true)
     @Mapping(target = "grade", ignore = true)
+    @Mapping(target = "updatedAt",  ignore = true)
     @Mapping(target = "assignmentQuestions", ignore = true)
     void updateAssignment(@MappingTarget Assignment assignment, AssignmentUpdateRequest request);
 
