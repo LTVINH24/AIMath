@@ -55,7 +55,10 @@ public class AssignmentService {
 
     @Transactional
     public AssignmentResponse updateAssignment(AssignmentUpdateRequest request){
-        Assignment assignment = assignmentMapper.toAssignmentEntity(request);
+
+        Assignment assignment = getAssignmentOrThrow(request.getId());
+        assignmentMapper.updateAssignment(assignment,request);
+        assignmentLinkToParent(assignment,assignmentMapper.toAssignmentCreationRequest(request));
         updateAssignmentQuestion(assignment,request.getAssignmentQuestions());
         return assignmentMapper.toAssignmentResponse(assignmentRepository.save(assignment));
     }
@@ -70,6 +73,9 @@ public class AssignmentService {
         {
             throw new AppException(ErrorCode.INVALID_ASSIGNMENT_TYPE);
         }
+        assignment.setLesson(null);
+        assignment.setChapter(null);
+        assignment.setGrade(null);
         if(request.getLessonId()!=null){
             assignment.setLesson(lessonService.getLessonOrThrow(request.getLessonId()));
         }
@@ -80,6 +86,7 @@ public class AssignmentService {
             assignment.setGrade(chapterService.getGradeOrThrow(request.getGradeId()));
         }
     }
+
 
     private void updateAssignmentQuestion(Assignment assignment, List<AssignmentQuestionUpdateRequest> requestQuestions){
         Set<Long> requestIds = requestQuestions.stream()
@@ -93,7 +100,6 @@ public class AssignmentService {
             if(!requestIds.contains(existing.getQuestion().getId())){
                 existing.setAssignment(null);
                 iterator.remove();
-
             }
         }
         requestQuestions.forEach(requestQuestion -> {
@@ -111,5 +117,10 @@ public class AssignmentService {
                 assignment.addAssignmentQuestion(assignmentQuestion);
             }
         });
+    }
+
+    public Assignment getAssignmentOrThrow(Long id){
+        return assignmentRepository.findById(id)
+                .orElseThrow(() -> new AppException(ErrorCode.RESOURCE_NOT_FOUND));
     }
 }
