@@ -1,6 +1,7 @@
 package com.example.AIMath.modules.assignment.entity;
 
 import com.example.AIMath.modules.assignment.enums.AssignmentType;
+import com.example.AIMath.modules.assignmentquestion.entity.AssignmentQuestion;
 import com.example.AIMath.modules.chapter.entity.Chapter;
 import com.example.AIMath.modules.grade.entity.Grade;
 import com.example.AIMath.modules.lesson.entity.Lesson;
@@ -11,6 +12,8 @@ import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
 
 
 @Entity
@@ -49,6 +52,10 @@ public class Assignment {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "grade_id")
     Grade grade;
+
+    @OneToMany(mappedBy = "assignment", cascade = CascadeType.ALL, orphanRemoval = true)
+    @Builder.Default
+    private List<AssignmentQuestion> assignmentQuestions = new ArrayList<>();
 
     @CreationTimestamp
     @Column(name="created_at", nullable = false,  updatable = false)

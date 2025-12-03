@@ -3,7 +3,7 @@ package com.example.AIMath.modules.assignment.controller;
 
 import com.example.AIMath.modules.assignment.dto.request.AssignmentCreationRequest;
 import com.example.AIMath.modules.assignment.dto.request.AssignmentUpdateRequest;
-import com.example.AIMath.modules.assignment.dto.response.AssignmentAdminResponse;
+import com.example.AIMath.modules.assignment.dto.response.AssignmentResponse;
 import com.example.AIMath.modules.assignment.service.AssignmentService;
 import com.example.AIMath.shared.dto.ApiResponse;
 import jakarta.validation.Valid;
@@ -20,14 +20,14 @@ import org.springframework.web.bind.annotation.*;
 public class AdminAssignmentController {
     AssignmentService assignmentService;
     @PostMapping
-    ApiResponse<AssignmentAdminResponse> createQuestion(@RequestBody @Valid AssignmentCreationRequest request) {
-        return ApiResponse.<AssignmentAdminResponse>builder()
+    ApiResponse<AssignmentResponse> createQuestion(@RequestBody @Valid AssignmentCreationRequest request) {
+        return ApiResponse.<AssignmentResponse>builder()
                 .result(assignmentService.createQuestion(request))
                 .build();
     }
     @PutMapping
-    ApiResponse<AssignmentAdminResponse> updateLessonContent(@RequestBody @Valid AssignmentUpdateRequest request) {
-        return ApiResponse.<AssignmentAdminResponse>builder()
+    ApiResponse<AssignmentResponse> updateLessonContent(@RequestBody @Valid AssignmentUpdateRequest request) {
+        return ApiResponse.<AssignmentResponse>builder()
                 .result(assignmentService.updateQuestion(request))
                 .build();
     }

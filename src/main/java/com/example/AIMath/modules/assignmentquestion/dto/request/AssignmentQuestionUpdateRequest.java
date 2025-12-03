@@ -15,7 +15,7 @@ import java.util.List;
 @AllArgsConstructor
 @Builder
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class AssignmentUpdateRequest {
+public class AssignmentQuestionUpdateRequest {
     @NotNull(message = "FIELD_CANNOT_BE_EMPTY")
     Long id;
     @NotNull(message = "FIELD_CANNOT_BE_EMPTY")

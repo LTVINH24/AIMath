@@ -19,7 +19,8 @@ public enum ErrorCode {
     INVALID_OLD_PASSWORD(1010, "Old password is incorrect",HttpStatus.BAD_REQUEST),
     ERROR_FIND_RESOURCE(1011, "There was an error accessing the resource",HttpStatus.INTERNAL_SERVER_ERROR),
     RESOURCE_NOT_FOUND(1012, "Resource not found",HttpStatus.INTERNAL_SERVER_ERROR),
-    FIELD_CANNOT_BE_EMPTY(1013, "Field cannot be empty",HttpStatus.BAD_REQUEST)
+    FIELD_CANNOT_BE_EMPTY(1013, "Field cannot be empty",HttpStatus.BAD_REQUEST),
+    INVALID_ASSIGNMENT_TYPE(1014, "Assignment must belong to exactly ONE of Lesson, Chapter, or Grade",HttpStatus.BAD_REQUEST)
 
             ;
     private int code;

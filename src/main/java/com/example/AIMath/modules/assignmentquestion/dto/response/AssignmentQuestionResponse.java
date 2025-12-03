@@ -9,13 +9,9 @@ import java.util.List;
 
 @Data
 @Builder
-public class AssignmentAdminResponse {
+public class AssignmentQuestionResponse {
     Long id;
-    String lessonId;
-    String questionType;
-    String content;
-    String difficulty;
-    String explanation;
-    List<QuestionAnswerAdminResponse> questionAnswers;
-    List<QuestionFillBlankAnswerAdminResponse> questionFillBlankAnswers;
+    Long questionId;
+    Double points;
+    Integer displayOrder;
 }

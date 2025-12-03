@@ -1,6 +1,7 @@
 package com.example.AIMath.modules.assignment.dto.request;
 
 import com.example.AIMath.modules.assignment.enums.AssignmentType;
+import com.example.AIMath.modules.assignmentquestion.dto.request.AssignmentQuestionCreationRequest;
 import com.example.AIMath.modules.questionanswer.dto.request.AnswerCreationRequest;
 import com.example.AIMath.modules.questionfillblank.dto.request.FillBlankAnswerCreationRequest;
 import jakarta.validation.constraints.NotBlank;
@@ -10,20 +11,21 @@ import lombok.experimental.FieldDefaults;
 
 import java.util.List;
 
-@Data
+@Setter
+@Getter
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class AssignmentCreationRequest {
-    @NotNull(message = "FIELD_CANNOT_BE_EMPTY")
-    Long lessonId;
+    @NotBlank(message = "FIELD_CANNOT_BE_EMPTY")
+    String name;
+    String description;
     @NotNull(message = "FIELD_CANNOT_BE_EMPTY")
     AssignmentType assignmentType;
-    @NotBlank(message = "FIELD_CANNOT_BE_EMPTY")
-    String content;
-    String difficulty;
-    String explanation;
-    List<AnswerCreationRequest> questionAnswers;
-    List<FillBlankAnswerCreationRequest>questionFillBlankAnswers;
+    Integer durationMinutes;
+    Long lessonId;
+    Long chapterId;
+    Long gradeId;
+    List<AssignmentQuestionCreationRequest> assignmentQuestions;
 }
