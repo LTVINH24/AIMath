@@ -76,6 +76,11 @@ public class QuestionService {
         return questionMapper.toQuestionAdminResponse(questionRepository.save(question));
     }
 
+    @Transactional
+    public void deleteQuestion(Long id){
+        Question question = getQuestionOrThrow(id);
+        questionRepository.delete(question);
+    }
     private void updateQuestionAnswers(Question question, List<AnswerUpdateRequest> request)
     {
         Set<Long> requestAnswerIds = request.stream()
@@ -141,6 +146,8 @@ public class QuestionService {
             }
         });
     }
+
+
 
     private Question getQuestionOrThrow(Long id){
         return questionRepository.findById(id)

@@ -31,10 +31,10 @@ public class AdminQuestionController {
                 .result(questionService.updateQuestion(request))
                 .build();
     }
-//    @DeleteMapping("/{id}")
-//    ApiResponse<Void> deleteLesson(@PathVariable Long id) {
-//        questionService.deleteLesson(id);
-//        return ApiResponse.<Void>builder()
-//                .build();
-//    }
+    @DeleteMapping("/{id}")
+    ApiResponse<Void> deleteQuestion(@PathVariable Long id) {
+        questionService.deleteQuestion(id);
+        return ApiResponse.<Void>builder()
+                .build();
+    }
 }
