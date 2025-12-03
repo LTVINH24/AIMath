@@ -65,6 +65,12 @@ public class AssignmentService {
         return assignmentMapper.toAssignmentResponse(assignmentRepository.save(assignment));
     }
 
+    @Transactional
+    public void deleteAssignment(Long id){
+        Assignment assignment = getAssignmentOrThrow(id);
+        assignmentRepository.delete(assignment);
+    }
+
 
     private void assignmentLinkToParent(Assignment assignment,AssignmentCreationRequest request) {
         int count=0;

@@ -34,10 +34,10 @@ public class AdminAssignmentController {
     }
 
 
-//    @DeleteMapping("/{id}")
-//    ApiResponse<Void> deleteQuestion(@PathVariable Long id) {
-//        assignmentService.deleteQuestion(id);
-//        return ApiResponse.<Void>builder()
-//                .build();
-//    }
+    @DeleteMapping("/{id}")
+    ApiResponse<Void> deleteQuestion(@PathVariable Long id) {
+        assignmentService.deleteAssignment(id);
+        return ApiResponse.<Void>builder()
+                .build();
+    }
 }
