@@ -149,7 +149,7 @@ public class QuestionService {
 
 
 
-    private Question getQuestionOrThrow(Long id){
+    public Question getQuestionOrThrow(Long id){
         return questionRepository.findById(id)
                 .orElseThrow(()->new AppException(ErrorCode.RESOURCE_NOT_FOUND));
     }

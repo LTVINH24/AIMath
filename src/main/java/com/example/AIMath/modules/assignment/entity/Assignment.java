@@ -64,5 +64,8 @@ public class Assignment {
     @Column(name="updated_at")
     Instant updatedAt;
 
-
+    public void addAssignmentQuestion(AssignmentQuestion assignmentQuestion) {
+        assignmentQuestions.add(assignmentQuestion);
+        assignmentQuestion.setAssignment(this);
+    }
 }
