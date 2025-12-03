@@ -6,6 +6,7 @@ import com.example.AIMath.modules.lesson.service.LessonService;
 import com.example.AIMath.modules.question.dto.request.QuestionCreationRequest;
 import com.example.AIMath.modules.question.dto.request.QuestionUpdateRequest;
 import com.example.AIMath.modules.question.dto.response.QuestionAdminResponse;
+import com.example.AIMath.modules.question.dto.response.QuestionResponse;
 import com.example.AIMath.modules.question.entity.Question;
 import com.example.AIMath.modules.question.mapper.QuestionMapper;
 import com.example.AIMath.modules.question.repository.QuestionRepository;
@@ -147,7 +148,10 @@ public class QuestionService {
         });
     }
 
-
+    public QuestionResponse getQuestionById(Long id){
+        Question question = getQuestionOrThrow(id);
+        return questionMapper.toQuestionResponse(question);
+    }
 
     public Question getQuestionOrThrow(Long id){
         return questionRepository.findById(id)
