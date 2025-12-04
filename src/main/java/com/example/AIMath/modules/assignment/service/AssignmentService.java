@@ -136,6 +136,11 @@ public class AssignmentService {
         });
     }
 
+    public AssignmentResponse getAssigmentById(Long id){
+        Assignment assignment = getAssignmentOrThrow(id);
+        return assignmentMapper.toAssignmentResponse(assignment);
+    }
+
     public Assignment getAssignmentOrThrow(Long id){
         return assignmentRepository.findById(id)
                 .orElseThrow(() -> new AppException(ErrorCode.RESOURCE_NOT_FOUND));
