@@ -1,13 +1,14 @@
 package com.example.AIMath.modules.assignment.service;
 
 import com.example.AIMath.modules.assignment.dto.request.AssignmentCreationRequest;
+import com.example.AIMath.modules.assignment.dto.request.AssignmentFilterRequest;
 import com.example.AIMath.modules.assignment.dto.request.AssignmentUpdateRequest;
 import com.example.AIMath.modules.assignment.dto.response.AssignmentResponse;
 import com.example.AIMath.modules.assignment.entity.Assignment;
 import com.example.AIMath.modules.assignment.mapper.AssignmentMapper;
 import com.example.AIMath.modules.assignment.repository.AssignmentRepository;
+import com.example.AIMath.modules.assignment.repository.AssignmentSpecs;
 import com.example.AIMath.modules.assignmentquestion.dto.request.AssignmentQuestionUpdateRequest;
-import com.example.AIMath.modules.assignmentquestion.dto.response.AssignmentQuestionResponse;
 import com.example.AIMath.modules.assignmentquestion.entity.AssignmentQuestion;
 import com.example.AIMath.modules.assignmentquestion.mapper.AssignmentQuestionMapper;
 import com.example.AIMath.modules.chapter.service.ChapterService;
@@ -19,6 +20,9 @@ import com.example.AIMath.shared.exception.ErrorCode;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -71,6 +75,11 @@ public class AssignmentService {
         assignmentRepository.delete(assignment);
     }
 
+    public Page<AssignmentResponse> getAllAssignments(AssignmentFilterRequest filter, Pageable pageable){
+        Specification<Assignment> spec = AssignmentSpecs.filterBy(filter);
+        Page<Assignment> pageResult = assignmentRepository.findAll(spec, pageable);
+        return pageResult.map(assignmentMapper::toAssignmentResponse);
+    }
 
     private void assignmentLinkToParent(Assignment assignment,AssignmentCreationRequest request) {
         int count=0;
