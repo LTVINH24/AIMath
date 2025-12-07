@@ -19,21 +19,22 @@ import java.util.List;
 @FieldDefaults(level = lombok.AccessLevel.PRIVATE, makeFinal = true)
 public class AssignmentController {
     AssignmentService assignmentService;
-
-    @GetMapping
-    public ApiResponse<Page<AssignmentResponse>> getAll(
-            @ModelAttribute AssignmentFilterRequest filter,
-            @PageableDefault(size = 10) Pageable pageable)
-    {
-        Page<AssignmentResponse> result = assignmentService.getAllAssignments(filter, pageable);
-        return ApiResponse.<Page<AssignmentResponse>>builder()
-                .result(result)
-                .build();
-    }
     @GetMapping("/lessons/{id}")
-    ApiResponse<List<AssignmentResponse>> getAssignmentById(@PathVariable Long id) {
+    ApiResponse<List<AssignmentResponse>> getAssignmentByLessonsId(@PathVariable Long id) {
         return ApiResponse.<List<AssignmentResponse>>builder()
                 .result(assignmentService.getAssignmentByLessonId(id))
+                .build();
+    }
+    @GetMapping("/chapters/{id}")
+    ApiResponse<List<AssignmentResponse>> getAssignmentByChapterId(@PathVariable Long id) {
+        return ApiResponse.<List<AssignmentResponse>>builder()
+                .result(assignmentService.getAssignmentByChapterId(id))
+                .build();
+    }
+    @GetMapping("/grades/{id}")
+    ApiResponse<List<AssignmentResponse>> getAssignmentByGradeId(@PathVariable Long id) {
+        return ApiResponse.<List<AssignmentResponse>>builder()
+                .result(assignmentService.getAssignmentByGradeId(id))
                 .build();
     }
 }

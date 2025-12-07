@@ -142,7 +142,18 @@ public class AssignmentService {
                 .map(assignmentMapper::toAssignmentResponse)
                 .toList();
     }
-
+    public List<AssignmentResponse> getAssignmentByChapterId(Long id){
+        return assignmentRepository.findByChapterId(id)
+                .stream()
+                .map(assignmentMapper::toAssignmentResponse)
+                .toList();
+    }
+    public List<AssignmentResponse> getAssignmentByGradeId(Long id){
+        return assignmentRepository.findByGradeId(id)
+                .stream()
+                .map(assignmentMapper::toAssignmentResponse)
+                .toList();
+    }
     public AssignmentResponse getAssigmentById(Long id){
         Assignment assignment = getAssignmentOrThrow(id);
         return assignmentMapper.toAssignmentResponse(assignment);
