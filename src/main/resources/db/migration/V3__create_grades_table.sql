@@ -27,6 +27,18 @@ CREATE INDEX IF NOT EXISTS idx_is_active ON grades(is_active);
 INSERT INTO grades (name, description, display_order)
 VALUES ('Lớp 1', 'Chương trình Toán lớp 1', 1);
 
+INSERT INTO grades (name, description, display_order)
+VALUES ('Lớp 2', 'Chương trình Toán lớp 2', 2);
+
+INSERT INTO grades (name, description, display_order)
+VALUES ('Lớp 3', 'Chương trình Toán lớp 3', 3);
+
+INSERT INTO grades (name, description, display_order)
+VALUES ('Lớp 4', 'Chương trình Toán lớp 4', 4);
+
+INSERT INTO grades (name, description, display_order)
+VALUES ('Lớp 5', 'Chương trình Toán lớp 5', 5);
+
 -- Trigger function for auto updating updated_at
 CREATE OR REPLACE FUNCTION update_grades_updated_at()
 RETURNS TRIGGER AS $$

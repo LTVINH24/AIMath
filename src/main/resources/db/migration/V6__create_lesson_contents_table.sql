@@ -36,4 +36,18 @@ CREATE TRIGGER trg_lesson_contents_updated_at
     BEFORE UPDATE ON lesson_contents
     FOR EACH ROW
 EXECUTE FUNCTION update_updated_at_column();
+-- Insert sample data for lessons
+INSERT INTO lesson_contents (lesson_id, content_type, content_url) VALUES
+(1, 'VIDEO', 'https://www.youtube.com/watch?v=MqMSLydhvkA&list=PLPUZuj69QZufdf4NvUAalcveRV_dNjTOQ&index=4'),
+(1, 'SLIDE', 'https://aimaths.fitbiz.io.vn/pdfs/1_6.pdf'),
+(2, 'VIDEO', 'https://www.youtube.com/watch?v=hnaYxHEgcXo&list=PLPUZuj69QZufdf4NvUAalcveRV_dNjTOQ&index=5'),
+(2, 'SLIDE', 'https://aimaths.fitbiz.io.vn/pdfs/1_7.pdf'),
+(3, 'VIDEO', 'https://www.youtube.com/watch?v=Vk-4hm3Toq4&list=PLPUZuj69QZufdf4NvUAalcveRV_dNjTOQ&index=5&pp=iAQB'),
+(3, 'SLIDE', 'https://aimaths.fitbiz.io.vn/pdfs/1_8.pdf'),
+(4, 'VIDEO', 'https://www.youtube.com/watch?v=_t7rRVJRqUA&list=PLPUZuj69QZufdf4NvUAalcveRV_dNjTOQ&index=6&pp=iAQB'),
+(4, 'SLIDE', 'https://aimaths.fitbiz.io.vn/pdfs/1_9.pdf'),
+(5, 'VIDEO', 'https://www.youtube.com/watch?v=_t7rRVJRqUA&list=PLPUZuj69QZufdf4NvUAalcveRV_dNjTOQ&index=6&pp=iAQB'),
+(5, 'SLIDE', 'https://aimaths.fitbiz.io.vn/pdfs/1_10.pdf'),
+(6, 'VIDEO', 'youtube.com/watch?v=njnYV9eAqE8&list=PLPUZuj69QZufdf4NvUAalcveRV_dNjTOQ&index=7&pp=iAQB'),
+(6, 'SLIDE', 'https://aimaths.fitbiz.io.vn/pdfs/1_11.pdf');
 

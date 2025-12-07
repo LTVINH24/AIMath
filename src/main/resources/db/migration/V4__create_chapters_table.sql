@@ -49,7 +49,9 @@ CREATE TRIGGER trg_chapters_updated_at
 EXECUTE FUNCTION update_updated_at_column();
 
 -- Insert sample data for Grade 1
-INSERT INTO chapters (grade_id, name, description, display_order) VALUES
-(1, 'Chương 1: Làm quen với các số', 'Nhận biết số, đếm số từ 1 đến 10', 1),
-(1, 'Chương 2: Phép cộng', 'Giới thiệu phép cộng cơ bản trong phạm vi 10', 2),
-(1, 'Chương 3: Phép trừ', 'Giới thiệu phép trừ cơ bản trong phạm vi 10', 3);
+INSERT INTO chapters (grade_id, name, description, display_order,estimated_hours) VALUES
+(1, 'Chương 1: Làm quen với một số hình', 'Nhận biết số, đếm số từ 1 đến 10', 1, 1.5),
+(1, 'Chương 2: Các số đến 10', 'Giới thiệu phép tính cơ bản trong phạm vi 10', 2, 2.0),
+(1, 'Chương 3: Phép cộng, phép trừ trong phạm vi 10', 'Giới thiệu phép cộng, phép trừ cơ bản trong phạm vi 10', 3, 1.5),
+(1, 'Chương 4: Các số đến 20', 'Giới thiệu các số và các phép tính trong giới hạn 20', 4, 2.0),
+(1, 'Chương 5: Các số đến 100', 'Giới thiệu các số và các phép tính trong giới hạn 100', 5, 2.0);

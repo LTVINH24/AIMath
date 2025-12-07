@@ -8,7 +8,6 @@ import com.example.AIMath.modules.grade.mapper.GradeMapper;
 import com.example.AIMath.modules.grade.repository.GradeRepository;
 import com.example.AIMath.shared.exception.AppException;
 import com.example.AIMath.shared.exception.ErrorCode;
-import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

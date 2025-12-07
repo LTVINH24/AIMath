@@ -91,12 +91,12 @@ public class ChapterService {
     }
 
     // Helpers functions
-    private Grade getGradeOrThrow(Long gradeId) {
+    public Grade getGradeOrThrow(Long gradeId) {
         return gradeRepo.findById(gradeId)
                 .orElseThrow(() -> new AppException(ErrorCode.RESOURCE_NOT_FOUND));
     }
 
-    private Chapter getChapterOrThrow(Long chapterId) {
+    public Chapter getChapterOrThrow(Long chapterId) {
         return chapterRepo.findById(chapterId)
                 .orElseThrow(() -> new AppException(ErrorCode.RESOURCE_NOT_FOUND));
     }
