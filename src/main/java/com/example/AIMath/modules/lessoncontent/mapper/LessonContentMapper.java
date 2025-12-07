@@ -16,6 +16,7 @@ public interface LessonContentMapper {
 
     @Mapping(target = "lessonId", source = "lesson.id")
     LessonContentResponse toLessonContentResponse(LessonContent lessonContent);
+    @Mapping(target = "lessonId", source = "lesson.id")
     List<LessonContentResponse> toLessonContentResponses(List<LessonContent> lessonContents);
 
     @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
