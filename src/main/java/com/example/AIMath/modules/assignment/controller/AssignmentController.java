@@ -11,6 +11,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/assignments")
 @RequiredArgsConstructor
@@ -28,11 +30,10 @@ public class AssignmentController {
                 .result(result)
                 .build();
     }
-    @GetMapping("/{id}")
-    ApiResponse<AssignmentResponse> getAssignmentById(@PathVariable Long id) {
-        return ApiResponse.<AssignmentResponse>builder()
-                .result(assignmentService.getAssigmentById(id))
+    @GetMapping("/lessons/{id}")
+    ApiResponse<List<AssignmentResponse>> getAssignmentById(@PathVariable Long id) {
+        return ApiResponse.<List<AssignmentResponse>>builder()
+                .result(assignmentService.getAssignmentByLessonId(id))
                 .build();
     }
-
 }

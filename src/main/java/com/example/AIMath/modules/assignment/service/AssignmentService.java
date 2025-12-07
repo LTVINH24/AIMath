@@ -136,6 +136,13 @@ public class AssignmentService {
         });
     }
 
+    public List<AssignmentResponse> getAssignmentByLessonId(Long id){
+        return assignmentRepository.findByLessonId(id)
+                .stream()
+                .map(assignmentMapper::toAssignmentResponse)
+                .toList();
+    }
+
     public AssignmentResponse getAssigmentById(Long id){
         Assignment assignment = getAssignmentOrThrow(id);
         return assignmentMapper.toAssignmentResponse(assignment);
