@@ -9,4 +9,6 @@ import java.util.List;
 public interface AssignmentRepository extends JpaRepository<Assignment, Long>, JpaSpecificationExecutor<Assignment>
 {
     List<Assignment> findByLessonId(Long id);
+    List<Assignment> findByChapterId(Long chapterId);
+    List<Assignment> findByGradeId(Long gradeId);
 }

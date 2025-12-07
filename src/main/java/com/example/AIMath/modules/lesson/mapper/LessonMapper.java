@@ -5,13 +5,16 @@ import com.example.AIMath.modules.lesson.dto.request.LessonUpdateRequest;
 import com.example.AIMath.modules.lesson.dto.response.LessonDetailResponse;
 import com.example.AIMath.modules.lesson.dto.response.LessonResponse;
 import com.example.AIMath.modules.lesson.entity.Lesson;
+import com.example.AIMath.modules.lessoncontent.mapper.LessonContentMapper;
 import com.example.AIMath.modules.user.dto.request.UserCreationRequest;
 import com.example.AIMath.modules.user.dto.request.UserUpdateRequest;
 import com.example.AIMath.modules.user.dto.response.UserResponse;
 import com.example.AIMath.modules.user.entity.User;
 import org.mapstruct.*;
 
-@Mapper(componentModel = "spring")
+@Mapper(componentModel = "spring",uses = {
+        LessonContentMapper.class
+})
 public interface LessonMapper {
 
     @Mapping(target = "chapter", ignore = true) // service automatically set grade
