@@ -44,14 +44,4 @@ public class AdminAssignmentController {
         return ApiResponse.<Void>builder()
                 .build();
     }
-    @GetMapping
-    public ApiResponse<Page<AssignmentResponse>> getAll(
-            @ModelAttribute AssignmentFilterRequest filter,
-            @PageableDefault(size = 10) Pageable pageable)
-    {
-        Page<AssignmentResponse> result = assignmentService.getAllAssignments(filter, pageable);
-        return ApiResponse.<Page<AssignmentResponse>>builder()
-                .result(result)
-                .build();
-    }
 }

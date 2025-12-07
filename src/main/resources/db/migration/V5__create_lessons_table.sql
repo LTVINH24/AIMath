@@ -49,4 +49,9 @@ EXECUTE FUNCTION update_updated_at_column();
 
 -- Insert sample data for Grade 1
 INSERT INTO lessons (chapter_id, name, description, display_order) VALUES
-(1, 'Bài 1: Làm quen với các số', 'Nhận biết số, đếm số từ 1 đến 10', 1);
+(2, 'Bài 6: Các số 1, 2, 3', 'Nhận biết số, đếm số từ 1 đến 3', 1),
+(2, 'Bài 7: Các số 4, 5', 'Nhận biết số, đếm số từ 1 đến 3', 2),
+(2, 'Bài 8: Tách - Gộp số', 'Tách gộp số', 3),
+(2, 'Bài 9: Bằng nhau, nhiều hơn, ít hơn', 'Bằng nhau, nhiều hơn, ít hơn', 4),
+(2, 'Bài 10: So sánh các số: bằng, lớn hơn, bé hơn', 'So sánh các số: bằng, lớn hơn, bé hơn', 5),
+(2, 'Bài 11: Các dấu =, >, <', 'Các dấu =, >, <', 6);

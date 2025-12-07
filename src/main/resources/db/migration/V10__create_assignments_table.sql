@@ -38,4 +38,13 @@ CREATE TRIGGER trg_assignments_updated_at
     BEFORE UPDATE ON assignments
     FOR EACH ROW
 EXECUTE FUNCTION update_updated_at_column();
+-- Insert sample data for assignments
+INSERT INTO assignments (name, description, assignment_type, duration_minutes, lesson_id) VALUES
+('Bài tập bài 6', 'Bài tập về nhà cho Bài 6: Các số 1, 2, 3', 'LESSON_PRACTICE', 0, 1);
+
+INSERT INTO assignments (name, description, assignment_type, duration_minutes, chapter_id) VALUES
+('Bài kiểm tra chương 2', 'Các số đến 10', 'CHAPTER_TEST', 30, 2);
+
+INSERT INTO assignments (name, description, assignment_type, duration_minutes, grade_id) VALUES
+('Bài tập kiểm tra cuối kỳ 1', 'Bài tập kiểm tra cuối kỳ 1', 'GRADE_EXAM', 60, 1);
 

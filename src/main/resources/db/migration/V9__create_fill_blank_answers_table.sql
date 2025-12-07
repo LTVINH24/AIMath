@@ -33,4 +33,8 @@ CREATE TRIGGER trg_fill_blank_answers_updated_at
     BEFORE UPDATE ON fill_blank_answers
     FOR EACH ROW
 EXECUTE FUNCTION update_updated_at_column();
+-- Insert sample data for fill_blank_answers
+INSERT INTO fill_blank_answers (question_id, blank_index, answer_text) VALUES
+(5, 1, '1'),
+(5, 2, '1');
 
