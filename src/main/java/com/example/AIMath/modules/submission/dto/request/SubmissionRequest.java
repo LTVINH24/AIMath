@@ -1,5 +1,6 @@
 package com.example.AIMath.modules.submission.dto.request;
 
+import com.example.AIMath.modules.submissiondetail.dto.request.SubmissionDetailRequest;
 import com.example.AIMath.modules.submissiondetail.entity.SubmissionDetail;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
@@ -16,5 +17,5 @@ import java.util.List;
 public class SubmissionRequest {
     @NotNull (message = "FIELD_CANNOT_BE_EMPTY")
     Long id;
-    List<SubmissionDetail> submissionDetails;
+    List<SubmissionDetailRequest> submissionDetails;
 }

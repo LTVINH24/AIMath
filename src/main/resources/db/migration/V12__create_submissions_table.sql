@@ -5,7 +5,7 @@ CREATE TABLE IF NOT EXISTS submissions (
     user_id UUID NOT NULL REFERENCES users(id),
     score DOUBLE PRECISION DEFAULT 0.0,
     started_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    submitted_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    submitted_at TIMESTAMP
 );
 
 -- Trigger: auto-update updated_at

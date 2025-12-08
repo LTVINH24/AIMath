@@ -15,5 +15,6 @@ public class SubmissionDetailResponse {
     Long matchingAnswerId;
     Integer blankIndex;
     String answerText;
-    Double blankScore;
+    Double pointsEarned;
+    Boolean isCorrect;
 }

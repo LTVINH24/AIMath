@@ -48,7 +48,7 @@ public class Submission {
     @CreationTimestamp
     @Column(name="started_at", nullable = false,  updatable = false)
     Instant startedAt;
-    @UpdateTimestamp
+
     @Column(name="submitted_at")
     Instant submittedAt;
 
