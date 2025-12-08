@@ -6,11 +6,13 @@ import com.example.AIMath.modules.submission.dto.GradingResult;
 import com.example.AIMath.modules.submission.entity.Submission;
 import com.example.AIMath.modules.submissiondetail.dto.request.SubmissionDetailRequest;
 import com.example.AIMath.modules.submissiondetail.entity.SubmissionDetail;
+import org.springframework.stereotype.Component;
 
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+@Component
 public class MultipleChoiceStrategy implements GradingStrategy {
     @Override
     public String getQuestionType() {
