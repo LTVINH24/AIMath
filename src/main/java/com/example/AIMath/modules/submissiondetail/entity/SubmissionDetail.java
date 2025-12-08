@@ -4,6 +4,8 @@ import com.example.AIMath.modules.assignmentquestion.entity.AssignmentQuestion;
 import com.example.AIMath.modules.chapter.entity.Chapter;
 import com.example.AIMath.modules.grade.entity.Grade;
 import com.example.AIMath.modules.lesson.entity.Lesson;
+import com.example.AIMath.modules.question.entity.Question;
+import com.example.AIMath.modules.submission.entity.Submission;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -22,50 +24,35 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
-@Table(name = "assignments")
+@Table(name = "submission_details")
 public class SubmissionDetail {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     Long id;
 
-    @Column(name = "name", nullable = false)
-    String name;
-
-    @Column(name = "description")
-    String description;
-
-    @Column(name = "assignment_type", nullable = false)
-    @Enumerated(EnumType.STRING)
-    AssignmentType assignmentType;
-
-    @Column(name="duration_minutes")
-    Integer durationMinutes;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "submission_id")
+    Submission submission;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "lesson_id")
-    Lesson lesson;
+    @JoinColumn(name = "question_id")
+    Question question;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "chapter_id")
-    Chapter chapter;
+    @Column(name = "selected_answer_id")
+    Long selectedAnswerId;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "grade_id")
-    Grade grade;
+    @Column(name = "matching_answer_id")
+    Long matchingAnswerId;
 
-    @OneToMany(mappedBy = "assignment", cascade = CascadeType.ALL, orphanRemoval = true)
-    @Builder.Default
-    private List<AssignmentQuestion> assignmentQuestions = new ArrayList<>();
+    @Column(name = "blank_index")
+    Integer blankIndex;
 
-    @CreationTimestamp
-    @Column(name="created_at", nullable = false,  updatable = false)
-    Instant createdAt;
-    @UpdateTimestamp
-    @Column(name="updated_at")
-    Instant updatedAt;
+    @Column(name = "answer_text")
+    String answerText;
 
-    public void addAssignmentQuestion(AssignmentQuestion assignmentQuestion) {
-        assignmentQuestions.add(assignmentQuestion);
-        assignmentQuestion.setAssignment(this);
-    }
+    @Column(name = "points_earned")
+    Double pointsEarned;
+
+    @Column(name = "is_correct")
+    Boolean isCorrect;
 }

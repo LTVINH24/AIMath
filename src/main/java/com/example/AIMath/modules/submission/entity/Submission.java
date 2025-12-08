@@ -1,9 +1,11 @@
 package com.example.AIMath.modules.submission.entity;
 
+import com.example.AIMath.modules.assignment.entity.Assignment;
 import com.example.AIMath.modules.assignmentquestion.entity.AssignmentQuestion;
 import com.example.AIMath.modules.chapter.entity.Chapter;
 import com.example.AIMath.modules.grade.entity.Grade;
 import com.example.AIMath.modules.lesson.entity.Lesson;
+import com.example.AIMath.modules.submissiondetail.entity.SubmissionDetail;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -13,6 +15,7 @@ import org.hibernate.annotations.UpdateTimestamp;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 
 @Entity
@@ -22,50 +25,35 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
-@Table(name = "assignments")
+@Table(name = "submissions")
 public class Submission {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     Long id;
 
-    @Column(name = "name", nullable = false)
-    String name;
-
-    @Column(name = "description")
-    String description;
-
-    @Column(name = "assignment_type", nullable = false)
-    @Enumerated(EnumType.STRING)
-    AssignmentType assignmentType;
-
-    @Column(name="duration_minutes")
-    Integer durationMinutes;
-
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "lesson_id")
-    Lesson lesson;
+    @JoinColumn(name = "assignment_id")
+    Assignment assignment;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "chapter_id")
-    Chapter chapter;
+    @Column(name = "user_id", nullable = false)
+    UUID userId;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "grade_id")
-    Grade grade;
+    @Column(name = "score", nullable = false)
+    Double score;
 
-    @OneToMany(mappedBy = "assignment", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "submission", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
-    private List<AssignmentQuestion> assignmentQuestions = new ArrayList<>();
+    List<SubmissionDetail> submissionDetails = new ArrayList<>();
 
     @CreationTimestamp
-    @Column(name="created_at", nullable = false,  updatable = false)
-    Instant createdAt;
+    @Column(name="started_at", nullable = false,  updatable = false)
+    Instant startedAt;
     @UpdateTimestamp
-    @Column(name="updated_at")
-    Instant updatedAt;
+    @Column(name="submitted_at")
+    Instant submittedAt;
 
-    public void addAssignmentQuestion(AssignmentQuestion assignmentQuestion) {
-        assignmentQuestions.add(assignmentQuestion);
-        assignmentQuestion.setAssignment(this);
+    public void addSubmissionDetail(SubmissionDetail submissionDetail) {
+        submissionDetails.add(submissionDetail);
+        submissionDetail.setSubmission(this);
     }
 }

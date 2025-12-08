@@ -8,14 +8,12 @@ import java.util.List;
 
 @Data
 @Builder
-public class SubmissionResponse {
+public class SubmissionDetailResponse {
     Long id;
-    String name;
-    String description;
-    String assignmentType;
-    Integer durationMinutes;
-    Long lessonId;
-    Long chapterId;
-    Long gradeId;
-    List<AssignmentQuestionResponse> assignmentQuestions;
+    Long questionId;
+    Long selectedAnswerId;
+    Long matchingAnswerId;
+    Integer blankIndex;
+    String answerText;
+    Double blankScore;
 }

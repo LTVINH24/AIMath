@@ -6,9 +6,7 @@ import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 
 import java.util.List;
 
-public interface SubmissionRepository extends JpaRepository<Submission, Long>, JpaSpecificationExecutor<Submission>
+public interface SubmissionRepository extends JpaRepository<Submission, Long>
 {
-    List<Submission> findByLessonId(Long id);
-    List<Submission> findByChapterId(Long chapterId);
-    List<Submission> findByGradeId(Long gradeId);
+
 }

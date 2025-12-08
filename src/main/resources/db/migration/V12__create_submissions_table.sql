@@ -1,7 +1,7 @@
 
 CREATE TABLE IF NOT EXISTS submissions (
     id BIGSERIAL PRIMARY KEY,
-    assignment_id BIGINT NOT NULL REFERENCES assignments(id),
+    assignment_id BIGINT NOT NULL REFERENCES assignments(id) ON DELETE CASCADE,
     user_id UUID NOT NULL REFERENCES users(id),
     score DOUBLE PRECISION DEFAULT 0.0,
     started_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,

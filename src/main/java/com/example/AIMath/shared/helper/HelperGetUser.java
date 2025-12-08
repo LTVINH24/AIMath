@@ -30,4 +30,18 @@ public class HelperGetUser {
         return userRepository.findById(userId)
                 .orElseThrow(()-> new AppException(ErrorCode.USER_NOT_EXISTS));
     }
+
+    public UUID getCurrentUserId()
+    {
+
+        var context = SecurityContextHolder.getContext();
+        String name = context.getAuthentication().getName();
+        UUID userId;
+        try {
+            userId = UUID.fromString(name);
+        } catch (IllegalArgumentException e) {
+            throw new AppException(ErrorCode.USER_NOT_EXISTS);
+        }
+        return userId;
+    }
 }
