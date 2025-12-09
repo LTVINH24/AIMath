@@ -22,6 +22,7 @@ public class FillBlankStrategy implements GradingStrategy {
 
     @Override
     public GradingResult grade(Question question, List<SubmissionDetailRequest> userAnswers, Double points, Submission submission) {
+        // Map blank index to correct answer text for easy lookup
         Map<Integer,String> correctAnswers = question.getQuestionFillBlankAnswers()
                 .stream()
                 .collect(Collectors.toMap(

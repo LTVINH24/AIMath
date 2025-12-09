@@ -22,8 +22,10 @@ public class MatchingStrategy implements GradingStrategy {
 
     @Override
     public GradingResult grade(Question question, List<SubmissionDetailRequest> userAnswers, Double points, Submission submission) {
+        // Get all answers from the question in the database
         List<QuestionAnswer> dbAnswers = question.getQuestionAnswers();
 
+        // Count total correct pairs in the database
         long totalPairs = dbAnswers.stream().filter(a -> Boolean.TRUE.equals(a.getIsCorrect())).count();
 
         int correctCount = 0;
@@ -56,9 +58,9 @@ public class MatchingStrategy implements GradingStrategy {
                     .build());
         }
 
-        double totalEarned = (correctCount == totalPairs) ? points : 0.0;
+        double earnedPoints = (correctCount == totalPairs) ? points : 0.0;
 
-        return GradingResult.builder().score(totalEarned).details(details).build();
+        return GradingResult.builder().score(earnedPoints).details(details).build();
     }
 
     private QuestionAnswer findAnswer(List<QuestionAnswer> questionAnswers, Long id){

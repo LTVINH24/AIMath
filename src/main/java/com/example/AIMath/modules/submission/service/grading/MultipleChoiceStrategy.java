@@ -21,15 +21,17 @@ public class MultipleChoiceStrategy implements GradingStrategy {
 
     @Override
     public GradingResult grade(Question question, List<SubmissionDetailRequest> userAnswers, Double points, Submission submission) {
+        // Extract selected answer IDs from user answers
         Set<Long> userAnswerIds = userAnswers.stream()
                 .map(SubmissionDetailRequest::getSelectedAnswerId)
                 .collect(Collectors.toSet());
 
+        // Extract correct answer IDs from the question in the database
         Set<Long> correctAnswerIds = question.getQuestionAnswers().stream()
                 .filter(answer -> Boolean.TRUE.equals(answer.getIsCorrect()))
                 .map(QuestionAnswer::getId)
                 .collect(Collectors.toSet());
-
+        // Compare the two sets to determine if the user's answers are correct
         boolean isCorrect = userAnswerIds.equals(correctAnswerIds);
 
         Double earnedPoints = isCorrect ? points : 0.0;
