@@ -20,7 +20,7 @@ public class MultipleChoiceStrategy implements GradingStrategy {
     }
 
     @Override
-    public GradingResult grade(Question question, List<SubmissionDetailRequest> userAnswers, Double points, Submission submission) {
+    public GradingResult grade(Question question, SubmissionDetailRequest userAnswerRequest, Double points, Submission submission) {
         // Extract selected answer IDs from user answers
         Set<Long> userAnswerIds = userAnswers.stream()
                 .map(SubmissionDetailRequest::getSelectedAnswerId)

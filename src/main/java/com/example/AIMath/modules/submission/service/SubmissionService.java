@@ -3,9 +3,6 @@ package com.example.AIMath.modules.submission.service;
 import com.example.AIMath.modules.assignment.entity.Assignment;
 import com.example.AIMath.modules.assignment.service.AssignmentService;
 import com.example.AIMath.modules.assignmentquestion.entity.AssignmentQuestion;
-import com.example.AIMath.modules.assignmentquestion.mapper.AssignmentQuestionMapper;
-import com.example.AIMath.modules.chapter.service.ChapterService;
-import com.example.AIMath.modules.lesson.service.LessonService;
 import com.example.AIMath.modules.question.entity.Question;
 import com.example.AIMath.modules.question.service.QuestionService;
 import com.example.AIMath.modules.submission.dto.GradingResult;
@@ -41,11 +38,7 @@ public class SubmissionService {
     HelperGetUser helperGetUser;
     AssignmentService assignmentService;
     GradingStrategyFactory gradingStrategyFactory;
-
-    LessonService lessonService;
-    ChapterService chapterService;
     QuestionService questionService;
-    AssignmentQuestionMapper assignmentQuestionMapper;
     public SubmissionStartResponse createStartSubmission(SubmissionStartRequest request){
         Submission submission = submissionMapper.toSubmissionEntity(request);
         UUID userId = helperGetUser.getCurrentUserId();
@@ -67,22 +60,16 @@ public class SubmissionService {
                         aq->aq.getQuestion().getId(),
                         AssignmentQuestion::getPoints
                 ));
-        // Group user answers by questionId
-        Map<Long, List<SubmissionDetailRequest>> userAnswersByQuestionId = request.getSubmissionDetails()
-                .stream()
-                .collect(Collectors.groupingBy(SubmissionDetailRequest::getQuestionId));
-
         double totalScore = 0.0;
         List<SubmissionDetail> allDetailsToSave = new ArrayList<>();
 
-        for (Map.Entry<Long, List<SubmissionDetailRequest>> entry : userAnswersByQuestionId.entrySet()) {
-            Long questionId = entry.getKey();
-            List<SubmissionDetailRequest> userAnswers = entry.getValue();
+        for (SubmissionDetailRequest answerRequest : request.getSubmissionDetails()) {
+            Long questionId = answerRequest.getQuestionId();
             Question question = questionService.getQuestionOrThrow(questionId);
-            Double points = questionPoints.getOrDefault(questionId, 0.0);
-            GradingStrategy strategy = gradingStrategyFactory.getStrategy(question.getQuestionType());
+            Double points = questionPoints.get(questionId);
 
-            GradingResult result = strategy.grade(question, userAnswers, points, submission);
+            GradingStrategy strategy = gradingStrategyFactory.getStrategy(question.getQuestionType());
+            GradingResult result = strategy.grade(question,answerRequest, points, submission);
             totalScore += result.getScore();
             allDetailsToSave.addAll(result.getDetails());
         }

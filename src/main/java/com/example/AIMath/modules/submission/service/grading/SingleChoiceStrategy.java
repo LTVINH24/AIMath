@@ -17,17 +17,17 @@ public class SingleChoiceStrategy implements GradingStrategy {
     }
 
     @Override
-    public GradingResult grade(Question question, List<SubmissionDetailRequest> userAnswers, Double points, Submission submission) {
-        SubmissionDetailRequest request = userAnswers.getFirst();
+    public GradingResult grade(Question question, SubmissionDetailRequest userAnswerRequest, Double points, Submission submission) {
+        Long userSelectedId = userAnswerRequest.getSingleChoice() != null ? userAnswerRequest.getSingleChoice().getSelectedAnswerId() : null;
         boolean isCorrect = question.getQuestionAnswers().stream()
-                .anyMatch(questionAnswer->questionAnswer.getId().equals(request.getSelectedAnswerId())
+                .anyMatch(questionAnswer->questionAnswer.getId().equals(userSelectedId)
                         && Boolean.TRUE.equals(questionAnswer.getIsCorrect()));
         Double earnedPoints = isCorrect ? points : 0.0;
 
         SubmissionDetail detail = SubmissionDetail.builder()
                 .submission(submission)
                 .question(question)
-                .selectedAnswerId(request.getSelectedAnswerId())
+                .selectedAnswerId(userSelectedId)
                 .isCorrect(isCorrect)
                 .pointsEarned(earnedPoints)
                 .build();

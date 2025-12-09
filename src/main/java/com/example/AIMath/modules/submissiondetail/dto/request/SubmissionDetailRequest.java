@@ -5,6 +5,7 @@ import lombok.*;
 import lombok.experimental.FieldDefaults;
 
 import java.util.List;
+import java.util.Set;
 
 @Setter
 @Getter
@@ -16,7 +17,7 @@ public class SubmissionDetailRequest {
     @NotNull(message = "FIELD_CANNOT_BE_EMPTY")
     Long questionId;
     SingleChoiceRequest singleChoice;
-    List<MultipleChoiceRequest> multipleChoice;
+    Set<MultipleChoiceRequest> multipleChoice;
     List<MatchingRequest> matching;
     List<FillBlankRequest> fillBlank;
 }

@@ -9,5 +9,5 @@ import java.util.List;
 
 public interface GradingStrategy {
     String getQuestionType();
-    GradingResult grade(Question question, List<SubmissionDetailRequest> userAnswers, Double maxPoints, Submission submission);
+    GradingResult grade(Question question, SubmissionDetailRequest userAnswerRequest, Double maxPoints, Submission submission);
 }
