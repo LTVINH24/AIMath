@@ -4,14 +4,14 @@ import com.example.AIMath.modules.question.entity.Question;
 import com.example.AIMath.modules.questionanswer.entity.QuestionAnswer;
 import com.example.AIMath.modules.submission.dto.GradingResult;
 import com.example.AIMath.modules.submission.entity.Submission;
+import com.example.AIMath.modules.submissiondetail.dto.request.MatchingRequest;
 import com.example.AIMath.modules.submissiondetail.dto.request.SubmissionDetailRequest;
 import com.example.AIMath.modules.submissiondetail.entity.SubmissionDetail;
 import org.springframework.stereotype.Component;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 @Component
 public class MatchingStrategy implements GradingStrategy {
@@ -21,53 +21,56 @@ public class MatchingStrategy implements GradingStrategy {
     }
 
     @Override
-    public GradingResult grade(Question question, List<SubmissionDetailRequest> userAnswers, Double points, Submission submission) {
+    public GradingResult grade(Question question, SubmissionDetailRequest userAnswerRequest, Double points, Submission submission) {
         // Get all answers from the question in the database
         List<QuestionAnswer> dbAnswers = question.getQuestionAnswers();
+        // Map answer ID to QuestionAnswer for easy lookup
+        Map<Long, QuestionAnswer> dbAnswerMap = dbAnswers.stream()
+                .collect(Collectors.toMap(QuestionAnswer::getId, Function.identity()));
+        // Count total unique pairs based on match keys
+        long totalPairs = dbAnswers.stream()
+                .map(QuestionAnswer::getMatchKey)
+                .filter(Objects::nonNull)
+                .distinct()
+                .count();
 
-        // Count total correct pairs in the database
-        long totalPairs = dbAnswers.stream().filter(a -> Boolean.TRUE.equals(a.getIsCorrect())).count();
 
         int correctCount = 0;
         List<SubmissionDetail> details = new ArrayList<>();
-
         Set<Long> processedLeftIds = new HashSet<>();
 
-        for (SubmissionDetailRequest req : userAnswers) {
-            if (processedLeftIds.contains(req.getSelectedAnswerId())) {
-                continue;
-            }
-            processedLeftIds.add(req.getSelectedAnswerId());
-            QuestionAnswer left = findAnswer(dbAnswers, req.getSelectedAnswerId());
-            QuestionAnswer right = findAnswer(dbAnswers, req.getMatchingAnswerId());
-            boolean isPairCorrect = false;
-            if (left != null && right != null && left.getMatchKey() != null) {
-                if (left.getMatchKey().equals(right.getMatchKey())) {
-                    isPairCorrect = true;
-                    correctCount++;
+        List<MatchingRequest> userMatching = userAnswerRequest.getMatching();
+        if (userMatching !=null)
+        {
+            for (MatchingRequest req : userMatching) {
+                Long selectedId = req.getSelectedAnswerId();
+                Long matchingId = req.getMatchingAnswerId();
+                if (selectedId == null || matchingId == null || processedLeftIds.contains(selectedId)) {
+                    continue;
                 }
+
+                processedLeftIds.add(selectedId);
+                QuestionAnswer left = dbAnswerMap.get(selectedId);
+                QuestionAnswer right = dbAnswerMap.get(matchingId);
+                boolean isPairCorrect = false;
+                if (left != null && right != null && left.getMatchKey() != null) {
+                    if (left.getMatchKey().equals(right.getMatchKey())) {
+                        isPairCorrect = true;
+                        correctCount++;
+                    }
+                }
+
+                details.add(SubmissionDetail.builder()
+                        .submission(submission)
+                        .question(question)
+                        .selectedAnswerId(selectedId)
+                        .matchingAnswerId(matchingId)
+                        .isCorrect(isPairCorrect)
+                        .pointsEarned(0.0)
+                        .build());
             }
-
-            details.add(SubmissionDetail.builder()
-                    .submission(submission)
-                    .question(question)
-                    .selectedAnswerId(req.getSelectedAnswerId())
-                    .matchingAnswerId(req.getMatchingAnswerId())
-                    .isCorrect(isPairCorrect)
-                    .pointsEarned(0.0)
-                    .build());
         }
-
         double earnedPoints = (correctCount == totalPairs) ? points : 0.0;
-
         return GradingResult.builder().score(earnedPoints).details(details).build();
-    }
-
-    private QuestionAnswer findAnswer(List<QuestionAnswer> questionAnswers, Long id){
-        if(id == null) return null;
-        return questionAnswers.stream()
-                .filter(a -> a.getId().equals(id))
-                .findFirst()
-                .orElse(null);
     }
 }
