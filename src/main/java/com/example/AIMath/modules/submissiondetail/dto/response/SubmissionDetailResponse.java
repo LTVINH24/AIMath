@@ -10,11 +10,9 @@ import java.util.List;
 @Builder
 public class SubmissionDetailResponse {
     Long id;
-    Long questionId;
     Long selectedAnswerId;
     Long matchingAnswerId;
     Integer blankIndex;
     String answerText;
-    Double pointsEarned;
     Boolean isCorrect;
 }

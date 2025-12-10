@@ -13,8 +13,8 @@ import java.util.List;
 @AllArgsConstructor
 public class SubmissionResponse {
     Long id;
-    Long assignmentId;
     Double score;
     Instant startedAt;
     Instant submittedAt;
+    List<QuestionResultResponse> questionResults;
 }
