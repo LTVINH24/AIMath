@@ -26,6 +26,7 @@ import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -53,6 +54,7 @@ public class SubmissionService {
         if(submission.getSubmittedAt() != null){
             throw new AppException(ErrorCode.SUBMISSION_ALREADY_SUBMITTED);
         }
+        validateTimeLimit(submission);
         // List of questionId and points in the assignment in database
         Map<Long,Double> questionPoints = submission.getAssignment().getAssignmentQuestions()
                 .stream()
@@ -80,6 +82,17 @@ public class SubmissionService {
         return submissionMapper.toSubmissionResponse(submissionRepository.save(submission));
     }
 
+    private void validateTimeLimit (Submission submission){
+        Integer durationMinutes = submission.getAssignment().getDurationMinutes();
+        if(durationMinutes ==null||durationMinutes <= 0 ){
+            return;
+        }
+        Instant deadline = submission.getStartedAt().plus(durationMinutes, ChronoUnit.SECONDS)
+                .plusSeconds(60);
+        if(Instant.now().isAfter(deadline)) {
+            throw new AppException(ErrorCode.SUBMISSION_TIME_EXCEEDED);
+        }
+    }
     public Submission getSubmissionOrThrow(Long id)
     {
         return submissionRepository.findById(id)

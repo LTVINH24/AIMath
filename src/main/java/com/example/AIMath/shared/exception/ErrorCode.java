@@ -21,8 +21,9 @@ public enum ErrorCode {
     RESOURCE_NOT_FOUND(1012, "Resource not found",HttpStatus.INTERNAL_SERVER_ERROR),
     FIELD_CANNOT_BE_EMPTY(1013, "Field cannot be empty",HttpStatus.BAD_REQUEST),
     INVALID_ASSIGNMENT_TYPE(1014, "Assignment must belong to exactly ONE of Lesson, Chapter, or Grade",HttpStatus.BAD_REQUEST),
-    SUBMISSION_ALREADY_SUBMITTED(1015, "Submission has already been submitted",HttpStatus.BAD_REQUEST),
-    INVALID_QUESTION_TYPE(1016, "Invalid question type",HttpStatus.INTERNAL_SERVER_ERROR)
+    SUBMISSION_ALREADY_SUBMITTED(1015, "Submission has already been submitted",HttpStatus.CONFLICT),
+    INVALID_QUESTION_TYPE(1016, "Invalid question type",HttpStatus.INTERNAL_SERVER_ERROR),
+    SUBMISSION_TIME_EXCEEDED(1017, "Submission time has exceeded the allowed limit",HttpStatus.UNPROCESSABLE_ENTITY)
             ;
     private int code;
     private String message;
