@@ -16,5 +16,5 @@ public class SubmissionResponse {
     Double score;
     Instant startedAt;
     Instant submittedAt;
-    List<QuestionResultResponse> questionResults;
+    List<QuestionResultResponse> submissionDetails;
 }

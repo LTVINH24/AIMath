@@ -1,5 +1,6 @@
 package com.example.AIMath.modules.submission.dto.response;
 
+import com.example.AIMath.modules.question.dto.response.QuestionIncludeAnswerResponse;
 import com.example.AIMath.modules.submissiondetail.dto.response.SubmissionDetailResponse;
 import lombok.*;
 
@@ -11,7 +12,8 @@ import java.util.List;
 @NoArgsConstructor // Cần cho thư viện JSON
 @AllArgsConstructor
 public class QuestionResultResponse {
-    Long questionId;
+    Double pointInQuestion;
     Boolean isCorrect;
-    List<SubmissionDetailResponse> answerDetails;
+    QuestionIncludeAnswerResponse question;
+    List<SubmissionDetailResponse> userAnswersDetails;
 }

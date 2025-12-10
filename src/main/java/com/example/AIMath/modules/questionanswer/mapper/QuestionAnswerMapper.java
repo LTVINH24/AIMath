@@ -4,6 +4,7 @@ import com.example.AIMath.modules.questionanswer.dto.request.AnswerCreationReque
 import com.example.AIMath.modules.questionanswer.dto.request.AnswerUpdateRequest;
 import com.example.AIMath.modules.questionanswer.dto.response.QuestionAnswerAdminResponse;
 import com.example.AIMath.modules.questionanswer.dto.response.QuestionAnswerResponse;
+import com.example.AIMath.modules.questionanswer.dto.response.QuestionAnswerResultResponse;
 import com.example.AIMath.modules.questionanswer.entity.QuestionAnswer;
 import org.mapstruct.*;
 
@@ -22,6 +23,7 @@ public interface QuestionAnswerMapper {
     @Mapping(source = "question.id", target = "questionId")
     QuestionAnswerResponse toQuestionAnswerResponse(QuestionAnswer answer);
 
+    QuestionAnswerResultResponse toQuestionAnswerResultResponse(QuestionAnswer answer);
     @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "question", ignore = true)

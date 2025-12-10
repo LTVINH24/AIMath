@@ -17,7 +17,6 @@ public class QuestionResponse {
     String questionType;
     String content;
     String difficulty;
-    String explanation;
     List<QuestionAnswerResponse> questionAnswers;
     List<QuestionFillBlankAnswerResponse> questionFillBlankAnswers;
 }
