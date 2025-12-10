@@ -1,4 +1,4 @@
-package com.example.AIMath.modules.submissiondetail.dto.request;
+package com.example.AIMath.modules.submissiondetail.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -11,7 +11,6 @@ import lombok.experimental.FieldDefaults;
 @NoArgsConstructor
 @AllArgsConstructor
 @FieldDefaults(level = lombok.AccessLevel.PRIVATE)
-public class MatchingRequest {
+public class MultipleChoiceSubmission {
     Long selectedAnswerId;
-    Long matchingAnswerId;
 }

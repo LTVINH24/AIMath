@@ -42,6 +42,9 @@ EXECUTE FUNCTION update_updated_at_column();
 INSERT INTO assignments (name, description, assignment_type, duration_minutes, lesson_id) VALUES
 ('Bài tập bài 6', 'Bài tập về nhà cho Bài 6: Các số 1, 2, 3', 'LESSON_PRACTICE', 0, 1);
 
+INSERT INTO assignments (name, description, assignment_type, duration_minutes, lesson_id) VALUES
+('Test', 'Bài tập về nhà cho Bài 6: Các số 1, 2, 3', 'LESSON_PRACTICE', 0, 1);
+
 INSERT INTO assignments (name, description, assignment_type, duration_minutes, chapter_id) VALUES
 ('Bài kiểm tra chương 2', 'Các số đến 10', 'CHAPTER_TEST', 30, 2);
 

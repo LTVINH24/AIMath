@@ -75,7 +75,8 @@ public class SubmissionService {
         }
         submission.setScore(totalScore);
         submission.setSubmittedAt(Instant.now());
-        submission.setSubmissionDetails(allDetailsToSave);
+        submission.getSubmissionDetails().clear();
+        submission.getSubmissionDetails().addAll(allDetailsToSave);
         return submissionMapper.toSubmissionResponse(submissionRepository.save(submission));
     }
 

@@ -51,9 +51,4 @@ public class Submission {
 
     @Column(name="submitted_at")
     Instant submittedAt;
-
-    public void addSubmissionDetail(SubmissionDetail submissionDetail) {
-        submissionDetails.add(submissionDetail);
-        submissionDetail.setSubmission(this);
-    }
 }

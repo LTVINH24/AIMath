@@ -4,7 +4,7 @@ import com.example.AIMath.modules.question.entity.Question;
 import com.example.AIMath.modules.questionfillblank.entity.QuestionFillBlankAnswer;
 import com.example.AIMath.modules.submission.dto.GradingResult;
 import com.example.AIMath.modules.submission.entity.Submission;
-import com.example.AIMath.modules.submissiondetail.dto.request.FillBlankRequest;
+import com.example.AIMath.modules.submissiondetail.dto.FillBlankSubmission;
 import com.example.AIMath.modules.submissiondetail.dto.request.SubmissionDetailRequest;
 import com.example.AIMath.modules.submissiondetail.entity.SubmissionDetail;
 import org.springframework.stereotype.Component;
@@ -35,12 +35,12 @@ public class FillBlankStrategy implements GradingStrategy {
         List<SubmissionDetail> details = new ArrayList<>();
         int correctCount = 0;
 
-        List<FillBlankRequest> userBlankAnswers = userAnswerRequest.getFillBlank();
+        List<FillBlankSubmission> userBlankAnswers = userAnswerRequest.getFillBlank();
         if (userBlankAnswers == null) {
             userBlankAnswers = Collections.emptyList();
         }
 
-        for (FillBlankRequest request : userBlankAnswers) {
+        for (FillBlankSubmission request : userBlankAnswers) {
             String userAnswerText = (request.getAnswerText() == null) ? "" : request.getAnswerText().trim().toLowerCase();
             String correctAnswerText = correctAnswers.get(request.getBlankIndex());
             boolean isCorrect = false;

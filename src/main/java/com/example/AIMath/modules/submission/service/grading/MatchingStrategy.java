@@ -4,7 +4,7 @@ import com.example.AIMath.modules.question.entity.Question;
 import com.example.AIMath.modules.questionanswer.entity.QuestionAnswer;
 import com.example.AIMath.modules.submission.dto.GradingResult;
 import com.example.AIMath.modules.submission.entity.Submission;
-import com.example.AIMath.modules.submissiondetail.dto.request.MatchingRequest;
+import com.example.AIMath.modules.submissiondetail.dto.MatchingSubmission;
 import com.example.AIMath.modules.submissiondetail.dto.request.SubmissionDetailRequest;
 import com.example.AIMath.modules.submissiondetail.entity.SubmissionDetail;
 import org.springframework.stereotype.Component;
@@ -39,10 +39,10 @@ public class MatchingStrategy implements GradingStrategy {
         List<SubmissionDetail> details = new ArrayList<>();
         Set<Long> processedLeftIds = new HashSet<>();
 
-        List<MatchingRequest> userMatching = userAnswerRequest.getMatching();
+        List<MatchingSubmission> userMatching = userAnswerRequest.getMatching();
         if (userMatching !=null)
         {
-            for (MatchingRequest req : userMatching) {
+            for (MatchingSubmission req : userMatching) {
                 Long selectedId = req.getSelectedAnswerId();
                 Long matchingId = req.getMatchingAnswerId();
                 if (selectedId == null || matchingId == null || processedLeftIds.contains(selectedId)) {

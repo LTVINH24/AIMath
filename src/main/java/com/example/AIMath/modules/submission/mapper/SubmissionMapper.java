@@ -8,9 +8,7 @@ import com.example.AIMath.modules.submissiondetail.mapper.SubmissionDetailMapper
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
-@Mapper(componentModel = "spring", uses = {
-        SubmissionDetailMapper.class
-})
+@Mapper(componentModel = "spring")
 public interface SubmissionMapper {
     @Mapping(target = "assignment", ignore = true)
     @Mapping(target = "submissionDetails", ignore = true)

@@ -4,7 +4,7 @@ import com.example.AIMath.modules.question.entity.Question;
 import com.example.AIMath.modules.questionanswer.entity.QuestionAnswer;
 import com.example.AIMath.modules.submission.dto.GradingResult;
 import com.example.AIMath.modules.submission.entity.Submission;
-import com.example.AIMath.modules.submissiondetail.dto.request.MultipleChoiceRequest;
+import com.example.AIMath.modules.submissiondetail.dto.MultipleChoiceSubmission;
 import com.example.AIMath.modules.submissiondetail.dto.request.SubmissionDetailRequest;
 import com.example.AIMath.modules.submissiondetail.entity.SubmissionDetail;
 import org.springframework.stereotype.Component;
@@ -26,7 +26,7 @@ public class MultipleChoiceStrategy implements GradingStrategy {
     public GradingResult grade(Question question, SubmissionDetailRequest userAnswerRequest, Double points, Submission submission) {
 
         Set<Long> userSelectedIds = userAnswerRequest.getMultipleChoice() != null ?
-                userAnswerRequest.getMultipleChoice().stream().map(MultipleChoiceRequest::getSelectedAnswerId).collect(Collectors.toSet()) :
+                userAnswerRequest.getMultipleChoice().stream().map(MultipleChoiceSubmission::getSelectedAnswerId).collect(Collectors.toSet()) :
                 Collections.emptySet();
 
         Set<Long> correctAnswerIds = question.getQuestionAnswers().stream()
