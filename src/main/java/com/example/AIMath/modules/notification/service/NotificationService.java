@@ -9,6 +9,8 @@ import com.example.AIMath.modules.user.entity.User;
 import com.example.AIMath.modules.user.service.UserService;
 import com.example.AIMath.modules.userdevice.entity.UserDevice;
 import com.example.AIMath.modules.userdevice.service.UserDeviceService;
+import com.example.AIMath.shared.exception.AppException;
+import com.example.AIMath.shared.exception.ErrorCode;
 import com.example.AIMath.shared.helper.HelperGetUser;
 import com.google.firebase.messaging.*;
 import lombok.AccessLevel;
@@ -19,6 +21,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -70,6 +74,18 @@ public class NotificationService {
     {
         UUID currentUserId = helperGetUser.getCurrentUserId();
         return notificationRepository.countByUserIdAndIsReadFalse(currentUserId);
+    }
+    @Transactional
+    public void markReadNotifications(Long id)
+    {
+        UUID currentUserId = helperGetUser.getCurrentUserId();
+        Notification notification = notificationRepository.findByIdAndUserId(id, currentUserId)
+                .orElseThrow(()-> new AppException(ErrorCode.RESOURCE_NOT_FOUND));
+        if(!notification.getIsRead())
+        {
+            notification.setIsRead(true);
+        }
+
     }
     private void sendBatchToFCM(List<String> tokens, NotificationCreation creation)
     {

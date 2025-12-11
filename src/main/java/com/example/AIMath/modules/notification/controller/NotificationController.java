@@ -1,5 +1,4 @@
 package com.example.AIMath.modules.notification.controller;
-
 import com.example.AIMath.modules.notification.dto.response.NotificationResponse;
 import com.example.AIMath.modules.notification.service.NotificationService;
 import com.example.AIMath.modules.userdevice.dto.request.UserDeviceRegisterRequest;
@@ -37,10 +36,19 @@ public class NotificationController {
                 .result(count)
                 .build();
     }
+    @PutMapping("/read/{id}")
+    public ApiResponse<Void> markNotificationAsRead(@PathVariable Long id)
+    {
+        notificationService.markReadNotifications(id);
+        return ApiResponse.<Void>builder()
+                .message("Notification marked as read")
+                .build();
+    }
     @PostMapping("/register-device")
     public ApiResponse<Void> registerDevice(@Valid  @RequestBody UserDeviceRegisterRequest request){
         userDeviceService.registerDevice(request);
         return ApiResponse.<Void>builder()
+                .message("Device registered successfully")
                 .build();
     }
 }
