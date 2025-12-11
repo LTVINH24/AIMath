@@ -39,8 +39,9 @@ public class Notification {
     @Column(name="reference_id")
     Long referenceId;
 
+    @Builder.Default
     @Column(name="is_read")
-    Boolean isRead;
+    Boolean isRead = false;
 
     @CreationTimestamp
     @Column(name="created_at", updatable = false)

@@ -19,6 +19,6 @@ public class NotificationResponse {
     String imageUrl;
     String type;
     Long referenceId;
-    Boolean isRead;
+    boolean isRead;
     Instant createdAt;
 }
