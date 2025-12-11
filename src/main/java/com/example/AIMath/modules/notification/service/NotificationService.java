@@ -66,6 +66,11 @@ public class NotificationService {
         Page<Notification> page = notificationRepository.findByUserIdOrderByCreatedAtDesc(currentUserId, pageable);
         return page.map(notificationMapper::toNotificationResponse);
     }
+    public Long countUnreadNotifications()
+    {
+        UUID currentUserId = helperGetUser.getCurrentUserId();
+        return notificationRepository.countByUserIdAndIsReadFalse(currentUserId);
+    }
     private void sendBatchToFCM(List<String> tokens, NotificationCreation creation)
     {
         if(tokens.isEmpty()) return;

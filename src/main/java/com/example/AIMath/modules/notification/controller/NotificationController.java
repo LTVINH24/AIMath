@@ -29,6 +29,14 @@ public class NotificationController {
                 .result(notificationService.getNotificationsForUser(pageable))
                 .build();
     }
+    @GetMapping("/unread")
+    public ApiResponse<Long> getUnreadNotificationCount()
+    {
+        Long count = notificationService.countUnreadNotifications();
+        return ApiResponse.<Long>builder()
+                .result(count)
+                .build();
+    }
     @PostMapping("/register-device")
     public ApiResponse<Void> registerDevice(@Valid  @RequestBody UserDeviceRegisterRequest request){
         userDeviceService.registerDevice(request);
