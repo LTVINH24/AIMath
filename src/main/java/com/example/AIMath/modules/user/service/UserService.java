@@ -4,6 +4,7 @@ import com.example.AIMath.modules.user.dto.request.UserChangePasswordRequest;
 import com.example.AIMath.modules.user.dto.request.UserUpdateRequest;
 import com.example.AIMath.modules.user.dto.response.UserResponse;
 import com.example.AIMath.modules.user.entity.User;
+import com.example.AIMath.modules.user.repository.UserRepository;
 import com.example.AIMath.shared.exception.AppException;
 import com.example.AIMath.shared.exception.ErrorCode;
 import com.example.AIMath.modules.user.mapper.UserMapper;
@@ -15,6 +16,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+import java.util.UUID;
 
 
 @Service
@@ -24,6 +27,7 @@ public class UserService {
     UserMapper userMapper;
     PasswordEncoder passwordEncoder;
     HelperGetUser helperGetUser;
+    UserRepository userRepository;
     public UserResponse getMyInfo()
     {
         User user = helperGetUser.getCurrentUser();
@@ -47,5 +51,14 @@ public class UserService {
         }
         user.setPassword(passwordEncoder.encode(request.getNewPassword()));
     }
+    public User getUserOrThrow(UUID id)
+    {
+        return userRepository.findById(id)
+                .orElseThrow(()->new AppException(ErrorCode.USER_NOT_FOUND));
+    }
 
+    public List<User> getUsersByIds(List<UUID> userIds)
+    {
+        return userRepository.findAllById(userIds);
+    }
 }

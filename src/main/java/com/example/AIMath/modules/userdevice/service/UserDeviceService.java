@@ -10,6 +10,10 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -26,6 +30,16 @@ public class UserDeviceService {
         userDevice.setUser(user);
         userDevice.setDeviceType(request.getDeviceType());
         userDeviceRepository.save(userDevice);
+    }
+
+    public List<UserDevice> getAllUserDevicesByUserIds(List<UUID> userIds)
+    {
+        return userDeviceRepository.findByUserIdIn(userIds);
+    }
+    @Transactional
+    public void deleteUserDevicesByFcmTokens(List<String> fcmTokens)
+    {
+        userDeviceRepository.deleteByFcmTokenIn(fcmTokens);
     }
 }
 

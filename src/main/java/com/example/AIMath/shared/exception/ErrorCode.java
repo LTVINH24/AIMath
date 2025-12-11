@@ -23,7 +23,8 @@ public enum ErrorCode {
     INVALID_ASSIGNMENT_TYPE(1014, "Assignment must belong to exactly ONE of Lesson, Chapter, or Grade",HttpStatus.BAD_REQUEST),
     SUBMISSION_ALREADY_SUBMITTED(1015, "Submission has already been submitted",HttpStatus.CONFLICT),
     INVALID_QUESTION_TYPE(1016, "Invalid question type",HttpStatus.INTERNAL_SERVER_ERROR),
-    SUBMISSION_TIME_EXCEEDED(1017, "Submission time has exceeded the allowed limit",HttpStatus.UNPROCESSABLE_ENTITY)
+    SUBMISSION_TIME_EXCEEDED(1017, "Submission time has exceeded the allowed limit",HttpStatus.UNPROCESSABLE_ENTITY),
+    USER_NOT_FOUND(1018, "User not found",HttpStatus.NOT_FOUND)
             ;
     private int code;
     private String message;
