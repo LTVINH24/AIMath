@@ -10,6 +10,8 @@ CREATE TABLE IF NOT EXISTS question_answers (
     -- Metadata
     content TEXT NOT NULL,
 
+    content_url VARCHAR(500),
+
     is_correct BOOLEAN DEFAULT FALSE,
 
     match_key VARCHAR(100) ,
