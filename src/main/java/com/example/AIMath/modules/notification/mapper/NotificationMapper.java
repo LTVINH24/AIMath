@@ -1,6 +1,7 @@
 package com.example.AIMath.modules.notification.mapper;
 
 import com.example.AIMath.modules.notification.dto.request.NotificationCreation;
+import com.example.AIMath.modules.notification.dto.response.NotificationResponse;
 import com.example.AIMath.modules.notification.entity.Notification;
 import com.example.AIMath.modules.user.dto.request.UserCreationRequest;
 import com.example.AIMath.modules.user.dto.request.UserUpdateRequest;
@@ -15,4 +16,6 @@ import org.mapstruct.Mappings;
 public interface NotificationMapper {
 
     Notification toNotification(NotificationCreation notificationCreation);
+
+    NotificationResponse toNotificationResponse(Notification notification);
 }

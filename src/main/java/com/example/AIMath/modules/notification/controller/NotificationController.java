@@ -1,16 +1,18 @@
 package com.example.AIMath.modules.notification.controller;
 
+import com.example.AIMath.modules.notification.dto.response.NotificationResponse;
+import com.example.AIMath.modules.notification.service.NotificationService;
 import com.example.AIMath.modules.userdevice.dto.request.UserDeviceRegisterRequest;
-import com.example.AIMath.modules.userdevice.entity.UserDevice;
 import com.example.AIMath.modules.userdevice.service.UserDeviceService;
 import com.example.AIMath.shared.dto.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/notifications")
@@ -18,6 +20,15 @@ import org.springframework.web.bind.annotation.RestController;
 @FieldDefaults(level = lombok.AccessLevel.PRIVATE, makeFinal = true)
 public class NotificationController {
     UserDeviceService userDeviceService;
+    NotificationService notificationService;
+    @GetMapping
+    public ApiResponse<Page<NotificationResponse>> getUserNotifications(
+            @PageableDefault(size = 20,sort ="createdAt", direction = Sort.Direction.DESC) Pageable pageable)
+    {
+        return ApiResponse.<Page<NotificationResponse>>builder()
+                .result(notificationService.getNotificationsForUser(pageable))
+                .build();
+    }
     @PostMapping("/register-device")
     public ApiResponse<Void> registerDevice(@Valid  @RequestBody UserDeviceRegisterRequest request){
         userDeviceService.registerDevice(request);

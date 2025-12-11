@@ -26,5 +26,4 @@ public class NotificationAdminController {
                 .message("Notification has been sent")
                 .build();
     }
-
 }

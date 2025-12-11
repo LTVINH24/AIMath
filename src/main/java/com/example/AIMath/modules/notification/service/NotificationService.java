@@ -1,6 +1,7 @@
 package com.example.AIMath.modules.notification.service;
 
 import com.example.AIMath.modules.notification.dto.request.NotificationCreation;
+import com.example.AIMath.modules.notification.dto.response.NotificationResponse;
 import com.example.AIMath.modules.notification.entity.Notification;
 import com.example.AIMath.modules.notification.mapper.NotificationMapper;
 import com.example.AIMath.modules.notification.repository.NotificationRepository;
@@ -8,15 +9,20 @@ import com.example.AIMath.modules.user.entity.User;
 import com.example.AIMath.modules.user.service.UserService;
 import com.example.AIMath.modules.userdevice.entity.UserDevice;
 import com.example.AIMath.modules.userdevice.service.UserDeviceService;
+import com.example.AIMath.shared.helper.HelperGetUser;
 import com.google.firebase.messaging.*;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
+
 @Slf4j
 
 @Service
@@ -28,6 +34,7 @@ public class NotificationService {
     NotificationRepository notificationRepository;
     UserDeviceService userDeviceService;
     FirebaseMessaging firebaseMessaging;
+    HelperGetUser helperGetUser;
     @Async
     public void sendNotification(NotificationCreation creation)
     {
@@ -51,6 +58,13 @@ public class NotificationService {
         {
             log.error("Error sending notification for user");
         }
+    }
+
+    public Page<NotificationResponse> getNotificationsForUser(Pageable pageable)
+    {
+        UUID currentUserId = helperGetUser.getCurrentUserId();
+        Page<Notification> page = notificationRepository.findByUserIdOrderByCreatedAtDesc(currentUserId, pageable);
+        return page.map(notificationMapper::toNotificationResponse);
     }
     private void sendBatchToFCM(List<String> tokens, NotificationCreation creation)
     {
