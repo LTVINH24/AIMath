@@ -8,6 +8,7 @@ import lombok.Data;
 public class QuestionAnswerResultResponse {
     Long id;
     String content;
+    String contentUrl;
     Boolean isCorrect;
     String matchKey;
     Integer displayOrder;

@@ -29,6 +29,9 @@ public class QuestionAnswer {
     @Column(name = "content", nullable = false)
     String content;
 
+    @Column(name="content_url")
+    String contentUrl;
+
     @Column(name= "is_correct")
     Boolean isCorrect;
 

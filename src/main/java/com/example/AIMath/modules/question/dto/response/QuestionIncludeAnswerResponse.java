@@ -15,6 +15,7 @@ public class QuestionIncludeAnswerResponse {
     Long id;
     String questionType;
     String content;
+    String contentUrl;
     String difficulty;
     List<QuestionAnswerResultResponse> questionAnswers;
     List<QuestionFillBlankAnswerResultResponse> questionFillBlankAnswers;

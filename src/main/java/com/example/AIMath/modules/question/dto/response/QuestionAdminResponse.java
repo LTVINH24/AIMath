@@ -15,6 +15,7 @@ public class QuestionAdminResponse {
     String lessonId;
     String questionType;
     String content;
+    String contentUrl;
     String difficulty;
     String explanation;
     List<QuestionAnswerAdminResponse> questionAnswers;
