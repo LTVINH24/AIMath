@@ -33,3 +33,5 @@ build/
 .vscode/
 
 application.properties
+firebase-service-account.json
+**/firebase-service-account.json

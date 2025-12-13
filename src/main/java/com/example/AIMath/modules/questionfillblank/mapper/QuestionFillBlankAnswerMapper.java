@@ -7,6 +7,7 @@ import com.example.AIMath.modules.questionfillblank.dto.request.FillBlankAnswerC
 import com.example.AIMath.modules.questionfillblank.dto.request.FillBlankAnswerUpdateRequest;
 import com.example.AIMath.modules.questionfillblank.dto.response.QuestionFillBlankAnswerAdminResponse;
 import com.example.AIMath.modules.questionfillblank.dto.response.QuestionFillBlankAnswerResponse;
+import com.example.AIMath.modules.questionfillblank.dto.response.QuestionFillBlankAnswerResultResponse;
 import com.example.AIMath.modules.questionfillblank.entity.QuestionFillBlankAnswer;
 import org.mapstruct.*;
 
@@ -25,6 +26,7 @@ public interface QuestionFillBlankAnswerMapper {
     @Mapping(target = "question", ignore = true)
     QuestionFillBlankAnswer toQuestionFillBlankAnswerEntity(FillBlankAnswerUpdateRequest request);
 
+    QuestionFillBlankAnswerResultResponse toQuestionAnswerResultResponse(QuestionFillBlankAnswer answer);
     @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "question", ignore = true)

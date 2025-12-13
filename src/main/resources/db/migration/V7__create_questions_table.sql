@@ -13,6 +13,8 @@ CREATE TABLE IF NOT EXISTS questions (
     -- Metadata
     content TEXT NOT NULL,
 
+    content_url VARCHAR(500),
+
     difficulty VARCHAR(20) NOT NULL DEFAULT 'EASY',
 
     explanation TEXT,

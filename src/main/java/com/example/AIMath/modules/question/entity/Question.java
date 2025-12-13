@@ -37,6 +37,9 @@ public class Question {
     @Column(name= "content", nullable = false)
     String content;
 
+    @Column(name="content_url")
+    String contentUrl;
+
     @Column (name="difficulty")
     String difficulty;
 

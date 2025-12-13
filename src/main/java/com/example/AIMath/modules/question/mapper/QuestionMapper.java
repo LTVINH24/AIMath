@@ -3,6 +3,7 @@ package com.example.AIMath.modules.question.mapper;
 import com.example.AIMath.modules.question.dto.request.QuestionCreationRequest;
 import com.example.AIMath.modules.question.dto.request.QuestionUpdateRequest;
 import com.example.AIMath.modules.question.dto.response.QuestionAdminResponse;
+import com.example.AIMath.modules.question.dto.response.QuestionIncludeAnswerResponse;
 import com.example.AIMath.modules.question.dto.response.QuestionResponse;
 import com.example.AIMath.modules.question.entity.Question;
 import com.example.AIMath.modules.questionanswer.mapper.QuestionAnswerMapper;
@@ -25,8 +26,6 @@ public interface QuestionMapper {
 
     @Mapping(source = "lesson.id", target = "lessonId")
     QuestionResponse toQuestionResponse(Question question);
-
-
     @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "lesson", ignore = true)
