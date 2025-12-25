@@ -2,6 +2,7 @@ package com.example.AIMath.modules.chatbot.service;
 
 import com.example.AIMath.modules.chatbot.dto.request.ChatRequest;
 import com.example.AIMath.modules.chatbot.dto.response.ChatResponse;
+import com.example.AIMath.modules.chatbot.dto.response.FastAPIChatResponse;
 import com.example.AIMath.modules.chatbot.entity.ChatMessage;
 import com.example.AIMath.modules.chatbot.entity.ChatSession;
 import com.example.AIMath.modules.chatbot.enums.MessageSender;
@@ -14,9 +15,19 @@ import com.example.AIMath.shared.helper.HelperGetUser;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.io.ByteArrayResource;
+import org.springframework.http.HttpStatusCode;
+import org.springframework.http.MediaType;
+import org.springframework.http.client.MultipartBodyBuilder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.reactive.function.BodyInserter;
+import org.springframework.web.reactive.function.BodyInserters;
+import org.springframework.web.reactive.function.client.WebClient;
+import reactor.core.publisher.Mono;
 
+import java.io.IOException;
 import java.util.UUID;
 
 @Service
@@ -27,6 +38,9 @@ public class ChatBotService {
     final ChatSessionRepository chatSessionRepository;
     final ChatMessageRepository chatMessageRepository;
     final ChatbotMapper chatbotMapper;
+    final WebClient aiWebClient;
+    @Value("${ai.service.url}")
+    private String aiServiceUrl;
 
     @Transactional
     public ChatResponse processChat(ChatRequest request) {
@@ -42,9 +56,45 @@ public class ChatBotService {
 
 
 
-    private
+    private FastAPIChatResponse callChatbotAPI(ChatRequest request) {
+        MultipartBodyBuilder builder = getMultipartBodyBuilder(request);
+        try{
+            return aiWebClient.post()
+                    .uri(aiServiceUrl)
+                    .contentType(MediaType.MULTIPART_FORM_DATA)
+                    .body(BodyInserters.fromMultipartData(builder.build()))
+                    .retrieve()
+                    .onStatus(HttpStatusCode::isError, clientResponse ->
+                            Mono.error(new AppException(ErrorCode.EXTERNAL_API_ERROR)))
+                    .bodyToMono(FastAPIChatResponse.class)
+                    .block();
+        } catch (Exception e) {
+            throw new AppException(ErrorCode.EXTERNAL_API_ERROR);
+        }
+    }
 
+    private  MultipartBodyBuilder getMultipartBodyBuilder(ChatRequest request) {
+        MultipartBodyBuilder builder = new MultipartBodyBuilder();
+        builder.part("query", request.getMessage());
 
+        if(request.getImageUrl()!=null&& !request.getImageUrl().isBlank()){
+               builder.part("image_url", request.getImageUrl());
+        }
+        if (request.getImageFile() != null && !request.getImageFile().isEmpty()) {
+            try {
+                ByteArrayResource fileResource = new ByteArrayResource(request.getImageFile().getBytes()) {
+                    @Override
+                    public String getFilename() {
+                        return request.getImageFile().getOriginalFilename();
+                    }
+                };
+                builder.part("image", fileResource);
+            } catch (IOException e) {
+                throw new AppException(ErrorCode.FILE_PROCESSING_ERROR);
+            }
+        }
+        return builder;
+    }
 
     private ChatSession findAndSaveChatSession(ChatRequest chatRequest)
     {

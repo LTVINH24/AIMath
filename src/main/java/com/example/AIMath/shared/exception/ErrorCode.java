@@ -25,7 +25,9 @@ public enum ErrorCode {
     INVALID_QUESTION_TYPE(1016, "Invalid question type",HttpStatus.INTERNAL_SERVER_ERROR),
     SUBMISSION_TIME_EXCEEDED(1017, "Submission time has exceeded the allowed limit",HttpStatus.UNPROCESSABLE_ENTITY),
     USER_NOT_FOUND(1018, "User not found",HttpStatus.NOT_FOUND),
-    ACCESS_DENIED(1019, "Access denied",HttpStatus.FORBIDDEN)
+    ACCESS_DENIED(1019, "Access denied",HttpStatus.FORBIDDEN),
+    FILE_PROCESSING_ERROR(1020, "Error processing file",HttpStatus.INTERNAL_SERVER_ERROR),
+    EXTERNAL_API_ERROR(1021, "Error occurred while calling external API",HttpStatus.BAD_GATEWAY)
             ;
     private int code;
     private String message;

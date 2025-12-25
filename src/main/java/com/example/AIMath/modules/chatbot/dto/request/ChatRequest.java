@@ -16,6 +16,6 @@ public class ChatRequest {
     Long sessionId;
     @NotBlank(message = "FIELD_CANNOT_BE_EMPTY")
     String message;
-    MultipartFile image;
+    MultipartFile imageFile;
     String imageUrl;
 }
