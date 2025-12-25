@@ -8,9 +8,9 @@ import java.math.BigDecimal;
 @Data
 @Builder
 public class ChapterResponse {
-
     Long id;
     Long gradeId;
+    String semester;
     String name;
     String description;
     Integer displayOrder;
