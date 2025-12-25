@@ -1,12 +1,13 @@
 package com.example.AIMath.modules.chatbot.service;
 
 import com.example.AIMath.modules.chatbot.dto.request.ChatRequest;
+import com.example.AIMath.modules.chatbot.dto.request.SwitchModelRequest;
 import com.example.AIMath.modules.chatbot.dto.response.ChatResponse;
 import com.example.AIMath.modules.chatbot.dto.response.FastAPIChatResponse;
+import com.example.AIMath.modules.chatbot.dto.response.SwitchModelResponse;
 import com.example.AIMath.modules.chatbot.entity.ChatMessage;
 import com.example.AIMath.modules.chatbot.entity.ChatSession;
 import com.example.AIMath.modules.chatbot.enums.MessageSender;
-import com.example.AIMath.modules.chatbot.mapper.ChatbotMapper;
 import com.example.AIMath.modules.chatbot.repository.ChatMessageRepository;
 import com.example.AIMath.modules.chatbot.repository.ChatSessionRepository;
 import com.example.AIMath.shared.exception.AppException;
@@ -15,14 +16,12 @@ import com.example.AIMath.shared.helper.HelperGetUser;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.MediaType;
 import org.springframework.http.client.MultipartBodyBuilder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.reactive.function.BodyInserter;
 import org.springframework.web.reactive.function.BodyInserters;
 import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Mono;
@@ -37,7 +36,6 @@ public class ChatBotService {
     final HelperGetUser helperGetUser;
     final ChatSessionRepository chatSessionRepository;
     final ChatMessageRepository chatMessageRepository;
-    final ChatbotMapper chatbotMapper;
     final WebClient aiWebClient;
 
 
@@ -69,6 +67,25 @@ public class ChatBotService {
                 .build();
     }
 
+    public SwitchModelResponse switchModel(SwitchModelRequest request) {
+        try
+        {
+            return aiWebClient.post()
+                    .uri("/switch-model")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .body(BodyInserters.fromFormData("model_name",request.getModelName().getApiName()))
+                    .retrieve()
+                    .onStatus(HttpStatusCode::isError, _ ->
+                            Mono.error(new AppException(ErrorCode.EXTERNAL_API_ERROR)))
+                    .bodyToMono(SwitchModelResponse.class)
+                    .block();
+        }
+        catch (Exception e)
+        {
+            throw new AppException(ErrorCode.EXTERNAL_API_ERROR);
+        }
+    }
+
     private FastAPIChatResponse callChatbotAPI(ChatRequest request) {
         MultipartBodyBuilder builder = getMultipartBodyBuilder(request);
         try{
@@ -77,7 +94,7 @@ public class ChatBotService {
                     .contentType(MediaType.MULTIPART_FORM_DATA)
                     .body(BodyInserters.fromMultipartData(builder.build()))
                     .retrieve()
-                    .onStatus(HttpStatusCode::isError, clientResponse ->
+                    .onStatus(HttpStatusCode::isError, _ ->
                             Mono.error(new AppException(ErrorCode.EXTERNAL_API_ERROR)))
                     .bodyToMono(FastAPIChatResponse.class)
                     .block();

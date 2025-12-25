@@ -1,7 +1,9 @@
 package com.example.AIMath.modules.chatbot.controller;
 
 import com.example.AIMath.modules.chatbot.dto.request.ChatRequest;
+import com.example.AIMath.modules.chatbot.dto.request.SwitchModelRequest;
 import com.example.AIMath.modules.chatbot.dto.response.ChatResponse;
+import com.example.AIMath.modules.chatbot.dto.response.SwitchModelResponse;
 import com.example.AIMath.modules.chatbot.service.ChatBotService;
 import com.example.AIMath.shared.dto.ApiResponse;
 import jakarta.validation.Valid;
@@ -24,6 +26,12 @@ public class ChatbotController {
     {
         return ApiResponse.<ChatResponse>builder()
                 .result(chatBotService.processChat(request))
+                .build();
+    }
+    @PostMapping("/switch-model")
+    public ApiResponse<SwitchModelResponse> switchModel(SwitchModelRequest request) {
+        return ApiResponse.<SwitchModelResponse>builder()
+                .result(chatBotService.switchModel(request))
                 .build();
     }
 }

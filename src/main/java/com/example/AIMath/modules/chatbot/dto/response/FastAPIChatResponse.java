@@ -13,5 +13,5 @@ import lombok.experimental.FieldDefaults;
 public class FastAPIChatResponse {
     private String answer;
     @JsonProperty("model_name")
-    private String modelName;
+    String modelName;
 }
