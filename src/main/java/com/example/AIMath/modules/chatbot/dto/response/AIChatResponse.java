@@ -10,7 +10,7 @@ import lombok.experimental.FieldDefaults;
 @Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class FastAPIChatResponse {
+public class AIChatResponse {
     private String answer;
     @JsonProperty("model_name")
     String modelName;

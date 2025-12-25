@@ -3,7 +3,7 @@ package com.example.AIMath.modules.chatbot.service;
 import com.example.AIMath.modules.chatbot.dto.request.ChatRequest;
 import com.example.AIMath.modules.chatbot.dto.request.SwitchModelRequest;
 import com.example.AIMath.modules.chatbot.dto.response.ChatResponse;
-import com.example.AIMath.modules.chatbot.dto.response.FastAPIChatResponse;
+import com.example.AIMath.modules.chatbot.dto.response.AIChatResponse;
 import com.example.AIMath.modules.chatbot.dto.response.SwitchModelResponse;
 import com.example.AIMath.modules.chatbot.entity.ChatMessage;
 import com.example.AIMath.modules.chatbot.entity.ChatSession;
@@ -50,7 +50,7 @@ public class ChatBotService {
                 .build();
         chatMessageRepository.save(chatMessage);
 
-        FastAPIChatResponse aiResponse = callChatbotAPI(request);
+        AIChatResponse aiResponse = callChatbotAPI(request);
 
         ChatMessage botMessage = ChatMessage.builder()
                 .chatSession(chatSession)
@@ -86,7 +86,7 @@ public class ChatBotService {
         }
     }
 
-    private FastAPIChatResponse callChatbotAPI(ChatRequest request) {
+    private AIChatResponse callChatbotAPI(ChatRequest request) {
         MultipartBodyBuilder builder = getMultipartBodyBuilder(request);
         try{
             return aiWebClient.post()
@@ -96,7 +96,7 @@ public class ChatBotService {
                     .retrieve()
                     .onStatus(HttpStatusCode::isError, _ ->
                             Mono.error(new AppException(ErrorCode.EXTERNAL_API_ERROR)))
-                    .bodyToMono(FastAPIChatResponse.class)
+                    .bodyToMono(AIChatResponse.class)
                     .block();
         } catch (Exception e) {
             throw new AppException(ErrorCode.EXTERNAL_API_ERROR);
