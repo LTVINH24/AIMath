@@ -25,7 +25,6 @@ public class AdminAssignmentController {
     AssignmentService assignmentService;
     @PostMapping
     ApiResponse<AssignmentResponse> createAssignment(@RequestBody @Valid AssignmentCreationRequest request) {
-        System.out.println(request.getName());
         return ApiResponse.<AssignmentResponse>builder()
                 .result(assignmentService.createAssignment(request))
                 .build();

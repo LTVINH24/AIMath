@@ -26,13 +26,13 @@ public class ChatMessage {
     @JoinColumn(name = "session_id", nullable = false)
     ChatSession chatSession;
 
-    @Column(name = "message", nullable = false)
+    @Column(name = "message", columnDefinition = "TEXT", nullable = false)
     String message;
 
     @Column(name = "model_name")
     String modelName;
 
-    @Column(name = "image_url")
+    @Column(name = "image_url", columnDefinition = "TEXT")
     String imageUrl;
 
     @Enumerated(EnumType.STRING)

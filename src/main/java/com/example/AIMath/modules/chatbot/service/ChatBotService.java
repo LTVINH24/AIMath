@@ -39,8 +39,7 @@ public class ChatBotService {
     final ChatMessageRepository chatMessageRepository;
     final ChatbotMapper chatbotMapper;
     final WebClient aiWebClient;
-    @Value("${ai.service.url}")
-    private String aiServiceUrl;
+
 
     @Transactional
     public ChatResponse processChat(ChatRequest request) {
@@ -52,15 +51,29 @@ public class ChatBotService {
                 .sender(MessageSender.USER)
                 .build();
         chatMessageRepository.save(chatMessage);
+
+        FastAPIChatResponse aiResponse = callChatbotAPI(request);
+
+        ChatMessage botMessage = ChatMessage.builder()
+                .chatSession(chatSession)
+                .message(aiResponse.getAnswer())
+                .modelName(aiResponse.getModelName())
+                .sender(MessageSender.AI_ASSISTANT)
+                .build();
+        chatMessageRepository.save(botMessage);
+
+        return ChatResponse.builder()
+                .sessionId(chatSession.getId())
+                .message(botMessage.getMessage())
+                .modelName(botMessage.getModelName())
+                .build();
     }
-
-
 
     private FastAPIChatResponse callChatbotAPI(ChatRequest request) {
         MultipartBodyBuilder builder = getMultipartBodyBuilder(request);
         try{
             return aiWebClient.post()
-                    .uri(aiServiceUrl)
+                    .uri("/chat")
                     .contentType(MediaType.MULTIPART_FORM_DATA)
                     .body(BodyInserters.fromMultipartData(builder.build()))
                     .retrieve()
