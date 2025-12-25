@@ -24,7 +24,8 @@ public enum ErrorCode {
     SUBMISSION_ALREADY_SUBMITTED(1015, "Submission has already been submitted",HttpStatus.CONFLICT),
     INVALID_QUESTION_TYPE(1016, "Invalid question type",HttpStatus.INTERNAL_SERVER_ERROR),
     SUBMISSION_TIME_EXCEEDED(1017, "Submission time has exceeded the allowed limit",HttpStatus.UNPROCESSABLE_ENTITY),
-    USER_NOT_FOUND(1018, "User not found",HttpStatus.NOT_FOUND)
+    USER_NOT_FOUND(1018, "User not found",HttpStatus.NOT_FOUND),
+    ACCESS_DENIED(1019, "Access denied",HttpStatus.FORBIDDEN)
             ;
     private int code;
     private String message;
