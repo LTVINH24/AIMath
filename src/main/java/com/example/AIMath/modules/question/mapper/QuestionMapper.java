@@ -2,6 +2,7 @@ package com.example.AIMath.modules.question.mapper;
 
 import com.example.AIMath.modules.question.dto.request.QuestionCreationRequest;
 import com.example.AIMath.modules.question.dto.request.QuestionUpdateRequest;
+import com.example.AIMath.modules.question.dto.response.AIQuestionResponse;
 import com.example.AIMath.modules.question.dto.response.QuestionAdminResponse;
 import com.example.AIMath.modules.question.dto.response.QuestionIncludeAnswerResponse;
 import com.example.AIMath.modules.question.dto.response.QuestionResponse;
@@ -34,4 +35,6 @@ public interface QuestionMapper {
     @Mapping(target = "createdAt", ignore = true)
     @Mapping(target = "updatedAt", ignore = true)
     void updateQuestion(@MappingTarget Question question, QuestionUpdateRequest request);
+
+    Question toQuestionEntity(AIQuestionResponse response);
 }
