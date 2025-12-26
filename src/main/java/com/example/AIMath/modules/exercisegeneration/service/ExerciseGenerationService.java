@@ -168,6 +168,9 @@ public class ExerciseGenerationService {
     }
 
     private List<AIChapterRequest> processBySemester(String semester, List<String> exerciseTypes) {
+        if(semester == null || semester.isEmpty()) {
+            semester = "1";
+        }
         User user = helperGetUser.getCurrentUser();
         List<Chapter> allChapters = chapterService.getChaptersByGradeAndSemester(user.getGrade(), semester);
         List<Chapter> selectedChapters = randomUtils.pickRandom(allChapters, 3);
@@ -178,7 +181,7 @@ public class ExerciseGenerationService {
         return chapters.stream()
                 .map(chapter -> {
                     List<Lesson> allLessons = lessonService.getAllLessonsByChapterId(chapter.getId());
-                    List<Lesson> selectedLessons = randomUtils.pickRandom(allLessons, 2);
+                    List<Lesson> selectedLessons = randomUtils.pickRandom(allLessons, 1);
 
                     List<String> lessonNames = selectedLessons.stream()
                             .map(Lesson::getName)
