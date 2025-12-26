@@ -30,7 +30,7 @@ public class Question {
 
     // Many lesson content belong to 1 lesson
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "lesson_id", nullable = true)
+    @JoinColumn(name = "lesson_id")
     Lesson lesson;
 
     @Column(name = "question_type", nullable = false)

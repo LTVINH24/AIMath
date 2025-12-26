@@ -8,7 +8,17 @@ import com.example.AIMath.modules.exercisegeneration.dto.request.AIChapterReques
 import com.example.AIMath.modules.exercisegeneration.dto.request.ExerciseGenerationRequest;
 import com.example.AIMath.modules.lesson.entity.Lesson;
 import com.example.AIMath.modules.lesson.service.LessonService;
+import com.example.AIMath.modules.question.dto.response.AIAnswerResponse;
 import com.example.AIMath.modules.question.dto.response.AIQuestionResponse;
+import com.example.AIMath.modules.question.entity.Question;
+import com.example.AIMath.modules.question.enums.QuestionScope;
+import com.example.AIMath.modules.question.enums.QuestionType;
+import com.example.AIMath.modules.question.mapper.QuestionMapper;
+import com.example.AIMath.modules.question.repository.QuestionRepository;
+import com.example.AIMath.modules.questionanswer.entity.QuestionAnswer;
+import com.example.AIMath.modules.questionanswer.mapper.QuestionAnswerMapper;
+import com.example.AIMath.modules.questionfillblank.entity.QuestionFillBlankAnswer;
+import com.example.AIMath.modules.questionfillblank.mapper.QuestionFillBlankAnswerMapper;
 import com.example.AIMath.modules.user.entity.User;
 import com.example.AIMath.shared.exception.AppException;
 import com.example.AIMath.shared.exception.ErrorCode;
@@ -24,10 +34,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Mono;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Service
@@ -40,21 +47,49 @@ public class ExerciseGenerationService {
     LessonService lessonService;
     RandomUtils randomUtils;
     WebClient aiWebClient;
+    QuestionMapper questionMapper;
+    QuestionFillBlankAnswerMapper questionFillBlankAnswerMapper;
+    QuestionAnswerMapper questionAnswerMapper;
+    QuestionRepository questionRepository;
     @Transactional
     public AssignmentResponse generateExercise(ExerciseGenerationRequest request) {
+        User user = helperGetUser.getCurrentUser();
         List<AIChapterRequest> aiChapterRequests = getLessonsAndChapters(request);
-        List<List<AIQuestionResponse>> responses = aiWebClient.post()
+        List<AIQuestionResponse> responses = aiWebClient.post()
                 .uri("/generate_general_exercises")
                 .bodyValue(aiChapterRequests)
                 .retrieve()
                 .onStatus(HttpStatusCode::isError, _ ->
                         Mono.error(new AppException(ErrorCode.EXTERNAL_API_ERROR)))
-                .bodyToMono(new ParameterizedTypeReference<List<AiQuestionDto>>() {})
+                .bodyToMono(new ParameterizedTypeReference<List<AIAnswerResponse>>() {})
                 .block();
         if (responses == null || responses.isEmpty()) {
             throw new AppException(ErrorCode.EXTERNAL_API_ERROR);
         }
+        List<Question> questionsToSave = new ArrayList<>();
+        for (AIQuestionResponse response: responses )
+        {
+            Question question = questionMapper.toQuestionEntity(response);
+            question.setOwnerId(user.getId());
+            question.setQuestionType(response.getQuestionType().toUpperCase());
+            question.setScope(QuestionScope.PRIVATE);
+            if(Objects.equals(question.getQuestionType(), QuestionType.FILL_BLANK.name()))
+            {
+                List<QuestionFillBlankAnswer> answers = questionFillBlankAnswerMapper.toListQuestionFillBlankAnswerEntity(response.getFillAnswers());
+                for (QuestionFillBlankAnswer answer : answers) {
+                   question.addQuestionFillBlankAnswer(answer);
+                }
+            }
+            else{
+                List<QuestionAnswer> answers = questionAnswerMapper.toListQuestionAnswerEntity(response.getChoiceAnswers());
+                for (QuestionAnswer answer : answers) {
+                    question.addQuestionAnswer(answer);
+                }
+            }
+            questionsToSave.add(question);
+        }
 
+        List<Question> savedQuestions = questionRepository.saveAll(questionsToSave);
 
 
 

@@ -20,7 +20,7 @@ public class AIQuestionResponse {
     @JsonProperty("imgUrl")
     String contentUrl;
     @JsonProperty("choiceAnswers")
-    List<AIQuestionResponse> choiceAnswers;
+    List<AIAnswerResponse> choiceAnswers;
     @JsonProperty("fillAnswers")
-    private List<AIFillBlankAnswerResponse> fillAnswers;
+    List<AIFillBlankAnswerResponse> fillAnswers;
 }

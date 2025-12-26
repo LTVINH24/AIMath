@@ -36,5 +36,7 @@ public interface QuestionMapper {
     @Mapping(target = "updatedAt", ignore = true)
     void updateQuestion(@MappingTarget Question question, QuestionUpdateRequest request);
 
+    @Mapping(target="questionType", ignore = true)
     Question toQuestionEntity(AIQuestionResponse response);
+
 }
