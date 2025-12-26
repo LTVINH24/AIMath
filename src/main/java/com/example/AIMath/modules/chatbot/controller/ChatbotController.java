@@ -44,7 +44,7 @@ public class ChatbotController {
                 .build();
     }
     @GetMapping("/sessions/{id}")
-    public ApiResponse<ChatSessionDetailResponse getChatSessionDetails(
+    public ApiResponse<ChatSessionDetailResponse> getChatSessionDetails(
             @PathVariable Long id
     ) {
         return ApiResponse.<ChatSessionDetailResponse>builder()
