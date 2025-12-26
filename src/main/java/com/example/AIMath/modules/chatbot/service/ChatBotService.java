@@ -4,10 +4,12 @@ import com.example.AIMath.modules.chatbot.dto.request.ChatRequest;
 import com.example.AIMath.modules.chatbot.dto.request.SwitchModelRequest;
 import com.example.AIMath.modules.chatbot.dto.response.ChatResponse;
 import com.example.AIMath.modules.chatbot.dto.response.AIChatResponse;
+import com.example.AIMath.modules.chatbot.dto.response.ChatSessionResponse;
 import com.example.AIMath.modules.chatbot.dto.response.SwitchModelResponse;
 import com.example.AIMath.modules.chatbot.entity.ChatMessage;
 import com.example.AIMath.modules.chatbot.entity.ChatSession;
 import com.example.AIMath.modules.chatbot.enums.MessageSender;
+import com.example.AIMath.modules.chatbot.mapper.ChatbotMapper;
 import com.example.AIMath.modules.chatbot.repository.ChatMessageRepository;
 import com.example.AIMath.modules.chatbot.repository.ChatSessionRepository;
 import com.example.AIMath.shared.exception.AppException;
@@ -17,6 +19,10 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.core.io.ByteArrayResource;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.MediaType;
 import org.springframework.http.client.MultipartBodyBuilder;
@@ -37,6 +43,7 @@ public class ChatBotService {
     final ChatSessionRepository chatSessionRepository;
     final ChatMessageRepository chatMessageRepository;
     final WebClient aiWebClient;
+    private final ChatbotMapper chatbotMapper;
 
 
     @Transactional
@@ -84,6 +91,14 @@ public class ChatBotService {
         {
             throw new AppException(ErrorCode.EXTERNAL_API_ERROR);
         }
+    }
+
+    public Page<ChatSessionResponse> getUserChatSessions(int page,int size)
+    {
+        UUID userId = helperGetUser.getCurrentUserId();
+        Pageable pageable = PageRequest.of(page, size);
+        return chatSessionRepository.findByUserIdOrderByCreatedAtDesc(userId,pageable)
+                .map(chatbotMapper::toChatSessionResponse);
     }
 
     private AIChatResponse callChatbotAPI(ChatRequest request) {

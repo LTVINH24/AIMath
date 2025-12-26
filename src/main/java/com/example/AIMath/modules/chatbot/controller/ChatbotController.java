@@ -3,17 +3,16 @@ package com.example.AIMath.modules.chatbot.controller;
 import com.example.AIMath.modules.chatbot.dto.request.ChatRequest;
 import com.example.AIMath.modules.chatbot.dto.request.SwitchModelRequest;
 import com.example.AIMath.modules.chatbot.dto.response.ChatResponse;
+import com.example.AIMath.modules.chatbot.dto.response.ChatSessionResponse;
 import com.example.AIMath.modules.chatbot.dto.response.SwitchModelResponse;
 import com.example.AIMath.modules.chatbot.service.ChatBotService;
 import com.example.AIMath.shared.dto.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.springframework.data.domain.Page;
 import org.springframework.http.MediaType;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/chatbot")
@@ -34,6 +33,13 @@ public class ChatbotController {
                 .result(chatBotService.switchModel(request))
                 .build();
     }
-
-
+    @GetMapping("/sessions")
+    public ApiResponse<Page<ChatSessionResponse>> getChatSessions(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size
+    ) {
+       return ApiResponse.<Page<ChatSessionResponse>>builder()
+                .result(chatBotService.getUserChatSessions(page, size))
+                .build();
+    }
 }
