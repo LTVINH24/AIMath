@@ -14,6 +14,10 @@ CREATE TABLE IF NOT EXISTS assignments (
     chapter_id BIGINT REFERENCES chapters(id),
     grade_id BIGINT REFERENCES grades(id),
 
+    -- Access control
+    scope VARCHAR(20) NOT NULL DEFAULT 'PUBLIC',
+    owner_id UUID REFERENCES users(id),
+
     -- Timestamps
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -24,6 +28,9 @@ CREATE TABLE IF NOT EXISTS assignments (
         (lesson_id IS NULL AND chapter_id IS NULL AND grade_id IS NOT NULL)
     )
 );
+
+CREATE INDEX idx_assignments_public ON assignments(id) WHERE scope = 'PUBLIC';
+CREATE INDEX idx_assignments_owner ON assignments(owner_id) WHERE scope = 'PRIVATE';
 
 -- Trigger: auto-update updated_at
 CREATE OR REPLACE FUNCTION update_updated_at_column()

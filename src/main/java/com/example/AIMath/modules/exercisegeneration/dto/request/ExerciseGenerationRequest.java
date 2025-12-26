@@ -17,4 +17,5 @@ public class ExerciseGenerationRequest {
     List<Long> chapterIds;
     List<Long> lessonIds;
     List<String> exerciseTypes;
+    Integer durationMinutes;
 }
