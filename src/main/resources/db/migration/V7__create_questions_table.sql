@@ -5,7 +5,10 @@ CREATE TABLE IF NOT EXISTS questions (
     id BIGSERIAL PRIMARY KEY,
 
     -- Relationship
-    lesson_id BIGINT NOT NULL,
+    lesson_id BIGINT ,
+    -- Access control
+    scope VARCHAR(20) NOT NULL DEFAULT 'PUBLIC',
+    owner_id UUID REFERENCES users(id),
 
     -- Basic info
     question_type VARCHAR(20) NOT NULL,
@@ -27,6 +30,9 @@ CREATE TABLE IF NOT EXISTS questions (
         FOREIGN KEY (lesson_id) REFERENCES lessons(id)
             ON DELETE CASCADE
 );
+
+CREATE INDEX idx_questions_public ON questions(id) WHERE scope = 'PUBLIC';
+CREATE INDEX idx_questions_owner ON questions(owner_id) WHERE scope = 'PRIVATE';
 
 -- Trigger: auto-update updated_at
 CREATE OR REPLACE FUNCTION update_updated_at_column()

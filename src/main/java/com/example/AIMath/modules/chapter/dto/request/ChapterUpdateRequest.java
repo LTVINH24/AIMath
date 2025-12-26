@@ -6,6 +6,7 @@ import java.math.BigDecimal;
 @Data
 public class ChapterUpdateRequest {
     Long id;
+    String semester;
     Long gradeId;
     String name;
     String description;

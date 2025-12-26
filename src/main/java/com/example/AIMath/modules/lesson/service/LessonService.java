@@ -68,4 +68,10 @@ public class LessonService {
         return lessonRepository.findById(id)
                 .orElseThrow(()->new AppException(ErrorCode.RESOURCE_NOT_FOUND));
     }
+    public List<Lesson> getLessonsByIds(List<Long> ids){
+        return lessonRepository.findAllById(ids);
+    }
+    public List<Lesson> getAllLessonsByChapterId(Long chapterId){
+        return lessonRepository.findByChapterIdOrderByDisplayOrderAsc(chapterId);
+    }
 }
