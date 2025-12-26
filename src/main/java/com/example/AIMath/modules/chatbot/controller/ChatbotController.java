@@ -34,4 +34,6 @@ public class ChatbotController {
                 .result(chatBotService.switchModel(request))
                 .build();
     }
+
+
 }

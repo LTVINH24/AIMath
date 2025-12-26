@@ -53,6 +53,6 @@ INSERT INTO questions (lesson_id, question_type, content, difficulty, explanatio
 (1, 'SINGLE_CHOICE', 'Hãy chọn đáp án đúng 1 + 2 = ?', 'EASY', '1 + 2 = 4'),
 (1, 'MULTIPLE_CHOICE', 'Chọn tất cả các số nhỏ hơn 3', 'MEDIUM', 'Các số nhỏ hơn 3 là 0, 1, 2'),
 (1, 'SINGLE_CHOICE', 'Hãy chọn đáp án đúng 3 - 2 = ?', 'EASY', '3 - 2 = 1'),
-(1, 'FILL_BLANK', 'Mỗi bàn tay có 1 kẹo mút.\\nVậy 2 bàn tay có _ + _ = 2 kẹo mút.', 'EASY', '1 + 1 = 2'),
+(1, 'FILL_BLANK', 'Mỗi bàn tay có 1 kẹo mút.\nVậy 2 bàn tay có _ + _ = 2 kẹo mút.', 'EASY', '1 + 1 = 2'),
 (1,'MATCHING','Hãy nối phép tính với đán áp đúng','EASY','Nối đúng đán áp với phép tính tương ứng');
 

@@ -34,5 +34,7 @@ public interface QuestionAnswerMapper {
     @Mapping(target = "question", ignore = true)
     void updateQuestionAnswer(@MappingTarget QuestionAnswer answer, AnswerUpdateRequest request);
 
+    @Mapping(source = "isCorrect", target = "isCorrect")
+    QuestionAnswer toQuestionAnswerEntity(AIAnswerResponse response);
     List<QuestionAnswer> toListQuestionAnswerEntity(List<AIAnswerResponse> responses);
 }

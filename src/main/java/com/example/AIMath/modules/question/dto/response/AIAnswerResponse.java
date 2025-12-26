@@ -13,7 +13,7 @@ public class AIAnswerResponse {
     @JsonProperty("content")
     String content;
     @JsonProperty("isCorrect")
-    boolean isCorrect;
+    Boolean isCorrect;
     @JsonProperty("matchKey")
     String matchKey;
 }
