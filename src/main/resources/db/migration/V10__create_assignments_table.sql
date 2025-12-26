@@ -25,7 +25,8 @@ CREATE TABLE IF NOT EXISTS assignments (
     CONSTRAINT check_assignment_parent CHECK (
         (lesson_id IS NOT NULL AND chapter_id IS NULL AND grade_id IS NULL) OR
         (lesson_id IS NULL AND chapter_id IS NOT NULL AND grade_id IS NULL) OR
-        (lesson_id IS NULL AND chapter_id IS NULL AND grade_id IS NOT NULL)
+        (lesson_id IS NULL AND chapter_id IS NULL AND grade_id IS NOT NULL) OR
+        (lesson_id IS NULL AND chapter_id IS NULL AND grade_id IS NULL)
     )
 );
 

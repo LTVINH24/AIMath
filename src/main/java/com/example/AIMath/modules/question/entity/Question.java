@@ -51,7 +51,8 @@ public class Question {
     String contentUrl;
 
     @Column (name="difficulty")
-    String difficulty;
+    @Builder.Default
+    String difficulty= "EASY";
 
     @Column(name="explanation")
     String explanation;

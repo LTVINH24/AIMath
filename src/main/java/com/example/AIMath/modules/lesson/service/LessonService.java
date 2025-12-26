@@ -72,6 +72,6 @@ public class LessonService {
         return lessonRepository.findAllById(ids);
     }
     public List<Lesson> getAllLessonsByChapterId(Long chapterId){
-        return lessonRepository.findByChapterIdOrderByDisplayOrderAsc(chapterId);
+        return lessonRepository.findByChapterId(chapterId);
     }
 }

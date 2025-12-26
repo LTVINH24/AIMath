@@ -120,7 +120,10 @@ public class ExerciseGenerationService {
             }
             else{
                 List<QuestionAnswer> answers = questionAnswerMapper.toListQuestionAnswerEntity(response.getChoiceAnswers());
-                for (QuestionAnswer answer : answers) {
+                for(int i =0;i<answers.size();i++)
+                {
+                    QuestionAnswer answer = answers.get(i);
+                    answer.setDisplayOrder(i+1);
                     question.addQuestionAnswer(answer);
                 }
             }
