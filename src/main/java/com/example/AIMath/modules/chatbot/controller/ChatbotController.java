@@ -3,6 +3,7 @@ package com.example.AIMath.modules.chatbot.controller;
 import com.example.AIMath.modules.chatbot.dto.request.ChatRequest;
 import com.example.AIMath.modules.chatbot.dto.request.SwitchModelRequest;
 import com.example.AIMath.modules.chatbot.dto.response.ChatResponse;
+import com.example.AIMath.modules.chatbot.dto.response.ChatSessionDetailResponse;
 import com.example.AIMath.modules.chatbot.dto.response.ChatSessionResponse;
 import com.example.AIMath.modules.chatbot.dto.response.SwitchModelResponse;
 import com.example.AIMath.modules.chatbot.service.ChatBotService;
@@ -40,6 +41,14 @@ public class ChatbotController {
     ) {
        return ApiResponse.<Page<ChatSessionResponse>>builder()
                 .result(chatBotService.getUserChatSessions(page, size))
+                .build();
+    }
+    @GetMapping("/sessions/{id}")
+    public ApiResponse<ChatSessionDetailResponse getChatSessionDetails(
+            @PathVariable Long id
+    ) {
+        return ApiResponse.<ChatSessionDetailResponse>builder()
+                .result(chatBotService.getChatSessionDetail(id))
                 .build();
     }
 }

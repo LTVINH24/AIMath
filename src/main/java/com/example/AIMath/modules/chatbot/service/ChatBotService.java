@@ -2,10 +2,7 @@ package com.example.AIMath.modules.chatbot.service;
 
 import com.example.AIMath.modules.chatbot.dto.request.ChatRequest;
 import com.example.AIMath.modules.chatbot.dto.request.SwitchModelRequest;
-import com.example.AIMath.modules.chatbot.dto.response.ChatResponse;
-import com.example.AIMath.modules.chatbot.dto.response.AIChatResponse;
-import com.example.AIMath.modules.chatbot.dto.response.ChatSessionResponse;
-import com.example.AIMath.modules.chatbot.dto.response.SwitchModelResponse;
+import com.example.AIMath.modules.chatbot.dto.response.*;
 import com.example.AIMath.modules.chatbot.entity.ChatMessage;
 import com.example.AIMath.modules.chatbot.entity.ChatSession;
 import com.example.AIMath.modules.chatbot.enums.MessageSender;
@@ -33,6 +30,7 @@ import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Mono;
 
 import java.io.IOException;
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -43,8 +41,7 @@ public class ChatBotService {
     final ChatSessionRepository chatSessionRepository;
     final ChatMessageRepository chatMessageRepository;
     final WebClient aiWebClient;
-    private final ChatbotMapper chatbotMapper;
-
+    final ChatbotMapper chatbotMapper;
 
     @Transactional
     public ChatResponse processChat(ChatRequest request) {
@@ -99,6 +96,20 @@ public class ChatBotService {
         Pageable pageable = PageRequest.of(page, size);
         return chatSessionRepository.findByUserIdOrderByCreatedAtDesc(userId,pageable)
                 .map(chatbotMapper::toChatSessionResponse);
+    }
+
+    public ChatSessionDetailResponse getChatSessionDetail(Long sessionId)
+    {
+        UUID userId = helperGetUser.getCurrentUserId();
+        ChatSession chatSession = chatSessionRepository.findByIdAndUserId(sessionId,userId)
+                .orElseThrow(()-> new AppException(ErrorCode.ACCESS_DENIED));
+        List<ChatMessage> messages = chatMessageRepository.findByChatSessionIdOrderByCreatedAtDesc(sessionId);
+        List<ChatMessageResponse> messageResponses = chatbotMapper.toListChatMessageResponse(messages);
+        return ChatSessionDetailResponse.builder()
+                .id(sessionId)
+                .title(chatSession.getTitle())
+                .messages(messageResponses)
+                .build();
     }
 
     private AIChatResponse callChatbotAPI(ChatRequest request) {
