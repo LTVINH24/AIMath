@@ -28,12 +28,6 @@ public class ChatbotController {
                 .result(chatBotService.processChat(request))
                 .build();
     }
-    @PostMapping("/switch-model")
-    public ApiResponse<SwitchModelResponse> switchModel(SwitchModelRequest request) {
-        return ApiResponse.<SwitchModelResponse>builder()
-                .result(chatBotService.switchModel(request))
-                .build();
-    }
     @GetMapping("/sessions")
     public ApiResponse<Page<ChatSessionResponse>> getChatSessions(
             @RequestParam(defaultValue = "0") int page,

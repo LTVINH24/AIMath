@@ -72,24 +72,7 @@ public class ChatBotService {
                 .build();
     }
 
-    public SwitchModelResponse switchModel(SwitchModelRequest request) {
-        try
-        {
-            return aiWebClient.post()
-                    .uri("/switch-model")
-                    .contentType(MediaType.APPLICATION_JSON)
-                    .body(BodyInserters.fromFormData("model_name",request.getModelName().getApiName()))
-                    .retrieve()
-                    .onStatus(HttpStatusCode::isError, _ ->
-                            Mono.error(new AppException(ErrorCode.EXTERNAL_API_ERROR)))
-                    .bodyToMono(SwitchModelResponse.class)
-                    .block();
-        }
-        catch (Exception e)
-        {
-            throw new AppException(ErrorCode.EXTERNAL_API_ERROR);
-        }
-    }
+
 
     public Page<ChatSessionResponse> getUserChatSessions(int page,int size)
     {
