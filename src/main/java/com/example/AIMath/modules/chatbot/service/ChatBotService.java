@@ -12,6 +12,7 @@ import com.example.AIMath.modules.chatbot.repository.ChatSessionRepository;
 import com.example.AIMath.shared.exception.AppException;
 import com.example.AIMath.shared.exception.ErrorCode;
 import com.example.AIMath.shared.helper.HelperGetUser;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -30,8 +31,7 @@ import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Mono;
 
 import java.io.IOException;
-import java.util.List;
-import java.util.UUID;
+import java.util.*;
 
 @Service
 @RequiredArgsConstructor
@@ -42,6 +42,7 @@ public class ChatBotService {
     final ChatMessageRepository chatMessageRepository;
     final WebClient aiWebClient;
     final ChatbotMapper chatbotMapper;
+    final  ObjectMapper objectMapper;
 
     @Transactional
     public ChatResponse processChat(ChatRequest request) {
@@ -103,7 +104,7 @@ public class ChatBotService {
         UUID userId = helperGetUser.getCurrentUserId();
         ChatSession chatSession = chatSessionRepository.findByIdAndUserId(sessionId,userId)
                 .orElseThrow(()-> new AppException(ErrorCode.ACCESS_DENIED));
-        List<ChatMessage> messages = chatMessageRepository.findByChatSessionIdOrderByCreatedAtDesc(sessionId);
+        List<ChatMessage> messages = chatMessageRepository.findByChatSessionIdOrderByCreatedAtAsc(sessionId);
         List<ChatMessageResponse> messageResponses = chatbotMapper.toListChatMessageResponse(messages);
         return ChatSessionDetailResponse.builder()
                 .id(sessionId)
@@ -114,6 +115,25 @@ public class ChatBotService {
 
     private AIChatResponse callChatbotAPI(ChatRequest request) {
         MultipartBodyBuilder builder = getMultipartBodyBuilder(request);
+        List<Map<String, String>> history = new ArrayList<>();
+        if (request.getSessionId() != null) {
+            List<ChatMessage> historyMessages = chatMessageRepository
+                    .findTop6ByChatSessionIdOrderByCreatedAtDesc(request.getSessionId());
+
+            history = historyMessages.stream()
+                    .sorted(Comparator.comparing(ChatMessage::getCreatedAt))
+                    .map(msg -> Map.of(
+                            "role", msg.getSender().name(),
+                            "content", msg.getMessage()
+                    ))
+                    .toList();
+        }
+        try{
+            String historyJson = objectMapper.writeValueAsString(history);
+            builder.part("history", historyJson);
+        } catch (Exception e) {
+            throw new AppException(ErrorCode.EXTERNAL_API_ERROR);
+        }
         try{
             return aiWebClient.post()
                     .uri("/chat")
