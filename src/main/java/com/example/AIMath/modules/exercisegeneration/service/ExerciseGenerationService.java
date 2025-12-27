@@ -60,10 +60,18 @@ public class ExerciseGenerationService {
     AssignmentMapper assignmentMapper;
     @Transactional
     public AssignmentResponse generateExercise(ExerciseGenerationRequest request) {
+        String modelName = request.getModelName().getApiName();
+        String modelToSend = (modelName != null && !modelName.isBlank())
+                ? modelName
+                : "gemini-2.5-flash";
         User user = helperGetUser.getCurrentUser();
         List<AIChapterRequest> aiChapterRequests = getLessonsAndChapters(request);
         List<AIQuestionResponse> responses = aiWebClient.post()
-                .uri("/generate_general_exercises")
+                .uri(uriBuilder ->
+                        uriBuilder.path("/generate_general_exercises")
+                                .queryParam("model_name", modelToSend)
+                                .build()
+                        )
                 .bodyValue(aiChapterRequests)
                 .retrieve()
                 .onStatus(HttpStatusCode::isError, _ ->

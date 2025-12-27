@@ -1,6 +1,7 @@
 package com.example.AIMath.modules.chatbot.dto.request;
 
 
+import com.example.AIMath.modules.chatbot.enums.ModelName;
 import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -18,4 +19,5 @@ public class ChatRequest {
     String message;
     MultipartFile imageFile;
     String imageUrl;
+    ModelName modelName;
 }

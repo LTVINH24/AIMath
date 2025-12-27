@@ -1,5 +1,6 @@
 package com.example.AIMath.modules.exercisegeneration.dto.request;
 
+import com.example.AIMath.modules.chatbot.enums.ModelName;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 
@@ -18,4 +19,5 @@ public class ExerciseGenerationRequest {
     List<Long> lessonIds;
     List<String> exerciseTypes;
     Integer durationMinutes;
+    ModelName modelName;
 }

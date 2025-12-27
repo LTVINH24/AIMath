@@ -150,9 +150,13 @@ public class ChatBotService {
     }
 
     private  MultipartBodyBuilder getMultipartBodyBuilder(ChatRequest request) {
+        String modelName = request.getModelName().getApiName();
+        String modelToSend = (modelName != null && !modelName.isBlank())
+                ? modelName
+                : "gemini-2.5-flash";
         MultipartBodyBuilder builder = new MultipartBodyBuilder();
         builder.part("query", request.getMessage());
-
+        builder.part("model_name", modelToSend);
         if(request.getImageUrl()!=null&& !request.getImageUrl().isBlank()){
                builder.part("image_url", request.getImageUrl());
         }
