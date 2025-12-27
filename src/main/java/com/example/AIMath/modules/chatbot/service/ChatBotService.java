@@ -136,7 +136,7 @@ public class ChatBotService {
         String modelName = request.getModelName().getApiName();
         String modelToSend = (modelName != null && !modelName.isBlank())
                 ? modelName
-                : "gemini-2.5-flash";
+                : "llama-4-scout";
         MultipartBodyBuilder builder = new MultipartBodyBuilder();
         builder.part("query", request.getMessage());
         builder.part("model_name", modelToSend);

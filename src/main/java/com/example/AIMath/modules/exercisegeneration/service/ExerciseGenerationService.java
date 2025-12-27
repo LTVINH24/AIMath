@@ -63,7 +63,7 @@ public class ExerciseGenerationService {
         String modelName = request.getModelName().getApiName();
         String modelToSend = (modelName != null && !modelName.isBlank())
                 ? modelName
-                : "gemini-2.5-flash";
+                : "llama-4-scout";
         User user = helperGetUser.getCurrentUser();
         List<AIChapterRequest> aiChapterRequests = getLessonsAndChapters(request);
         List<AIQuestionResponse> responses = aiWebClient.post()
