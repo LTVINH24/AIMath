@@ -1,5 +1,6 @@
 package com.example.AIMath.modules.questionanswer.dto.response;
 
+import com.example.AIMath.modules.questionanswer.enums.MatchingColumn;
 import lombok.Builder;
 import lombok.Data;
 
@@ -10,5 +11,6 @@ public class QuestionAnswerResponse {
     Long questionId;
     String content;
     String contentUrl;
+    MatchingColumn matchingColumn;
     Integer displayOrder;
 }

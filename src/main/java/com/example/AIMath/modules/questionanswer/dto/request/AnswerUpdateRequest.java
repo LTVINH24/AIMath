@@ -16,5 +16,6 @@ public class AnswerUpdateRequest {
     String content;
     Boolean isCorrect;
     String matchKey;
+    String matchingColumn;
     Integer displayOrder;
 }

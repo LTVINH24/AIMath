@@ -2,6 +2,7 @@ package com.example.AIMath.modules.questionanswer.entity;
 
 import com.example.AIMath.modules.lesson.entity.Lesson;
 import com.example.AIMath.modules.question.entity.Question;
+import com.example.AIMath.modules.questionanswer.enums.MatchingColumn;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -37,6 +38,10 @@ public class QuestionAnswer {
 
     @Column(name= "match_key")
     String matchKey;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "matching_column")
+    MatchingColumn matchingColumn;
 
     @Column(name = "display_order")
     Integer displayOrder;

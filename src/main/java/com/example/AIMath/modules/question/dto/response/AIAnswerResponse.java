@@ -1,5 +1,6 @@
 package com.example.AIMath.modules.question.dto.response;
 
+import com.example.AIMath.modules.questionanswer.enums.MatchingColumn;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -16,4 +17,6 @@ public class AIAnswerResponse {
     Boolean isCorrect;
     @JsonProperty("matchKey")
     String matchKey;
+    @JsonProperty("matchingColumn")
+    MatchingColumn matchingColumn;
 }
