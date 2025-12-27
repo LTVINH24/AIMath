@@ -17,4 +17,5 @@ public class AIChapterRequest {
     String chapterName;
     List<String> exercise_types;
     List<String> lessons;
+    String message;
 }

@@ -136,17 +136,17 @@ public class ExerciseGenerationService {
                 ? request.getExerciseTypes()
                 : List.of("single_choice");
         if (hasData(request.getLessonIds())) {
-            return processByLessonIds(request.getLessonIds(), requestedTypes);
+            return processByLessonIds(request.getLessonIds(), requestedTypes, request.getMessage());
         }
 
         if (hasData(request.getChapterIds())) {
-            return processByChapterIds(request.getChapterIds(), requestedTypes);
+            return processByChapterIds(request.getChapterIds(), requestedTypes,request.getMessage());
         }
-        return processBySemester(request.getSemester(), requestedTypes);
+        return processBySemester(request.getSemester(), requestedTypes,request.getMessage());
     }
 
 
-    private List<AIChapterRequest> processByLessonIds(List<Long> lessonIds, List<String> exerciseTypes) {
+    private List<AIChapterRequest> processByLessonIds(List<Long> lessonIds, List<String> exerciseTypes,String message) {
         List<Long> selectedIds = randomUtils.pickRandom(lessonIds, 3);
         List<Lesson> lessons = lessonService.getLessonsByIds(selectedIds);
 
@@ -159,28 +159,28 @@ public class ExerciseGenerationService {
                     List<String> lessonNames = entry.getValue().stream()
                             .map(Lesson::getName)
                             .toList();
-                    return buildAIChapterRequest(chapter, lessonNames, exerciseTypes);
+                    return buildAIChapterRequest(chapter, lessonNames, exerciseTypes,message);
                 })
                 .toList();
     }
 
-    private List<AIChapterRequest> processByChapterIds(List<Long> chapterIds, List<String> exerciseTypes) {
+    private List<AIChapterRequest> processByChapterIds(List<Long> chapterIds, List<String> exerciseTypes,String message) {
         List<Long> selectedIds = randomUtils.pickRandom(chapterIds, 3);
         List<Chapter> chapters = chapterService.getChaptersByIds(selectedIds);
-        return mapChaptersToRequests(chapters, exerciseTypes);
+        return mapChaptersToRequests(chapters, exerciseTypes,message);
     }
 
-    private List<AIChapterRequest> processBySemester(String semester, List<String> exerciseTypes) {
+    private List<AIChapterRequest> processBySemester(String semester, List<String> exerciseTypes,String message) {
         if(semester == null || semester.isEmpty()) {
             semester = "1";
         }
         User user = helperGetUser.getCurrentUser();
         List<Chapter> allChapters = chapterService.getChaptersByGradeAndSemester(user.getGrade(), semester);
         List<Chapter> selectedChapters = randomUtils.pickRandom(allChapters, 3);
-        return mapChaptersToRequests(selectedChapters, exerciseTypes);
+        return mapChaptersToRequests(selectedChapters, exerciseTypes,message);
     }
 
-    private List<AIChapterRequest> mapChaptersToRequests(List<Chapter> chapters, List<String> exerciseTypes) {
+    private List<AIChapterRequest> mapChaptersToRequests(List<Chapter> chapters, List<String> exerciseTypes,String message) {
         return chapters.stream()
                 .map(chapter -> {
                     List<Lesson> allLessons = lessonService.getAllLessonsByChapterId(chapter.getId());
@@ -189,18 +189,19 @@ public class ExerciseGenerationService {
                     List<String> lessonNames = selectedLessons.stream()
                             .map(Lesson::getName)
                             .toList();
-                    return buildAIChapterRequest(chapter, lessonNames, exerciseTypes);
+                    return buildAIChapterRequest(chapter, lessonNames, exerciseTypes,message);
                 })
                 .toList();
     }
 
-    private AIChapterRequest buildAIChapterRequest(Chapter chapter, List<String> lessonNames, List<String> exerciseTypes) {
+    private AIChapterRequest buildAIChapterRequest(Chapter chapter, List<String> lessonNames, List<String> exerciseTypes, String message) {
         return AIChapterRequest.builder()
                 .semester(chapter.getSemester())
                 .chapterName(chapter.getName())
                 .grade(chapter.getGrade().getName())
                 .lessons(lessonNames)
                 .exercise_types(exerciseTypes)
+                .message(message)
                 .build();
     }
 
