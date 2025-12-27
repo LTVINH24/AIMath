@@ -19,6 +19,12 @@ import java.util.List;
 @FieldDefaults(level = lombok.AccessLevel.PRIVATE, makeFinal = true)
 public class AssignmentController {
     AssignmentService assignmentService;
+    @GetMapping("/{id}")
+    ApiResponse<AssignmentResponse> getAssignmentById(@PathVariable Long id) {
+        return ApiResponse.<AssignmentResponse>builder()
+                .result(assignmentService.getAssigmentById(id))
+                .build();
+    }
     @GetMapping("/lessons/{id}")
     ApiResponse<List<AssignmentResponse>> getAssignmentByLessonsId(@PathVariable Long id) {
         return ApiResponse.<List<AssignmentResponse>>builder()

@@ -17,6 +17,7 @@ import com.example.AIMath.modules.question.entity.Question;
 import com.example.AIMath.modules.question.service.QuestionService;
 import com.example.AIMath.shared.exception.AppException;
 import com.example.AIMath.shared.exception.ErrorCode;
+import com.example.AIMath.shared.helper.HelperGetUser;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -27,10 +28,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Objects;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Service
@@ -43,6 +41,7 @@ public class AssignmentService {
     ChapterService chapterService;
     QuestionService questionService;
     AssignmentQuestionMapper assignmentQuestionMapper;
+    HelperGetUser helperGetUser;
     @Transactional
     public AssignmentResponse createAssignment(AssignmentCreationRequest request){
         Assignment assignment = assignmentMapper.toAssignmentEntity(request);
@@ -155,7 +154,9 @@ public class AssignmentService {
                 .toList();
     }
     public AssignmentResponse getAssigmentById(Long id){
-        Assignment assignment = getAssignmentOrThrow(id);
+        UUID userId = helperGetUser.getCurrentUserId();
+        Assignment assignment = assignmentRepository.findByIdAndOwnerId(id, userId)
+                .orElseThrow(() -> new AppException(ErrorCode.RESOURCE_NOT_FOUND));
         return assignmentMapper.toAssignmentResponse(assignment);
     }
 
