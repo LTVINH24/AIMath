@@ -155,7 +155,7 @@ public class AssignmentService {
     }
     public AssignmentResponse getAssigmentById(Long id){
         UUID userId = helperGetUser.getCurrentUserId();
-        Assignment assignment = assignmentRepository.findByIdAndOwnerId(id, userId)
+        Assignment assignment = assignmentRepository.findById(id)
                 .orElseThrow(() -> new AppException(ErrorCode.RESOURCE_NOT_FOUND));
         return assignmentMapper.toAssignmentResponse(assignment);
     }
