@@ -10,7 +10,6 @@ import lombok.experimental.FieldDefaults;
 @Builder
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class AIModelUpdateRequest {
-    Long id;
     String modelName;
     String provider;
     String description;
