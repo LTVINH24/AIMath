@@ -3,8 +3,10 @@ package com.example.AIMath.modules.assignment.service;
 import com.example.AIMath.modules.assignment.dto.request.AssignmentCreationRequest;
 import com.example.AIMath.modules.assignment.dto.request.AssignmentFilterRequest;
 import com.example.AIMath.modules.assignment.dto.request.AssignmentUpdateRequest;
+import com.example.AIMath.modules.assignment.dto.request.AssignmentUserFilterRequest;
 import com.example.AIMath.modules.assignment.dto.response.AssignmentResponse;
 import com.example.AIMath.modules.assignment.entity.Assignment;
+import com.example.AIMath.modules.assignment.enums.AssignmentType;
 import com.example.AIMath.modules.assignment.mapper.AssignmentMapper;
 import com.example.AIMath.modules.assignment.repository.AssignmentRepository;
 import com.example.AIMath.modules.assignment.repository.AssignmentSpecs;
@@ -15,8 +17,10 @@ import com.example.AIMath.modules.chapter.service.ChapterService;
 import com.example.AIMath.modules.lesson.service.LessonService;
 import com.example.AIMath.modules.question.entity.Question;
 import com.example.AIMath.modules.question.service.QuestionService;
+import com.example.AIMath.modules.user.entity.User;
 import com.example.AIMath.shared.exception.AppException;
 import com.example.AIMath.shared.exception.ErrorCode;
+import com.example.AIMath.shared.helper.HelperGetUser;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -27,10 +31,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Objects;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Service
@@ -43,6 +44,7 @@ public class AssignmentService {
     ChapterService chapterService;
     QuestionService questionService;
     AssignmentQuestionMapper assignmentQuestionMapper;
+    HelperGetUser helperGetUser;
     @Transactional
     public AssignmentResponse createAssignment(AssignmentCreationRequest request){
         Assignment assignment = assignmentMapper.toAssignmentEntity(request);
@@ -79,6 +81,31 @@ public class AssignmentService {
         Specification<Assignment> spec = AssignmentSpecs.filterBy(filter);
         Page<Assignment> pageResult = assignmentRepository.findAll(spec, pageable);
         return pageResult.map(assignmentMapper::toAssignmentResponse);
+    }
+
+    public List<AssignmentResponse> getAllAssignmentsForUser(AssignmentUserFilterRequest filter){
+        User currentUser = helperGetUser.getCurrentUser();
+        if(filter.getAssignmentType()!=null && filter.getAssignmentType()== AssignmentType.AI_PRACTICE)
+        {
+            return assignmentRepository.findByOwnerId(currentUser.getId()).stream().
+                    map(assignmentMapper::toAssignmentResponse).toList();
+        }
+        AssignmentFilterRequest baseFilter = AssignmentFilterRequest.builder().
+                gradeId(currentUser.getGrade()).
+                lessonId(filter.getLessonId()).
+                chapterId(filter.getChapterId()).
+                assignmentType(filter.getAssignmentType()).
+                build();
+        Specification<Assignment> spec = AssignmentSpecs.filterBy(baseFilter);
+        List<Assignment> assignments = assignmentRepository.findAll(spec);
+        if(filter.getAssignmentType()==null)
+        {
+            List<Assignment> aiAssignments = assignmentRepository.findByOwnerId(currentUser.getId());
+            assignments.addAll(aiAssignments);
+        }
+        return assignments.stream()
+                .map(assignmentMapper::toAssignmentResponse)
+                .toList();
     }
 
     private void assignmentLinkToParent(Assignment assignment,AssignmentCreationRequest request) {
@@ -155,7 +182,9 @@ public class AssignmentService {
                 .toList();
     }
     public AssignmentResponse getAssigmentById(Long id){
-        Assignment assignment = getAssignmentOrThrow(id);
+        UUID userId = helperGetUser.getCurrentUserId();
+        Assignment assignment = assignmentRepository.findById(id)
+                .orElseThrow(() -> new AppException(ErrorCode.RESOURCE_NOT_FOUND));
         return assignmentMapper.toAssignmentResponse(assignment);
     }
 

@@ -1,6 +1,7 @@
 package com.example.AIMath.modules.question.entity;
 
 import com.example.AIMath.modules.lesson.entity.Lesson;
+import com.example.AIMath.modules.question.enums.QuestionScope;
 import com.example.AIMath.modules.questionanswer.entity.QuestionAnswer;
 import com.example.AIMath.modules.questionfillblank.entity.QuestionFillBlankAnswer;
 import jakarta.persistence.*;
@@ -12,6 +13,7 @@ import org.hibernate.annotations.UpdateTimestamp;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 @Entity
 @Getter
@@ -28,11 +30,19 @@ public class Question {
 
     // Many lesson content belong to 1 lesson
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "lesson_id", nullable = false)
+    @JoinColumn(name = "lesson_id")
     Lesson lesson;
 
     @Column(name = "question_type", nullable = false)
     String questionType;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "scope", nullable = false)
+    @Builder.Default
+    QuestionScope scope = QuestionScope.PUBLIC;
+
+    @Column(name = "owner_id")
+    UUID ownerId;
 
     @Column(name= "content", nullable = false)
     String content;
@@ -41,7 +51,8 @@ public class Question {
     String contentUrl;
 
     @Column (name="difficulty")
-    String difficulty;
+    @Builder.Default
+    String difficulty= "EASY";
 
     @Column(name="explanation")
     String explanation;

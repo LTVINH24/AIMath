@@ -100,4 +100,13 @@ public class ChapterService {
         return chapterRepo.findById(chapterId)
                 .orElseThrow(() -> new AppException(ErrorCode.RESOURCE_NOT_FOUND));
     }
+
+    public List<Chapter> getChaptersByGradeAndSemester(Long gradeId, String semester) {
+        return chapterRepo.findByGradeIdAndSemester(gradeId, semester);
+    }
+
+    public List<Chapter> getChaptersByIds(List<Long> chapterIds) {
+        return chapterRepo.findAllById(chapterIds);
+    }
+
 }

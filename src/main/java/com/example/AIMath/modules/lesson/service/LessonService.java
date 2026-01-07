@@ -1,5 +1,10 @@
 package com.example.AIMath.modules.lesson.service;
 
+import com.example.AIMath.modules.assignment.dto.response.AssignmentLessonResponse;
+import com.example.AIMath.modules.assignment.dto.response.AssignmentResponse;
+import com.example.AIMath.modules.assignment.mapper.AssignmentMapper;
+import com.example.AIMath.modules.assignment.repository.AssignmentRepository;
+import com.example.AIMath.modules.assignment.service.AssignmentService;
 import com.example.AIMath.modules.chapter.entity.Chapter;
 import com.example.AIMath.modules.chapter.repository.ChapterRepository;
 import com.example.AIMath.modules.chapter.service.ChapterService;
@@ -30,6 +35,8 @@ public class LessonService {
     LessonRepository lessonRepository;
     LessonMapper lessonMapper;
     ChapterRepository chapterRepository;
+    AssignmentRepository assignmentRepository;
+    AssignmentMapper assignmentMapper;
     public LessonResponse createLesson(LessonCreationRequest request){
         Lesson lesson = lessonMapper.toLessonEntity(request);
         Chapter chapter = getChapterOrThrow(request.getChapterId());
@@ -58,7 +65,13 @@ public class LessonService {
     }
     public LessonDetailResponse getLessonById(Long id){
         Lesson lesson = getLessonOrThrow(id);
-        return lessonMapper.toLessonDetailResponse(lesson);
+        List<AssignmentLessonResponse> responses= assignmentRepository.findByLessonId(id)
+                .stream()
+                .map(assignmentMapper::toAssignmentLessonResponse)
+                .toList();
+        LessonDetailResponse lessonDetailResponse = lessonMapper.toLessonDetailResponse(lesson);
+        lessonDetailResponse.setAssignments(responses);
+        return lessonDetailResponse;
     }
     private Chapter getChapterOrThrow(Long id){
         return chapterRepository.findById(id)
@@ -67,5 +80,11 @@ public class LessonService {
     public Lesson getLessonOrThrow(Long id){
         return lessonRepository.findById(id)
                 .orElseThrow(()->new AppException(ErrorCode.RESOURCE_NOT_FOUND));
+    }
+    public List<Lesson> getLessonsByIds(List<Long> ids){
+        return lessonRepository.findAllById(ids);
+    }
+    public List<Lesson> getAllLessonsByChapterId(Long chapterId){
+        return lessonRepository.findByChapterId(chapterId);
     }
 }

@@ -1,5 +1,6 @@
 package com.example.AIMath.modules.questionanswer.dto.request;
 
+import com.example.AIMath.modules.questionanswer.enums.MatchingColumn;
 import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -14,5 +15,6 @@ public class AnswerCreationRequest {
     String content;
     Boolean isCorrect;
     String matchKey;
+    MatchingColumn matchingColumn;
     Integer displayOrder;
 }

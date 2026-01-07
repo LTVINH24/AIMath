@@ -1,5 +1,7 @@
 package com.example.AIMath.modules.lesson.dto.response;
 
+import com.example.AIMath.modules.assignment.dto.response.AssignmentLessonResponse;
+import com.example.AIMath.modules.assignment.dto.response.AssignmentResponse;
 import com.example.AIMath.modules.lessoncontent.dto.response.LessonContentResponse;
 import lombok.Builder;
 import lombok.Data;
@@ -17,4 +19,5 @@ public class LessonDetailResponse {
     Boolean isActive;
     String thumbnailUrl;
     List<LessonContentResponse> lessonContents;
+    List<AssignmentLessonResponse> assignments;
 }

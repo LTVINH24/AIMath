@@ -1,6 +1,7 @@
 package com.example.AIMath.modules.questionfillblank.mapper;
 
 
+import com.example.AIMath.modules.question.dto.response.AIFillBlankAnswerResponse;
 import com.example.AIMath.modules.questionanswer.dto.request.AnswerUpdateRequest;
 import com.example.AIMath.modules.questionanswer.entity.QuestionAnswer;
 import com.example.AIMath.modules.questionfillblank.dto.request.FillBlankAnswerCreationRequest;
@@ -10,6 +11,8 @@ import com.example.AIMath.modules.questionfillblank.dto.response.QuestionFillBla
 import com.example.AIMath.modules.questionfillblank.dto.response.QuestionFillBlankAnswerResultResponse;
 import com.example.AIMath.modules.questionfillblank.entity.QuestionFillBlankAnswer;
 import org.mapstruct.*;
+
+import java.util.List;
 
 @Mapper(componentModel = "spring")
 public interface QuestionFillBlankAnswerMapper {
@@ -31,5 +34,5 @@ public interface QuestionFillBlankAnswerMapper {
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "question", ignore = true)
     void updateQuestionFillBlankAnswer(@MappingTarget QuestionFillBlankAnswer answer, FillBlankAnswerUpdateRequest request);
-
+    List<QuestionFillBlankAnswer> toListQuestionFillBlankAnswerEntity(List<AIFillBlankAnswerResponse> responses);
 }

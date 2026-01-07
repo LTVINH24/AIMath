@@ -2,6 +2,7 @@ package com.example.AIMath.modules.assignment.mapper;
 
 import com.example.AIMath.modules.assignment.dto.request.AssignmentCreationRequest;
 import com.example.AIMath.modules.assignment.dto.request.AssignmentUpdateRequest;
+import com.example.AIMath.modules.assignment.dto.response.AssignmentLessonResponse;
 import com.example.AIMath.modules.assignment.dto.response.AssignmentResponse;
 import com.example.AIMath.modules.assignment.entity.Assignment;
 import com.example.AIMath.modules.assignmentquestion.mapper.AssignmentQuestionMapper;
@@ -31,6 +32,8 @@ public interface AssignmentMapper {
     @Mapping(target = "chapterId", source = "chapter.id")
     @Mapping(target = "gradeId", source = "grade.id")
     AssignmentResponse toAssignmentResponse(Assignment assignment);
+
+    AssignmentLessonResponse toAssignmentLessonResponse(Assignment assignment);
 
     AssignmentCreationRequest toAssignmentCreationRequest(AssignmentUpdateRequest request);
 }

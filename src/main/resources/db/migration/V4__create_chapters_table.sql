@@ -7,6 +7,7 @@ CREATE TABLE IF NOT EXISTS chapters (
     -- Relationship
     grade_id BIGINT NOT NULL,
 
+    semester VARCHAR(20) NOT NULL DEFAULT '1',
     -- Basic info
     name VARCHAR(255) NOT NULL,
     description TEXT,

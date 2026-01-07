@@ -30,6 +30,10 @@ public class Chapter {
     @JoinColumn(name = "grade_id", nullable = false)
     Grade grade;
 
+    @Builder.Default
+    @Column(name = "semester", nullable = false)
+    String semester = "1";
+
     @Column(name = "name", nullable = false)
     String name;
 

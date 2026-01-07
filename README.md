@@ -78,6 +78,12 @@ Started AIMathApplication in X.XXX seconds
 
 Ứng dụng sẽ chạy tại: **http://localhost:8080**
 
+### Swagger UI
+Truy cập tài liệu API tại:
+```bash
+http://localhost:8080/swagger-ui/index.html
+```
+
 
 
 

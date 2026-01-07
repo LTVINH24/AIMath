@@ -14,6 +14,8 @@ CREATE TABLE IF NOT EXISTS question_answers (
 
     is_correct BOOLEAN DEFAULT FALSE,
 
+    matching_column VARCHAR(20),
+
     match_key VARCHAR(100) ,
 
     display_order INT NOT NULL DEFAULT 0,
@@ -60,14 +62,14 @@ INSERT INTO question_answers (question_id, content, is_correct , display_order) 
 (4, '2', FALSE, 2),
 (4, '3', FALSE, 3),
 (4, '4', FALSE, 4);
-INSERT INTO question_answers (question_id, content, is_correct, match_key , display_order) VALUES
-(6, '1 + 1', TRUE,'61',1),
-(6, '2', FALSE,'61',4),
-(6, '2 + 1', TRUE,'62',2),
-(6, '3', FALSE,'62',3),
-(6, '3 + 1', TRUE,'63',3),
-(6, '4', FALSE,'63',2),
-(6, '4 - 1', TRUE,'64',4),
-(6, '3', FALSE,'64',1);
+INSERT INTO question_answers (question_id, content, is_correct, match_key , matching_column, display_order) VALUES
+(6, '1 + 1', TRUE,'61','LEFT',1),
+(6, '2', FALSE,'61','RIGHT',4),
+(6, '2 + 1', TRUE,'62','LEFT',2),
+(6, '3', FALSE,'62','RIGHT',3),
+(6, '3 + 1', TRUE,'63','LEFT',3),
+(6, '4', FALSE,'63','RIGHT',2),
+(6, '4 - 1', TRUE,'64','LEFT',4),
+(6, '3', FALSE,'64','RIGHT',1);
 
 

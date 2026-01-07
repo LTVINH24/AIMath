@@ -1,9 +1,13 @@
 package com.example.AIMath.modules.assignment.dto.request;
 
 import com.example.AIMath.modules.assignment.enums.AssignmentType;
-import lombok.Data;
+import lombok.*;
 
-@Data
+@Setter
+@Getter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class AssignmentFilterRequest {
     Long gradeId;
     Long chapterId;
