@@ -14,4 +14,5 @@ public interface AssignmentRepository extends JpaRepository<Assignment, Long>, J
     List<Assignment> findByChapterId(Long chapterId);
     List<Assignment> findByGradeId(Long gradeId);
     Optional<Assignment> findByIdAndOwnerId(Long id, UUID ownerId);
+    List<Assignment> findByOwnerId(UUID ownerId);
 }
