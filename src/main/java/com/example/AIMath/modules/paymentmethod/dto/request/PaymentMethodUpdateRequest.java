@@ -1,4 +1,4 @@
-package com.example.AIMath.modules.aimodel.dto.request;
+package com.example.AIMath.modules.paymentmethod.dto.request;
 
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -9,6 +9,9 @@ import lombok.experimental.FieldDefaults;
 @AllArgsConstructor
 @Builder
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class AIModelUpDateStatusRequest {
+public class PaymentMethodUpdateRequest {
+    String paymentName;
+    String provider;
+    String description;
     boolean active;
 }

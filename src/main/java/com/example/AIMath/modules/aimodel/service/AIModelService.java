@@ -1,7 +1,7 @@
 package com.example.AIMath.modules.aimodel.service;
 
 import com.example.AIMath.modules.aimodel.dto.response.AIModelResponse;
-import com.example.AIMath.modules.aimodel.dto.request.AIModelUpDateStatusRequest;
+import com.example.AIMath.modules.aimodel.dto.request.AIModelUpdateStatusRequest;
 import com.example.AIMath.modules.aimodel.dto.request.AIModelUpdateRequest;
 import com.example.AIMath.modules.aimodel.entity.AIModel;
 import com.example.AIMath.modules.aimodel.mapper.AIModelMapper;
@@ -30,7 +30,7 @@ public class AIModelService {
         return aiModelMapper.toAIModelResponse(aimodel);
     }
     @Transactional
-    public AIModelResponse updateAIModelStatus(Long id, AIModelUpDateStatusRequest request)
+    public AIModelResponse updateAIModelStatus(Long id, AIModelUpdateStatusRequest request)
     {
         AIModel aimodel = getAIModelOrThrow(id);
         aimodel.setActive(request.isActive());

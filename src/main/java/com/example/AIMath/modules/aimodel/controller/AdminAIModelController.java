@@ -1,7 +1,7 @@
 package com.example.AIMath.modules.aimodel.controller;
 
 import com.example.AIMath.modules.aimodel.dto.response.AIModelResponse;
-import com.example.AIMath.modules.aimodel.dto.request.AIModelUpDateStatusRequest;
+import com.example.AIMath.modules.aimodel.dto.request.AIModelUpdateStatusRequest;
 import com.example.AIMath.modules.aimodel.dto.request.AIModelUpdateRequest;
 import com.example.AIMath.modules.aimodel.service.AIModelService;
 import com.example.AIMath.shared.dto.ApiResponse;
@@ -27,7 +27,7 @@ public class AdminAIModelController {
                 .build();
     }
     @PatchMapping("/{id}/status")
-    ApiResponse<AIModelResponse> changeAIModelStatus(@PathVariable Long id, @Valid @RequestBody AIModelUpDateStatusRequest request) {
+    ApiResponse<AIModelResponse> changeAIModelStatus(@PathVariable Long id, @Valid @RequestBody AIModelUpdateStatusRequest request) {
         return ApiResponse.<AIModelResponse>builder()
                 .result(aiModelService.updateAIModelStatus(id, request))
                 .build();
