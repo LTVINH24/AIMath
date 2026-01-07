@@ -15,20 +15,23 @@ import java.time.Instant;
 @NoArgsConstructor
 @AllArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
-@Table(name = "payment_methods")
-public class PaymentMethod {
+@Table(name = "payment_packages")
+public class PaymentPackage {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     Long id;
 
-    @Column(name = "payment_key", nullable = false)
-    String paymentKey;
+    @Column(name = "package_key", nullable = false)
+    String packageKey;
 
-    @Column(name = "payment_name", nullable = false)
-    String paymentName;
+    @Column(name = "package_name", nullable = false)
+    String packageName;
 
-    @Column(name = "provider", nullable = false)
-    String provider;
+    @Column(name = "token_amount", nullable = false)
+    int tokenAmount;
+
+    @Column(name = "price", nullable = false)
+    double price;
 
     @Column(name = "description", nullable = false)
     String description;

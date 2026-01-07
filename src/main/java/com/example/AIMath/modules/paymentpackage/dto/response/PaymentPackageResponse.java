@@ -7,10 +7,11 @@ import lombok.Setter;
 @Builder
 @Setter
 @Getter
-public class PaymentMethodResponse {
-    String paymentKey;
-    String paymentName;
-    String provider;
+public class PaymentPackageResponse {
+    String packageKey;
+    String packageName;
+    int tokenAmount;
+    double price;
     String description;
     boolean active;
 }

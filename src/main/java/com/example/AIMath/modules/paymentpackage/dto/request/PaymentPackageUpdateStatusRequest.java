@@ -9,9 +9,6 @@ import lombok.experimental.FieldDefaults;
 @AllArgsConstructor
 @Builder
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class PaymentMethodUpdateRequest {
-    String paymentName;
-    String provider;
-    String description;
+public class PaymentPackageUpdateStatusRequest {
     boolean active;
 }
