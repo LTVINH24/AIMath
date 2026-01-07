@@ -34,7 +34,7 @@ public class AIModel {
     String description;
 
     @Column(name = "is_active", nullable = false)
-    boolean isActive;
+    boolean active;
 
     @CreationTimestamp
     @Column(name="created_at", nullable = false,  updatable = false)

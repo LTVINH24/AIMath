@@ -1,17 +1,17 @@
 package com.example.AIMath.modules.aimodel.controller;
 
-import com.example.AIMath.modules.aimodel.dto.request.AIModelResponse;
+import com.example.AIMath.modules.aimodel.dto.response.AIModelResponse;
 import com.example.AIMath.modules.aimodel.dto.request.AIModelUpDateStatusRequest;
 import com.example.AIMath.modules.aimodel.dto.request.AIModelUpdateRequest;
 import com.example.AIMath.modules.aimodel.service.AIModelService;
-import com.example.AIMath.modules.assignment.dto.request.AssignmentUpdateRequest;
-import com.example.AIMath.modules.assignment.dto.response.AssignmentResponse;
 import com.example.AIMath.shared.dto.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/admin/ai-models")
@@ -30,6 +30,12 @@ public class AdminAIModelController {
     ApiResponse<AIModelResponse> changeAIModelStatus(@PathVariable Long id, @Valid @RequestBody AIModelUpDateStatusRequest request) {
         return ApiResponse.<AIModelResponse>builder()
                 .result(aiModelService.updateAIModelStatus(id, request))
+                .build();
+    }
+    @GetMapping
+    ApiResponse<List<AIModelResponse>> getAllAIModel() {
+        return ApiResponse.<List<AIModelResponse>>builder()
+                .result(aiModelService.getAllAIModels())
                 .build();
     }
 }

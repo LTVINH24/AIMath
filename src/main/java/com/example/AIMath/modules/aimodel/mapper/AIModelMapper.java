@@ -1,6 +1,6 @@
 package com.example.AIMath.modules.aimodel.mapper;
 
-import com.example.AIMath.modules.aimodel.dto.request.AIModelResponse;
+import com.example.AIMath.modules.aimodel.dto.response.AIModelResponse;
 import com.example.AIMath.modules.aimodel.dto.request.AIModelUpdateRequest;
 import com.example.AIMath.modules.aimodel.entity.AIModel;
 import org.mapstruct.Mapper;

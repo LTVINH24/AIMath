@@ -13,5 +13,5 @@ public class AIModelUpdateRequest {
     String modelName;
     String provider;
     String description;
-    boolean isActive;
+    boolean active;
 }

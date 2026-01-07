@@ -1,6 +1,6 @@
 package com.example.AIMath.modules.aimodel.service;
 
-import com.example.AIMath.modules.aimodel.dto.request.AIModelResponse;
+import com.example.AIMath.modules.aimodel.dto.response.AIModelResponse;
 import com.example.AIMath.modules.aimodel.dto.request.AIModelUpDateStatusRequest;
 import com.example.AIMath.modules.aimodel.dto.request.AIModelUpdateRequest;
 import com.example.AIMath.modules.aimodel.entity.AIModel;
@@ -13,6 +13,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -33,6 +35,18 @@ public class AIModelService {
         AIModel aimodel = getAIModelOrThrow(id);
         aimodel.setActive(request.isActive());
         return aiModelMapper.toAIModelResponse(aimodel);
+    }
+    public List<AIModelResponse> getAllAIModels()
+    {
+        return aiModelRepository.findAll().stream()
+                .map(aiModelMapper::toAIModelResponse)
+                .toList();
+    }
+    public List<AIModelResponse> getAllAIModelsForUser()
+    {
+        return aiModelRepository.findAllByActiveTrue().stream()
+                .map(aiModelMapper::toAIModelResponse)
+                .toList();
     }
     private AIModel getAIModelOrThrow(Long id){
         return aiModelRepository.findById(id)
