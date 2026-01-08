@@ -1,4 +1,4 @@
-package com.example.AIMath.modules.tokenrule.dto.request;
+package com.example.AIMath.modules.token.dto.request;
 
 import com.example.AIMath.shared.enums.Feature;
 import jakarta.validation.constraints.NotBlank;

@@ -1,13 +1,13 @@
-package com.example.AIMath.modules.tokenrule.service;
+package com.example.AIMath.modules.token.service;
 
 import com.example.AIMath.modules.aimodel.entity.AIModel;
 import com.example.AIMath.modules.aimodel.service.AIModelService;
-import com.example.AIMath.modules.tokenrule.dto.request.TokenPricingRuleCreationRequest;
-import com.example.AIMath.modules.tokenrule.dto.request.TokenPricingRuleUpdateRequest;
-import com.example.AIMath.modules.tokenrule.dto.response.TokenPricingRuleResponse;
-import com.example.AIMath.modules.tokenrule.entity.TokenPricingRule;
-import com.example.AIMath.modules.tokenrule.mapper.TokenPricingRuleMapper;
-import com.example.AIMath.modules.tokenrule.repository.TokenPricingRuleRepository;
+import com.example.AIMath.modules.token.dto.request.TokenPricingRuleCreationRequest;
+import com.example.AIMath.modules.token.dto.request.TokenPricingRuleUpdateRequest;
+import com.example.AIMath.modules.token.dto.response.TokenPricingRuleResponse;
+import com.example.AIMath.modules.token.entity.TokenPricingRule;
+import com.example.AIMath.modules.token.mapper.TokenPricingRuleMapper;
+import com.example.AIMath.modules.token.repository.TokenPricingRuleRepository;
 import com.example.AIMath.shared.enums.Feature;
 import com.example.AIMath.shared.exception.AppException;
 import com.example.AIMath.shared.exception.ErrorCode;

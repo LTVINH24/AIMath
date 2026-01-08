@@ -28,7 +28,8 @@ public enum ErrorCode {
     ACCESS_DENIED(1019, "Access denied",HttpStatus.FORBIDDEN),
     FILE_PROCESSING_ERROR(1020, "Error processing file",HttpStatus.INTERNAL_SERVER_ERROR),
     EXTERNAL_API_ERROR(1021, "Error occurred while calling external API",HttpStatus.BAD_GATEWAY),
-    RESOURCE_ALREADY_EXISTS(1022, "Resource already exists",HttpStatus.CONFLICT);
+    RESOURCE_ALREADY_EXISTS(1022, "Resource already exists",HttpStatus.CONFLICT),
+    INSUFFICIENT_TOKENS(1023, "Insufficient tokens",HttpStatus.PAYMENT_REQUIRED);
     private int code;
     private String message;
     private HttpStatusCode statusCode;

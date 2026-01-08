@@ -1,7 +1,7 @@
-package com.example.AIMath.modules.tokenbalance.service;
+package com.example.AIMath.modules.token.service;
 
-import com.example.AIMath.modules.tokenbalance.entity.TokenBalance;
-import com.example.AIMath.modules.tokenbalance.repository.TokenBalanceRepository;
+import com.example.AIMath.modules.token.entity.TokenBalance;
+import com.example.AIMath.modules.token.repository.TokenBalanceRepository;
 import com.example.AIMath.shared.exception.AppException;
 import com.example.AIMath.shared.exception.ErrorCode;
 import com.example.AIMath.shared.helper.HelperGetUser;
@@ -33,5 +33,21 @@ public class TokenBalanceService {
         UUID userId = helperGetUser.getCurrentUserId();
         TokenBalance tokenBalance = getTokenBalance(userId);
         return tokenBalance.getTokenBalance();
+    }
+
+    public TokenBalance updateTokenBalance(UUID userId, Long amount)
+    {
+        TokenBalance tokenBalance = getTokenBalance(userId);
+        if(tokenBalance.getTokenBalance() + amount < 0)
+        {
+            throw new AppException(ErrorCode.INSUFFICIENT_TOKENS);
+        }
+        tokenBalance.setTokenBalance(tokenBalance.getTokenBalance() + amount);
+        return tokenBalanceRepository.save(tokenBalance);
+    }
+
+    public boolean checkSufficientTokens(UUID userId, Long requiredAmount) {
+        TokenBalance tokenBalance = getTokenBalance(userId);
+        return tokenBalance.getTokenBalance() >= requiredAmount;
     }
 }

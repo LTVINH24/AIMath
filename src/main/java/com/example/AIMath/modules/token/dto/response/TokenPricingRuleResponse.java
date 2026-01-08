@@ -1,4 +1,4 @@
-package com.example.AIMath.modules.tokenrule.dto.response;
+package com.example.AIMath.modules.token.dto.response;
 
 import com.example.AIMath.modules.aimodel.dto.response.AIModelResponse;
 import com.example.AIMath.modules.aimodel.entity.AIModel;

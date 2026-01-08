@@ -3,7 +3,7 @@ package com.example.AIMath.modules.authentication.service;
 
 import com.example.AIMath.modules.authentication.dto.response.AuthenticationResponse;
 import com.example.AIMath.modules.authentication.entity.RefreshToken;
-import com.example.AIMath.modules.tokenbalance.service.TokenBalanceService;
+import com.example.AIMath.modules.token.service.TokenBalanceService;
 import com.example.AIMath.modules.user.dto.request.UserCreationRequest;
 import com.example.AIMath.modules.user.entity.User;
 import com.example.AIMath.modules.user.enums.Role;

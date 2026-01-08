@@ -52,4 +52,8 @@ public class AIModelService {
         return aiModelRepository.findById(id)
                 .orElseThrow(()-> new AppException(ErrorCode.RESOURCE_NOT_FOUND));
     }
+    public AIModel getAIModelByModelKey(String modelName){
+        return aiModelRepository.findByModelKey(modelName)
+                .orElseThrow(()-> new AppException(ErrorCode.RESOURCE_NOT_FOUND));
+    }
 }

@@ -9,6 +9,8 @@ import com.example.AIMath.modules.chatbot.enums.MessageSender;
 import com.example.AIMath.modules.chatbot.mapper.ChatbotMapper;
 import com.example.AIMath.modules.chatbot.repository.ChatMessageRepository;
 import com.example.AIMath.modules.chatbot.repository.ChatSessionRepository;
+import com.example.AIMath.modules.token.service.TokenService;
+import com.example.AIMath.shared.enums.Feature;
 import com.example.AIMath.shared.exception.AppException;
 import com.example.AIMath.shared.exception.ErrorCode;
 import com.example.AIMath.shared.helper.HelperGetUser;
@@ -43,10 +45,13 @@ public class ChatBotService {
     final WebClient aiWebClient;
     final ChatbotMapper chatbotMapper;
     final  ObjectMapper objectMapper;
+    final TokenService tokenService;
 
     @Transactional
     public ChatResponse processChat(ChatRequest request) {
-        ChatSession chatSession = findAndSaveChatSession(request);
+        UUID userId = helperGetUser.getCurrentUserId();
+        tokenService.checkSufficientTokensWithFeature(userId, Feature.CHAT,request.getModelName());
+        ChatSession chatSession = findAndSaveChatSession(request, userId);
         ChatMessage chatMessage = ChatMessage.builder()
                 .chatSession(chatSession)
                 .message(request.getMessage())
@@ -64,16 +69,13 @@ public class ChatBotService {
                 .sender(MessageSender.AI_ASSISTANT)
                 .build();
         chatMessageRepository.save(botMessage);
-
+        tokenService.processTokenTransactionForAIFeature(userId,Feature.CHAT,request.getModelName());
         return ChatResponse.builder()
                 .sessionId(chatSession.getId())
                 .message(botMessage.getMessage())
                 .modelName(botMessage.getModelName())
                 .build();
     }
-
-
-
     public Page<ChatSessionResponse> getUserChatSessions(int page,int size)
     {
         UUID userId = helperGetUser.getCurrentUserId();
@@ -159,10 +161,9 @@ public class ChatBotService {
         return builder;
     }
 
-    private ChatSession findAndSaveChatSession(ChatRequest chatRequest)
+    private ChatSession findAndSaveChatSession(ChatRequest chatRequest, UUID userId)
     {
         ChatSession chatSession;
-        UUID userId = helperGetUser.getCurrentUserId();
         if(chatRequest.getSessionId() == null)
         {
             chatSession = ChatSession.builder()
@@ -183,4 +184,5 @@ public class ChatBotService {
         }
         return chatSession;
     }
+
 }

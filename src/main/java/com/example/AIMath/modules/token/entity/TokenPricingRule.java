@@ -1,4 +1,4 @@
-package com.example.AIMath.modules.tokenrule.entity;
+package com.example.AIMath.modules.token.entity;
 
 import com.example.AIMath.modules.aimodel.entity.AIModel;
 import com.example.AIMath.shared.enums.Feature;
@@ -32,7 +32,7 @@ public class TokenPricingRule {
     AIModel aiModel;
 
     @Column(name = "token_cost", nullable = false)
-    int tokenCost;
+    long tokenCost;
 
     @CreationTimestamp
     @Column(name="created_at", nullable = false,  updatable = false)

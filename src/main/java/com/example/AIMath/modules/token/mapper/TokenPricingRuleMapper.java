@@ -1,10 +1,9 @@
-package com.example.AIMath.modules.tokenrule.mapper;
+package com.example.AIMath.modules.token.mapper;
 
-import com.example.AIMath.modules.aimodel.mapper.AIModelMapper;
-import com.example.AIMath.modules.tokenrule.dto.request.TokenPricingRuleCreationRequest;
-import com.example.AIMath.modules.tokenrule.dto.request.TokenPricingRuleUpdateRequest;
-import com.example.AIMath.modules.tokenrule.dto.response.TokenPricingRuleResponse;
-import com.example.AIMath.modules.tokenrule.entity.TokenPricingRule;
+import com.example.AIMath.modules.token.dto.request.TokenPricingRuleCreationRequest;
+import com.example.AIMath.modules.token.dto.request.TokenPricingRuleUpdateRequest;
+import com.example.AIMath.modules.token.dto.response.TokenPricingRuleResponse;
+import com.example.AIMath.modules.token.entity.TokenPricingRule;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;

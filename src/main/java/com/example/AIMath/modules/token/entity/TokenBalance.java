@@ -1,4 +1,4 @@
-package com.example.AIMath.modules.tokenbalance.entity;
+package com.example.AIMath.modules.token.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
