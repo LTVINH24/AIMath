@@ -18,7 +18,7 @@ import java.util.List;
 public class PaymentMethodController {
     PaymentMethodService aIModelService;
     @GetMapping
-    ApiResponse<List<PaymentMethodResponse>> getAllAIModel() {
+    ApiResponse<List<PaymentMethodResponse>> getAll() {
         return ApiResponse.<List<PaymentMethodResponse>>builder()
                 .result(aIModelService.getAllPaymentMethodsForUser())
                 .build();

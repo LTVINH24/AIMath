@@ -48,7 +48,7 @@ public class AIModelService {
                 .map(aiModelMapper::toAIModelResponse)
                 .toList();
     }
-    private AIModel getAIModelOrThrow(Long id){
+    public AIModel getAIModelOrThrow(Long id){
         return aiModelRepository.findById(id)
                 .orElseThrow(()-> new AppException(ErrorCode.RESOURCE_NOT_FOUND));
     }

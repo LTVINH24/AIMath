@@ -16,11 +16,11 @@ import java.util.List;
 @RequiredArgsConstructor
 @FieldDefaults(level = lombok.AccessLevel.PRIVATE, makeFinal = true)
 public class PaymentPackageController {
-    PaymentPackageService aIModelService;
+    PaymentPackageService paymentPackageService;
     @GetMapping
-    ApiResponse<List<PaymentPackageResponse>> getAllAIModel() {
+    ApiResponse<List<PaymentPackageResponse>> getAll() {
         return ApiResponse.<List<PaymentPackageResponse>>builder()
-                .result(aIModelService.getAllPaymentPackagesForUser())
+                .result(paymentPackageService.getAllPaymentPackagesForUser())
                 .build();
     }
 }

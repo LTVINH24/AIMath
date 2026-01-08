@@ -33,14 +33,14 @@ public class PaymentPackageService {
     @Transactional
     public PaymentPackageResponse updatePaymentPackage(PaymentPackageUpdateRequest request, Long id)
     {
-        PaymentPackage paymentPackage = getPaymentMethodOrThrow(id);
+        PaymentPackage paymentPackage = getPaymentPackageOrThrow(id);
         paymentPackageMapper.updatePaymentPackage(paymentPackage, request);
         return paymentPackageMapper.toPaymentPackageResponse(paymentPackage);
     }
     @Transactional
     public PaymentPackageResponse updatePaymentPackageStatus(Long id, PaymentPackageUpdateStatusRequest request)
     {
-        PaymentPackage paymentPackage = getPaymentMethodOrThrow(id);
+        PaymentPackage paymentPackage = getPaymentPackageOrThrow(id);
         paymentPackage.setActive(request.isActive());
         return paymentPackageMapper.toPaymentPackageResponse(paymentPackage);
     }
@@ -56,7 +56,7 @@ public class PaymentPackageService {
                 .map(paymentPackageMapper::toPaymentPackageResponse)
                 .toList();
     }
-    private PaymentPackage getPaymentMethodOrThrow(Long id){
+    private PaymentPackage getPaymentPackageOrThrow(Long id){
         return paymentPackageRepository.findById(id)
                 .orElseThrow(()-> new AppException(ErrorCode.RESOURCE_NOT_FOUND));
     }
