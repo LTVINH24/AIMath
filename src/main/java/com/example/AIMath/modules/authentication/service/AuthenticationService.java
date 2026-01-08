@@ -3,6 +3,7 @@ package com.example.AIMath.modules.authentication.service;
 
 import com.example.AIMath.modules.authentication.dto.response.AuthenticationResponse;
 import com.example.AIMath.modules.authentication.entity.RefreshToken;
+import com.example.AIMath.modules.tokenbalance.service.TokenBalanceService;
 import com.example.AIMath.modules.user.dto.request.UserCreationRequest;
 import com.example.AIMath.modules.user.entity.User;
 import com.example.AIMath.modules.user.enums.Role;
@@ -44,6 +45,7 @@ import java.util.UUID;
 public class AuthenticationService {
     UserRepository userRepository;
     RefreshTokenRepository refreshTokenRepository;
+    TokenBalanceService tokenBalanceService;
     UserMapper userMapper;
     PasswordEncoder passwordEncoder;
     @NonFinal
@@ -67,6 +69,8 @@ public class AuthenticationService {
         user.setPassword(passwordEncoder.encode(request.getPassword()));
         try{
             user = userRepository.save(user);
+            UUID userId = user.getId();
+            tokenBalanceService.createInitialTokenBalanceForUser(userId);
         }
         catch (DataIntegrityViolationException e){
             throw new AppException(ErrorCode.USER_EXISTS);

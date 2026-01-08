@@ -8,6 +8,7 @@ import com.example.AIMath.modules.tokenrule.dto.response.TokenPricingRuleRespons
 import com.example.AIMath.modules.tokenrule.entity.TokenPricingRule;
 import com.example.AIMath.modules.tokenrule.mapper.TokenPricingRuleMapper;
 import com.example.AIMath.modules.tokenrule.repository.TokenPricingRuleRepository;
+import com.example.AIMath.shared.enums.Feature;
 import com.example.AIMath.shared.exception.AppException;
 import com.example.AIMath.shared.exception.ErrorCode;
 import lombok.AccessLevel;
@@ -58,5 +59,9 @@ public class TokenPricingRuleService {
                 .ifPresent(rule -> {
                     throw new AppException(ErrorCode.RESOURCE_ALREADY_EXISTS);
                 });
+    }
+    public TokenPricingRule getTokenPricingRuleByFeatureAndModel(Feature feature, Long aiModel_id){
+        return tokenPricingRuleRepository.findByFeatureNameAndAiModelId(feature, aiModel_id)
+                .orElseThrow(()-> new AppException(ErrorCode.RESOURCE_NOT_FOUND));
     }
 }
