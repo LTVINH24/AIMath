@@ -1,0 +1,47 @@
+package com.example.AIMath.modules.payment.controller;
+
+
+import com.example.AIMath.modules.payment.dto.request.PaymentTransactionCreationRequest;
+import com.example.AIMath.modules.payment.dto.response.PaymentTransactionResponse;
+import com.example.AIMath.modules.payment.service.PaymentTransactionService;
+import com.example.AIMath.modules.paymentmethod.enums.PaymentMethodName;
+import com.example.AIMath.shared.dto.ApiResponse;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.Map;
+
+@RestController
+@RequestMapping("/api/payments")
+@RequiredArgsConstructor
+@FieldDefaults(level = lombok.AccessLevel.PRIVATE, makeFinal = true)
+public class PaymentController {
+    PaymentTransactionService paymentTransactionService;
+    @NonFinal
+    @Value("${payment.sepay.apiKey}")
+    private String sePayApiKey;
+    @PostMapping("/create")
+    public ApiResponse<PaymentTransactionResponse> createPayment(@RequestBody PaymentTransactionCreationRequest request)
+    {
+        return ApiResponse.<PaymentTransactionResponse> builder()
+                .result(paymentTransactionService.initiatePaymentTransaction(request))
+                .build();
+    }
+    @PostMapping("/webhook/sepay")
+    public ResponseEntity<String> sepayWebhook(
+            @RequestBody Map<String, Object> data,
+            @RequestHeader (value = "Authorization", required = true) String authHeader)
+    {
+        if(authHeader == null|| !authHeader.equals(sePayApiKey))
+        {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Unauthorized");
+        }
+        paymentTransactionService.handlePaymentWebhook(PaymentMethodName.SEPAY.name(),  data);
+        return ResponseEntity.ok("OK");
+    }
+}

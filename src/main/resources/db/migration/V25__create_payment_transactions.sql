@@ -14,4 +14,5 @@ CREATE TABLE IF NOT EXISTS payment_transactions(
     updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
+CREATE INDEX IF NOT EXISTS idx_payment_transactions_user_created ON payment_transactions(user_id, created_at DESC);
 

@@ -32,7 +32,8 @@ public class SecurityConfig {
             "/api/auth/register",
             "/api/auth/login",
             "/api/auth/refresh",
-            "/api/auth/google"
+            "/api/auth/google",
+            "/api/payments/webhook/sepay"
     };
     @Value("${jwt.signerKey}")
     protected String SIGNER_KEY ;

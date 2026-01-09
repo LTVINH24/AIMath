@@ -1,0 +1,25 @@
+package com.example.AIMath.modules.payment.dto.response;
+
+import lombok.AccessLevel;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.experimental.FieldDefaults;
+
+import java.math.BigDecimal;
+import java.time.Instant;
+
+@Builder
+@Setter
+@Getter
+@FieldDefaults(level = AccessLevel.PRIVATE)
+public class PaymentTransactionResponse {
+    String orderCode;
+    String packageName;
+    BigDecimal amount;
+    int tokenAmount;
+    String paymentName;
+    String paymentUrl;
+    Instant createdAt;
+    Instant updatedAt;
+}

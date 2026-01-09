@@ -48,7 +48,7 @@ public class PaymentMethodService {
                 .map(paymentMethodMapper::toPaymentMethodResponse)
                 .toList();
     }
-    private PaymentMethod getPaymentMethodOrThrow(Long id){
+    public PaymentMethod getPaymentMethodOrThrow(Long id){
         return paymentMethodRepository.findById(id)
                 .orElseThrow(()-> new AppException(ErrorCode.RESOURCE_NOT_FOUND));
     }

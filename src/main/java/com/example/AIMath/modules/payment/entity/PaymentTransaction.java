@@ -9,6 +9,7 @@ import lombok.experimental.FieldDefaults;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
+import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.UUID;
 
@@ -36,10 +37,10 @@ public class PaymentTransaction {
     PaymentPackage paymentPackage;
 
     @Column(name = "amount", nullable = false)
-    double amount;
+    BigDecimal amount;
 
     @Column(name = "token_amount", nullable = false)
-    int tokenAmount;
+    long tokenAmount;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "payment_method_id", nullable = false)

@@ -56,7 +56,7 @@ public class PaymentPackageService {
                 .map(paymentPackageMapper::toPaymentPackageResponse)
                 .toList();
     }
-    private PaymentPackage getPaymentPackageOrThrow(Long id){
+    public PaymentPackage getPaymentPackageOrThrow(Long id){
         return paymentPackageRepository.findById(id)
                 .orElseThrow(()-> new AppException(ErrorCode.RESOURCE_NOT_FOUND));
     }
