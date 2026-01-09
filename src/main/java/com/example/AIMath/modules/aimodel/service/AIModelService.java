@@ -56,4 +56,10 @@ public class AIModelService {
         return aiModelRepository.findByModelKey(modelName)
                 .orElseThrow(()-> new AppException(ErrorCode.RESOURCE_NOT_FOUND));
     }
+    public void checkAIModelIsActive(String modelKey){
+        boolean exists = aiModelRepository.existsByModelKeyAndActiveTrue(modelKey);
+        if(!exists){
+            throw new  AppException(ErrorCode.RESOURCE_IS_INACTIVE);
+        }
+    }
 }

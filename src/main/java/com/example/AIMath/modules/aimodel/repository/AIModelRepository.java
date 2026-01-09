@@ -10,4 +10,5 @@ import java.util.OptionalInt;
 public interface AIModelRepository extends JpaRepository<AIModel, Long> {
     List<AIModel> findAllByActiveTrue();
     Optional<AIModel> findByModelKey(String modelKey);
+    boolean existsByModelKeyAndActiveTrue(String modelKey);
 }

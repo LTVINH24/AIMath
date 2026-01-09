@@ -1,5 +1,6 @@
 package com.example.AIMath.modules.chatbot.service;
 
+import com.example.AIMath.modules.aimodel.service.AIModelService;
 import com.example.AIMath.modules.chatbot.dto.request.ChatRequest;
 import com.example.AIMath.modules.chatbot.dto.request.SwitchModelRequest;
 import com.example.AIMath.modules.chatbot.dto.response.*;
@@ -46,9 +47,11 @@ public class ChatBotService {
     final ChatbotMapper chatbotMapper;
     final  ObjectMapper objectMapper;
     final TokenService tokenService;
+    final AIModelService aiModelService;
 
     @Transactional
     public ChatResponse processChat(ChatRequest request) {
+        aiModelService.checkAIModelIsActive(request.getModelName().name());
         UUID userId = helperGetUser.getCurrentUserId();
         tokenService.checkSufficientTokensWithFeature(userId, Feature.CHAT,request.getModelName());
         ChatSession chatSession = findAndSaveChatSession(request, userId);
