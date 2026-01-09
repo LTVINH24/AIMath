@@ -17,8 +17,8 @@ public class PaymentTransactionResponse {
     String orderCode;
     String packageName;
     BigDecimal amount;
-    int tokenAmount;
-    String paymentName;
+    long tokenAmount;
+    String paymentMethodName;
     String paymentUrl;
     Instant createdAt;
     Instant updatedAt;

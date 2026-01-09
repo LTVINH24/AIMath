@@ -33,11 +33,10 @@ public class SePayStrategy implements PaymentGatewayStrategy {
     @NonFinal
     @Value("${payment.sepay.bank}")
     protected String bank;
-    PaymentTransactionService paymentTransactionService;
     PaymentTransactionRepository paymentTransactionRepository;
     @Override
     public String createPayment(PaymentTransaction paymentTransaction) {
-        return String.format("%s/img?acc=%s&bank=%s&amount=%s&content=%s",
+        return String.format("%s/img?acc=%s&bank=%s&amount=%s&des=%s",
                 sePayUrl,account, bank, paymentTransaction.getAmount().intValue(), paymentTransaction.getOrderCode());
     }
     @Override
@@ -48,11 +47,13 @@ public class SePayStrategy implements PaymentGatewayStrategy {
                 webhookData, new TypeReference<>() {
                 }
         );
-        String content = data.get("content").toString();
+        String contentData = data.get("content").toString();
+        int indexSpace = contentData.indexOf(" ");
+        String content = indexSpace == -1 ? contentData : contentData.substring(0, indexSpace);
         BigDecimal amountIn = new BigDecimal(data.get("transferAmount").toString());
         PaymentTransaction paymentTransaction = getPaymentTransactionByOrderCode(content);
         if(paymentTransaction.getStatus()== PaymentStatus.SUCCESS) {
-            return paymentTransaction;
+            return null;
         }
         if(paymentTransaction.getAmount().compareTo(amountIn) <=0) {
             paymentTransaction.setStatus(PaymentStatus.SUCCESS);
@@ -64,7 +65,7 @@ public class SePayStrategy implements PaymentGatewayStrategy {
         return paymentTransactionRepository.save(paymentTransaction);
     }
 
-    public PaymentTransaction getPaymentTransactionByOrderCode(String orderCode)
+    private PaymentTransaction getPaymentTransactionByOrderCode(String orderCode)
     {
         return paymentTransactionRepository.findByOrderCode(orderCode)
                 .orElseThrow(()-> new AppException(ErrorCode.RESOURCE_NOT_FOUND));

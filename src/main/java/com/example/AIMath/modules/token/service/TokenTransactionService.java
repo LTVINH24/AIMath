@@ -23,4 +23,8 @@ public class TokenTransactionService {
         tokenTransaction.setBalanceAfter(balanceAfter);
         tokenTransactionRepository.save(tokenTransaction);
     }
+    public TokenTransaction getTokenTransactionByReferenceId(Long referenceId) {
+        return tokenTransactionRepository.findByReferenceId(referenceId)
+                .orElse(null);
+    }
 }

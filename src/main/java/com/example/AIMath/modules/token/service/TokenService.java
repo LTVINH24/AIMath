@@ -44,6 +44,8 @@ public class TokenService {
     }
     @Transactional
     public void processTokenTransactionForPayment(UUID userId, PaymentTransaction paymentTransaction) {
+        TokenTransaction exitingTransaction = tokenTransactionService.getTokenTransactionByReferenceId(paymentTransaction.getId());
+        if(exitingTransaction != null) return;
         TokenTransactionCreation creation = TokenTransactionCreation.builder()
                 .userId(userId)
                 .amount(paymentTransaction.getTokenAmount())
@@ -63,5 +65,7 @@ public class TokenService {
             throw new AppException(ErrorCode.INSUFFICIENT_TOKENS);
         }
     }
+
+
 
 }

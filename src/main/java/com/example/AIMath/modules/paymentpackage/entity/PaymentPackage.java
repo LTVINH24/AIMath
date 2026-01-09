@@ -29,7 +29,7 @@ public class PaymentPackage {
     String packageName;
 
     @Column(name = "token_amount", nullable = false)
-    int tokenAmount;
+    long tokenAmount;
 
     @Column(name = "price", nullable = false)
     BigDecimal price;

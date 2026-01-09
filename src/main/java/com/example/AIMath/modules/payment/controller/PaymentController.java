@@ -6,6 +6,7 @@ import com.example.AIMath.modules.payment.dto.response.PaymentTransactionRespons
 import com.example.AIMath.modules.payment.service.PaymentTransactionService;
 import com.example.AIMath.modules.paymentmethod.enums.PaymentMethodName;
 import com.example.AIMath.shared.dto.ApiResponse;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
@@ -26,7 +27,7 @@ public class PaymentController {
     @Value("${payment.sepay.apiKey}")
     private String sePayApiKey;
     @PostMapping("/create")
-    public ApiResponse<PaymentTransactionResponse> createPayment(@RequestBody PaymentTransactionCreationRequest request)
+    public ApiResponse<PaymentTransactionResponse> createPayment(@RequestBody @Valid PaymentTransactionCreationRequest request)
     {
         return ApiResponse.<PaymentTransactionResponse> builder()
                 .result(paymentTransactionService.initiatePaymentTransaction(request))

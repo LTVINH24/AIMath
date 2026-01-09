@@ -67,14 +67,13 @@ public class PaymentTransactionService {
     @Transactional
     public void handlePaymentWebhook(String paymentMethod,Object webhookData)
     {
-        UUID userId = helperGetUser.getCurrentUserId();
         PaymentGatewayStrategy strategy = paymentGatewayFactory.get(paymentMethod);
         PaymentTransaction paymentTransaction = strategy.processWebhook(webhookData);
-        if(paymentTransaction.getStatus().equals(PaymentStatus.SUCCESS))
+        if(paymentTransaction!=null&&paymentTransaction.getStatus().equals(PaymentStatus.SUCCESS))
         {
+            UUID userId = paymentTransaction.getUserId();
             tokenService.processTokenTransactionForPayment(userId, paymentTransaction);
         }
-
     }
     private String generateOrderCode(){
         DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("yyyyMMddHHmmss");
