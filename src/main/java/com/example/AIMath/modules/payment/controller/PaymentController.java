@@ -14,6 +14,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import vn.payos.model.webhooks.Webhook;
 
 import java.util.Map;
 
@@ -44,5 +45,15 @@ public class PaymentController {
         }
         paymentTransactionService.handlePaymentWebhook(PaymentMethodName.SEPAY.name(),  data);
         return ResponseEntity.ok("OK");
+    }
+    @PostMapping("/webhook/payos")
+    public ResponseEntity<String> payOSWebhook(@RequestBody Webhook webhookBody)
+    {
+        try{
+            paymentTransactionService.handlePaymentWebhook(PaymentMethodName.PAYOS.name(), webhookBody);
+            return ResponseEntity.ok("OK");
+        } catch (Exception e) {;
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Failed to process webhook");
+        }
     }
 }

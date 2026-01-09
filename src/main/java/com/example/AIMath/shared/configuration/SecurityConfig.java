@@ -33,7 +33,7 @@ public class SecurityConfig {
             "/api/auth/login",
             "/api/auth/refresh",
             "/api/auth/google",
-            "/api/payments/webhook/sepay"
+            "/api/payments/webhook/**",
     };
     @Value("${jwt.signerKey}")
     protected String SIGNER_KEY ;

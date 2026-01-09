@@ -22,6 +22,7 @@ import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.security.SecureRandom;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.UUID;
@@ -37,8 +38,7 @@ public class PaymentTransactionService {
     PaymentGatewayFactory paymentGatewayFactory;
     PaymentTransactionMapper paymentTransactionMapper;
     TokenService tokenService;
-
-
+    private static final SecureRandom RANDOM = new SecureRandom();
 
     @Transactional
     public PaymentTransactionResponse initiatePaymentTransaction(PaymentTransactionCreationRequest request)
@@ -76,9 +76,13 @@ public class PaymentTransactionService {
         }
     }
     private String generateOrderCode(){
-        DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("yyyyMMddHHmmss");
+        DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("yyMMddHHmmss");
         String time = LocalDateTime.now().format(FORMATTER);
-        String randomStr = UUID.randomUUID().toString().substring(0, 6).toUpperCase();
-        return "ORD"+time+randomStr;
+        String randomStr = generateRandom();
+        return time+randomStr;
+    }
+    private static String generateRandom()
+    {
+        return String.valueOf(RANDOM.nextInt(900) + 100);
     }
 }
