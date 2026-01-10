@@ -1,5 +1,7 @@
 package com.example.AIMath.modules.payment.service;
 
+import com.example.AIMath.modules.notification.dto.request.NotificationCreation;
+import com.example.AIMath.modules.notification.service.NotificationService;
 import com.example.AIMath.modules.payment.dto.request.PaymentTransactionCreationRequest;
 import com.example.AIMath.modules.payment.dto.response.PaymentTransactionResponse;
 import com.example.AIMath.modules.payment.entity.PaymentTransaction;
@@ -25,6 +27,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.security.SecureRandom;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -38,6 +41,7 @@ public class PaymentTransactionService {
     PaymentGatewayFactory paymentGatewayFactory;
     PaymentTransactionMapper paymentTransactionMapper;
     TokenService tokenService;
+    NotificationService notificationService;
     private static final SecureRandom RANDOM = new SecureRandom();
 
     @Transactional
@@ -71,10 +75,13 @@ public class PaymentTransactionService {
     {
         PaymentGatewayStrategy strategy = paymentGatewayFactory.get(paymentMethod);
         PaymentTransaction paymentTransaction = strategy.processWebhook(webhookData);
-        if(paymentTransaction!=null&&paymentTransaction.getStatus().equals(PaymentStatus.SUCCESS))
+        if(paymentTransaction!=null)
         {
-            UUID userId = paymentTransaction.getUserId();
-            tokenService.processTokenTransactionForPayment(userId, paymentTransaction);
+            if(paymentTransaction.getStatus().equals(PaymentStatus.SUCCESS))
+            {
+                tokenService.processTokenTransactionForPayment(paymentTransaction.getUserId(), paymentTransaction);
+            }
+            sendPaymentNotification(paymentTransaction);
         }
     }
     private String generateOrderCode(){
@@ -86,5 +93,27 @@ public class PaymentTransactionService {
     private static String generateRandom()
     {
         return String.valueOf(RANDOM.nextInt(900) + 100);
+    }
+
+    private void sendPaymentNotification(PaymentTransaction paymentTransaction)
+    {
+        String title;
+        String body;
+        String packageName = paymentTransaction.getPaymentPackage().getPackageName();
+        long tokens = paymentTransaction.getPaymentPackage().getTokenAmount();
+        if(paymentTransaction.getStatus()== PaymentStatus.SUCCESS){
+            title = "Thanh toán thành công gói "+ packageName;
+            body = String.format("Bạn đã nhận được %s Token. Cảm ơn bạn đã sử dụng dịch vụ!", tokens);
+        }
+        else{
+            title = "Thanh toán thất bại gói "+ packageName;
+            body = "Đã có lỗi xảy ra trong quá trình thanh toán. Vui lòng thử lại!. Liên hệ support nếu bạn cần trợ giúp.";
+        }
+        NotificationCreation creationRequest = NotificationCreation.builder()
+                .userIds(List.of(paymentTransaction.getUserId()))
+                .title(title)
+                .body(body)
+                .build();
+        notificationService.sendNotification(creationRequest);
     }
 }
