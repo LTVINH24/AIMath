@@ -13,7 +13,7 @@ import org.springframework.context.annotation.Configuration;
         info = @Info(title = "AIMath API", version = "1.0"),
         security = @SecurityRequirement(name = "bearerAuth"),
         servers = {
-                @Server(url = "https://nonreprehensible-unidiomatic-scottie.ngrok-free.dev", description = "Server Ngrok"),
+                @Server(url = "https://nonrep", description = "Server Ngrok"),
                 @Server(url = "http://localhost:8080", description = "Local Server")
         }
 )

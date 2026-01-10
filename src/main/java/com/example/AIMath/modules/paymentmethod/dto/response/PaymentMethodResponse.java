@@ -11,6 +11,7 @@ import lombok.experimental.FieldDefaults;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class PaymentMethodResponse {
+    Long id;
     String paymentKey;
     String paymentName;
     String provider;
