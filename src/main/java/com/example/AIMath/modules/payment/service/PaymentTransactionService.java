@@ -3,6 +3,7 @@ package com.example.AIMath.modules.payment.service;
 import com.example.AIMath.modules.notification.dto.request.NotificationCreation;
 import com.example.AIMath.modules.notification.service.NotificationService;
 import com.example.AIMath.modules.payment.dto.request.PaymentTransactionCreationRequest;
+import com.example.AIMath.modules.payment.dto.request.PaymentTransactionHistoryRequest;
 import com.example.AIMath.modules.payment.dto.response.PaymentTransactionResponse;
 import com.example.AIMath.modules.payment.entity.PaymentTransaction;
 import com.example.AIMath.modules.payment.enums.PaymentStatus;
@@ -15,12 +16,14 @@ import com.example.AIMath.modules.paymentmethod.service.PaymentMethodService;
 import com.example.AIMath.modules.paymentpackage.entity.PaymentPackage;
 import com.example.AIMath.modules.paymentpackage.service.PaymentPackageService;
 import com.example.AIMath.modules.token.service.TokenService;
-import com.example.AIMath.shared.exception.AppException;
-import com.example.AIMath.shared.exception.ErrorCode;
+import com.example.AIMath.shared.dto.InstantStartEndDate;
+import com.example.AIMath.shared.helper.DateHelper;
 import com.example.AIMath.shared.helper.HelperGetUser;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -42,6 +45,7 @@ public class PaymentTransactionService {
     PaymentTransactionMapper paymentTransactionMapper;
     TokenService tokenService;
     NotificationService notificationService;
+    DateHelper dateHelper;
     private static final SecureRandom RANDOM = new SecureRandom();
 
     @Transactional
@@ -115,5 +119,16 @@ public class PaymentTransactionService {
                 .body(body)
                 .build();
         notificationService.sendNotification(creationRequest);
+    }
+    public Page<PaymentTransactionResponse> getPaymentTransactionsHistory(PaymentTransactionHistoryRequest request, Pageable pageable)
+    {
+        InstantStartEndDate date = dateHelper.convertToInstantStartEndDate(request.getStartDate(),request.getEndDate());
+        UUID userId = helperGetUser.getCurrentUserId();
+        return paymentTransactionRepository.findAllByUserIdAndCreatedAtBetweenOrderByCreatedAtDesc(
+                userId,
+                date.getStartDate(),
+                date.getEndDate(),
+                pageable
+        ).map(paymentTransactionMapper::toPaymentTransactionResponse);
     }
 }

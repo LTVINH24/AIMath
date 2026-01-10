@@ -14,6 +14,7 @@ import java.time.Instant;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class PaymentTransactionResponse {
+    Long id;
     String orderCode;
     String packageName;
     BigDecimal amount;
