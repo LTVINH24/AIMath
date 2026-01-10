@@ -60,4 +60,10 @@ public class PaymentPackageService {
         return paymentPackageRepository.findById(id)
                 .orElseThrow(()-> new AppException(ErrorCode.RESOURCE_NOT_FOUND));
     }
+    public void checkPaymentPackageIsActive(Long id){
+        PaymentPackage paymentPackage = getPaymentPackageOrThrow(id);
+        if(!paymentPackage.isActive()){
+            throw new AppException(ErrorCode.RESOURCE_IS_INACTIVE);
+        }
+    }
 }

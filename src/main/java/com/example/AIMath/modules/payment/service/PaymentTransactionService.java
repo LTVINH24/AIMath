@@ -43,6 +43,8 @@ public class PaymentTransactionService {
     @Transactional
     public PaymentTransactionResponse initiatePaymentTransaction(PaymentTransactionCreationRequest request)
     {
+        paymentMethodService.checkPaymentMethodIsActive(request.getPaymentMethodId());
+        paymentPackageService.checkPaymentPackageIsActive(request.getPackageId());
         PaymentPackage paymentPackage = paymentPackageService.getPaymentPackageOrThrow(request.getPackageId());
         PaymentMethod paymentMethod = paymentMethodService.getPaymentMethodOrThrow(request.getPaymentMethodId());
         UUID userId = helperGetUser.getCurrentUserId();

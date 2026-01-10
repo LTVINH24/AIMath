@@ -52,4 +52,10 @@ public class PaymentMethodService {
         return paymentMethodRepository.findById(id)
                 .orElseThrow(()-> new AppException(ErrorCode.RESOURCE_NOT_FOUND));
     }
+    public void checkPaymentMethodIsActive(Long id){
+        PaymentMethod paymentMethod = getPaymentMethodOrThrow(id);
+        if(!paymentMethod.isActive()){
+            throw new AppException(ErrorCode.RESOURCE_IS_INACTIVE);
+        }
+    }
 }
