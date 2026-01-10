@@ -3,7 +3,6 @@ package com.example.AIMath.modules.payment.service.share;
 import com.example.AIMath.modules.payment.entity.PaymentTransaction;
 import com.example.AIMath.modules.payment.enums.PaymentStatus;
 import com.example.AIMath.modules.payment.repository.PaymentTransactionRepository;
-import com.example.AIMath.modules.payment.service.PaymentTransactionService;
 import com.example.AIMath.modules.paymentmethod.enums.PaymentMethodName;
 import com.example.AIMath.shared.exception.AppException;
 import com.example.AIMath.shared.exception.ErrorCode;
@@ -48,8 +47,9 @@ public class SePayStrategy implements PaymentGatewayStrategy {
                 }
         );
         String contentData = data.get("content").toString();
-        int indexSpace = contentData.indexOf(" ");
-        String content = indexSpace == -1 ? contentData : contentData.substring(0, indexSpace);
+        int indexSpace = contentData.indexOf("- ");
+        String content = indexSpace == -1 ? contentData : contentData.substring(indexSpace + 2);
+        content = content.replaceAll("[^0-9]", "");
         BigDecimal amountIn = new BigDecimal(data.get("transferAmount").toString());
         PaymentTransaction paymentTransaction = getPaymentTransactionByOrderCode(content);
         if(paymentTransaction.getStatus()== PaymentStatus.SUCCESS) {

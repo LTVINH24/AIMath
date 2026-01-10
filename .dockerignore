@@ -1,0 +1,11 @@
+.git
+.mvn
+target
+mvnw
+mvnw.cmd
+*.iml
+.idea
+.vscode
+docker-compose.yml
+Dockerfile
+README.md
