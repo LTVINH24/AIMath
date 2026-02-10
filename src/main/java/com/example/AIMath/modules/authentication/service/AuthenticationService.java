@@ -156,8 +156,10 @@ public class AuthenticationService {
     }
     public void forgotPassword(ForgotPasswordRequest request) {
         User user = userRepository.findByEmail(request.getEmail())
-                .orElseThrow(()->new AppException(ErrorCode.USER_NOT_EXISTS));
-
+                .orElse(null);
+        if(user == null){
+            return;
+        }
         String token = UUID.randomUUID().toString();
         PasswordResetToken passwordResetToken = PasswordResetToken.builder()
                 .userId(user.getId())
