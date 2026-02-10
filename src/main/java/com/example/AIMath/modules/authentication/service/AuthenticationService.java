@@ -1,16 +1,15 @@
 package com.example.AIMath.modules.authentication.service;
 
 
+import com.example.AIMath.modules.authentication.dto.request.*;
 import com.example.AIMath.modules.authentication.dto.response.AuthenticationResponse;
+import com.example.AIMath.modules.authentication.entity.PasswordResetToken;
 import com.example.AIMath.modules.authentication.entity.RefreshToken;
+import com.example.AIMath.modules.authentication.repository.PasswordResetTokenRepository;
 import com.example.AIMath.modules.token.service.TokenBalanceService;
 import com.example.AIMath.modules.user.dto.request.UserCreationRequest;
 import com.example.AIMath.modules.user.entity.User;
 import com.example.AIMath.modules.user.enums.Role;
-import com.example.AIMath.modules.authentication.dto.request.AuthenticationRequest;
-import com.example.AIMath.modules.authentication.dto.request.GoogleAuthRequest;
-import com.example.AIMath.modules.authentication.dto.request.LogoutRequest;
-import com.example.AIMath.modules.authentication.dto.request.RefreshRequest;
 import com.example.AIMath.shared.exception.AppException;
 import com.example.AIMath.shared.exception.ErrorCode;
 import com.example.AIMath.modules.user.mapper.UserMapper;
@@ -29,6 +28,8 @@ import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.mail.SimpleMailMessage;
+import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -48,6 +49,8 @@ public class AuthenticationService {
     TokenBalanceService tokenBalanceService;
     UserMapper userMapper;
     PasswordEncoder passwordEncoder;
+    JavaMailSender mailSender;
+    PasswordResetTokenRepository passwordResetTokenRepository;
     @NonFinal
     @Value("${jwt.signerKey}")
     protected String SIGNER_KEY ;
@@ -60,6 +63,12 @@ public class AuthenticationService {
     @NonFinal
     @Value("${google.clientId}")
     protected String googleClientId ;
+    @NonFinal
+    @Value("${password.reset.token.expiration}")
+    protected long PASSWORD_RESET_TOKEN_DURATION;
+    @NonFinal
+    @Value("${password.reset.url}")
+    protected String PASSWORD_RESET_URL ;
     public User createUser(UserCreationRequest request) {
         if (userRepository.existsByEmail(request.getEmail())) {
             throw new AppException(ErrorCode.USER_EXISTS);
@@ -145,6 +154,36 @@ public class AuthenticationService {
                 authenticated(true)
                 .build();
     }
+    public void forgotPassword(ForgotPasswordRequest request) {
+        User user = userRepository.findByEmail(request.getEmail())
+                .orElseThrow(()->new AppException(ErrorCode.USER_NOT_EXISTS));
+
+        String token = UUID.randomUUID().toString();
+        PasswordResetToken passwordResetToken = PasswordResetToken.builder()
+                .userId(user.getId())
+                .token(token)
+                .expiresAt(Instant.now().plusSeconds(PASSWORD_RESET_TOKEN_DURATION))
+                .build();
+        passwordResetTokenRepository.save(passwordResetToken);
+        String resetLink = PASSWORD_RESET_URL + "?token=" + token;
+        String subject = "AIMath thay đổi mật khẩu";
+        String body = "Hãy nhấn vào link để thay đổi mật khẩu: " + resetLink;
+        sendEmail(user.getEmail(), subject, body);
+    }
+    @Transactional
+    public void resetPassword(ResetPasswordRequest request){
+        PasswordResetToken passwordResetToken = passwordResetTokenRepository.findByToken(request.getToken())
+                .orElseThrow(()->new AppException(ErrorCode.INVALID_RESET_TOKEN));
+        if(passwordResetToken.getExpiresAt().isBefore(Instant.now())){
+            throw new AppException(ErrorCode.INVALID_RESET_TOKEN);
+        }
+        User user = userRepository.findById(passwordResetToken.getUserId())
+                .orElseThrow(()->new AppException(ErrorCode.USER_NOT_EXISTS));
+        user.setPassword(passwordEncoder.encode(request.getNewPassword()));
+        userRepository.save(user);
+        passwordResetTokenRepository.delete(passwordResetToken);
+    }
+
     private String generateAccessToken(User user) {
         JWSHeader header = new JWSHeader.Builder(JWSAlgorithm.HS512)
                 .type(JOSEObjectType.JWT)
@@ -191,5 +230,12 @@ public class AuthenticationService {
         catch (Exception e){
             throw new AppException(ErrorCode.UNAUTHENTICATED);
         }
+    }
+    private void sendEmail(String to,String subject, String body){
+        SimpleMailMessage message = new SimpleMailMessage();
+        message.setTo(to);
+        message.setSubject(subject);
+        message.setText(body);
+        mailSender.send(message);
     }
 }

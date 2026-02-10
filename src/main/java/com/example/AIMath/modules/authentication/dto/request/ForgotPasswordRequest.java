@@ -1,0 +1,17 @@
+package com.example.AIMath.modules.authentication.dto.request;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import lombok.*;
+import lombok.experimental.FieldDefaults;
+
+
+@NoArgsConstructor
+@AllArgsConstructor
+@Getter
+@FieldDefaults(level = AccessLevel.PRIVATE)
+public class ForgotPasswordRequest {
+    @Email(message = "INVALID_EMAIL")
+    @NotBlank(message = "INVALID_EMAIL")
+    String email;
+}

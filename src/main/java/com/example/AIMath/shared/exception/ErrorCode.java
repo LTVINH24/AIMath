@@ -30,7 +30,9 @@ public enum ErrorCode {
     EXTERNAL_API_ERROR(1021, "Error occurred while calling external API",HttpStatus.BAD_GATEWAY),
     RESOURCE_ALREADY_EXISTS(1022, "Resource already exists",HttpStatus.CONFLICT),
     INSUFFICIENT_TOKENS(1023, "Insufficient tokens",HttpStatus.PAYMENT_REQUIRED),
-    RESOURCE_IS_INACTIVE(1024, "Resource is inactive", HttpStatus.FORBIDDEN);
+    RESOURCE_IS_INACTIVE(1024, "Resource is inactive", HttpStatus.FORBIDDEN),
+    INVALID_RESET_TOKEN(1025, "Reset token is invalid or expired",HttpStatus.UNAUTHORIZED);
+
     private int code;
     private String message;
     private HttpStatusCode statusCode;

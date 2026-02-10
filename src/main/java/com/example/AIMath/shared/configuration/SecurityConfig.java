@@ -33,6 +33,8 @@ public class SecurityConfig {
             "/api/auth/login",
             "/api/auth/refresh",
             "/api/auth/google",
+            "/api/auth/forgot-password",
+            "/api/auth/reset-password",
             "/api/payments/webhook/**",
     };
     @Value("${jwt.signerKey}")
