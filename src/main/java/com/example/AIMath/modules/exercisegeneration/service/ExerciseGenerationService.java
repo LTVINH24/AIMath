@@ -1,6 +1,7 @@
 package com.example.AIMath.modules.exercisegeneration.service;
 
 
+import com.example.AIMath.modules.aimodel.service.AIModelService;
 import com.example.AIMath.modules.assignment.dto.response.AssignmentResponse;
 import com.example.AIMath.modules.assignment.entity.Assignment;
 import com.example.AIMath.modules.assignment.enums.AssignmentScope;
@@ -24,7 +25,9 @@ import com.example.AIMath.modules.questionanswer.entity.QuestionAnswer;
 import com.example.AIMath.modules.questionanswer.mapper.QuestionAnswerMapper;
 import com.example.AIMath.modules.questionfillblank.entity.QuestionFillBlankAnswer;
 import com.example.AIMath.modules.questionfillblank.mapper.QuestionFillBlankAnswerMapper;
+import com.example.AIMath.modules.token.service.TokenService;
 import com.example.AIMath.modules.user.entity.User;
+import com.example.AIMath.shared.enums.Feature;
 import com.example.AIMath.shared.exception.AppException;
 import com.example.AIMath.shared.exception.ErrorCode;
 import com.example.AIMath.shared.helper.HelperGetUser;
@@ -58,13 +61,18 @@ public class ExerciseGenerationService {
     QuestionRepository questionRepository;
     AssignmentRepository assignmentRepository;
     AssignmentMapper assignmentMapper;
+    AIModelService aiModelService;
+    TokenService tokenService;
     @Transactional
     public AssignmentResponse generateExercise(ExerciseGenerationRequest request) {
+        aiModelService.checkAIModelIsActive(request.getModelName().name());
+        User user = helperGetUser.getCurrentUser();
+        tokenService.checkSufficientTokensWithFeature(user.getId(), Feature.GENERATION,request.getModelName());
         String modelName = request.getModelName().getApiName();
         String modelToSend = (modelName != null && !modelName.isBlank())
                 ? modelName
                 : "llama-4-scout";
-        User user = helperGetUser.getCurrentUser();
+
         List<AIChapterRequest> aiChapterRequests = getLessonsAndChapters(request);
         List<AIQuestionResponse> responses = aiWebClient.post()
                 .uri(uriBuilder ->
@@ -83,6 +91,7 @@ public class ExerciseGenerationService {
         }
         List<Question> savedQuestions = saveQuestions(responses, user);
         Assignment savedAssignment = saveAssignment(savedQuestions,user,request.getDurationMinutes());
+        tokenService.processTokenTransactionForAIFeature(user.getId(),Feature.GENERATION,request.getModelName());
         return assignmentMapper.toAssignmentResponse(savedAssignment);
 
     }

@@ -1,8 +1,5 @@
 package com.example.AIMath.modules.authentication.controller;
-import com.example.AIMath.modules.authentication.dto.request.AuthenticationRequest;
-import com.example.AIMath.modules.authentication.dto.request.GoogleAuthRequest;
-import com.example.AIMath.modules.authentication.dto.request.LogoutRequest;
-import com.example.AIMath.modules.authentication.dto.request.RefreshRequest;
+import com.example.AIMath.modules.authentication.dto.request.*;
 import com.example.AIMath.modules.user.dto.request.UserCreationRequest;
 import com.example.AIMath.shared.dto.ApiResponse;
 
@@ -55,5 +52,15 @@ public class AuthenticationController {
         return ApiResponse.<AuthenticationResponse>builder()
                 .result(authenticationService.authenticationWithGoogle(request))
                 .build();
+    }
+    @PostMapping("/forgot-password")
+    ApiResponse<Void> forgotPassword(@RequestBody @Valid ForgotPasswordRequest request){
+        authenticationService.forgotPassword(request);
+        return ApiResponse.<Void>builder().build();
+    }
+    @PostMapping("/reset-password")
+    ApiResponse<Void> resetPassword(@RequestBody @Valid ResetPasswordRequest request) {
+        authenticationService.resetPassword(request);
+        return ApiResponse.<Void>builder().build();
     }
 }

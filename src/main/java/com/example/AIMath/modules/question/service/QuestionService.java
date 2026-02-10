@@ -4,12 +4,14 @@ import com.example.AIMath.modules.lesson.entity.Lesson;
 import com.example.AIMath.modules.lesson.repository.LessonRepository;
 import com.example.AIMath.modules.lesson.service.LessonService;
 import com.example.AIMath.modules.question.dto.request.QuestionCreationRequest;
+import com.example.AIMath.modules.question.dto.request.QuestionFilterRequest;
 import com.example.AIMath.modules.question.dto.request.QuestionUpdateRequest;
 import com.example.AIMath.modules.question.dto.response.QuestionAdminResponse;
 import com.example.AIMath.modules.question.dto.response.QuestionResponse;
 import com.example.AIMath.modules.question.entity.Question;
 import com.example.AIMath.modules.question.mapper.QuestionMapper;
 import com.example.AIMath.modules.question.repository.QuestionRepository;
+import com.example.AIMath.modules.question.repository.QuestionSpecs;
 import com.example.AIMath.modules.questionanswer.dto.request.AnswerUpdateRequest;
 import com.example.AIMath.modules.questionanswer.entity.QuestionAnswer;
 import com.example.AIMath.modules.questionanswer.mapper.QuestionAnswerMapper;
@@ -21,6 +23,9 @@ import com.example.AIMath.shared.exception.ErrorCode;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -156,5 +161,11 @@ public class QuestionService {
     public Question getQuestionOrThrow(Long id){
         return questionRepository.findById(id)
                 .orElseThrow(()->new AppException(ErrorCode.RESOURCE_NOT_FOUND));
+    }
+
+    public Page<QuestionAdminResponse> getAllQuestions(Pageable pageable, QuestionFilterRequest filterRequest){
+        Specification<Question> spec = QuestionSpecs.filterBy(filterRequest);
+        return questionRepository.findAll(spec, pageable)
+                .map(questionMapper::toQuestionAdminResponse);
     }
 }

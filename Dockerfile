@@ -1,14 +1,23 @@
-# Chọn JDK 25 base image
-FROM eclipse-temurin:25-jdk-alpine
+# Build Stage
+FROM maven:3.9.12-eclipse-temurin-25 AS build
 
-# Thư mục làm việc trong container
+WORKDIR /build
+
+COPY pom.xml .
+
+RUN mvn dependency:go-offline
+
+COPY src ./src
+
+# Package the application
+RUN mvn clean package -DskipTests
+
+FROM eclipse-temurin:25-jre-alpine
+
 WORKDIR /app
 
-# Copy file jar đã build sẵn
-COPY target/*.jar app.jar
+COPY --from=build /build/target/*.jar app.jar
 
-# Expose port
 EXPOSE 8080
 
-# Lệnh chạy app
 ENTRYPOINT ["java", "-jar", "app.jar"]
