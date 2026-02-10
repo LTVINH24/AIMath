@@ -114,7 +114,10 @@ public class PaymentTransactionService {
             body = "Đã có lỗi xảy ra trong quá trình thanh toán. Vui lòng thử lại!. Liên hệ support nếu bạn cần trợ giúp.";
         }
         NotificationCreation creationRequest = NotificationCreation.builder()
+
                 .userIds(List.of(paymentTransaction.getUserId()))
+                .type("PAYMENT")
+                .referenceId(paymentTransaction.getId())
                 .title(title)
                 .body(body)
                 .build();

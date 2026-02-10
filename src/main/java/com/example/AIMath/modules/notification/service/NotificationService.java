@@ -97,7 +97,7 @@ public class NotificationService {
         }
         catch(Exception ex)
         {
-            log.error("Error sending notification for list user");
+            log.error("Error sending notification for list user{}", ex.getMessage());
         }
     }
     private void saveNotificationRecord(NotificationCreation creation)
@@ -117,7 +117,7 @@ public class NotificationService {
                 .addAllTokens(tokens)
                 .putData("title",creation.getTitle())
                 .putData("body",creation.getBody())
-                .putData("type",creation.getType())
+                .putData("type",creation.getType()!=null ? creation.getType() : "")
                 .putData("referenceId",creation.getReferenceId()!=null ? creation.getReferenceId().toString() : "")
                 .putData("click_action", "FLUTTER_NOTIFICATION_CLICK")
                 .putData("image", creation.getImageUrl() != null ? creation.getImageUrl() : "")
@@ -138,6 +138,7 @@ public class NotificationService {
                     .setImage(imageUrl)
                     .build());
         }
+
         return apnsBuilder.setAps(apsBuilder.build()).build();
     }
     private AndroidConfig getAndroidConfig()
