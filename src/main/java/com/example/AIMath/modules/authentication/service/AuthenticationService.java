@@ -157,14 +157,16 @@ public class AuthenticationService {
     public void forgotPassword(ForgotPasswordRequest request) {
         User user = userRepository.findByEmail(request.getEmail())
                 .orElse(null);
-        if(user == null){
+        if(user == null) {
             return;
         }
+
+
         String token = UUID.randomUUID().toString();
         PasswordResetToken passwordResetToken = PasswordResetToken.builder()
                 .userId(user.getId())
                 .token(token)
-                .expiresAt(Instant.now().plusSeconds(PASSWORD_RESET_TOKEN_DURATION))
+                .expiresAt(Instant.now().plus(PASSWORD_RESET_TOKEN_DURATION,ChronoUnit.MINUTES))
                 .build();
         passwordResetTokenRepository.save(passwordResetToken);
         String resetLink = PASSWORD_RESET_URL + "?token=" + token;
