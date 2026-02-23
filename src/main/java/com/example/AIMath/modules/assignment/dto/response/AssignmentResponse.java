@@ -5,6 +5,7 @@ import lombok.Builder;
 import lombok.Data;
 
 import java.util.List;
+import java.time.Instant;
 
 @Data
 @Builder
@@ -18,4 +19,6 @@ public class AssignmentResponse {
     Long chapterId;
     Long gradeId;
     List<AssignmentQuestionResponse> assignmentQuestions;
+    Instant createdAt;
+    Instant updatedAt;
 }
