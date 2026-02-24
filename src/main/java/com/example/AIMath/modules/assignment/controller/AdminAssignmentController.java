@@ -43,6 +43,12 @@ public class AdminAssignmentController {
         return ApiResponse.<Void>builder()
                 .build();
     }
+    @GetMapping("/{id}")
+    public ApiResponse<AssignmentResponse> getAssignment( @PathVariable Long id) {
+        return ApiResponse.<AssignmentResponse>builder()
+                .result(assignmentService.getAssigmentById(id))
+                .build();
+    }
     @GetMapping
     public ApiResponse<Page<AssignmentResponse>> getAll(
             @ModelAttribute AssignmentFilterRequest filter,
@@ -53,4 +59,5 @@ public class AdminAssignmentController {
                 .result(result)
                 .build();
     }
+
 }

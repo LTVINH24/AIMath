@@ -182,7 +182,6 @@ public class AssignmentService {
                 .toList();
     }
     public AssignmentResponse getAssigmentById(Long id){
-        UUID userId = helperGetUser.getCurrentUserId();
         Assignment assignment = assignmentRepository.findById(id)
                 .orElseThrow(() -> new AppException(ErrorCode.RESOURCE_NOT_FOUND));
         return assignmentMapper.toAssignmentResponse(assignment);
