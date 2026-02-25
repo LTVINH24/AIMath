@@ -42,6 +42,14 @@ public class AdminQuestionController {
 
                 .build();
     }
+
+    @GetMapping("/{id}")
+    public ApiResponse<QuestionAdminResponse> getQuestionById(@PathVariable Long id) {
+        return ApiResponse.<QuestionAdminResponse>builder()
+                .result(questionService.getAdminQuestionById(id))
+                .build();
+    }
+
     @GetMapping()
    ApiResponse<Page<QuestionAdminResponse>> getAllQuestions(
             @ModelAttribute QuestionFilterRequest request,

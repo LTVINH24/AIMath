@@ -158,6 +158,12 @@ public class QuestionService {
         return questionMapper.toQuestionResponse(question);
     }
 
+    public QuestionAdminResponse getAdminQuestionById(Long id) {
+        Question question = getQuestionOrThrow(id);
+        return questionMapper.toQuestionAdminResponse(question);
+    }
+
+
     public Question getQuestionOrThrow(Long id){
         return questionRepository.findById(id)
                 .orElseThrow(()->new AppException(ErrorCode.RESOURCE_NOT_FOUND));
