@@ -16,6 +16,8 @@ import lombok.experimental.FieldDefaults;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class TokenPricingRuleResponse {
+    Long id;
+    Long aiModelId;
     Feature featureName;
     String aiModelName;
     int tokenCost;

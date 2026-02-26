@@ -15,6 +15,7 @@ public interface TokenPricingRuleMapper {
     @Mapping(target="aiModel", ignore = true)
     void updateTokenPricingRule(@MappingTarget TokenPricingRule tokenPricingRule, TokenPricingRuleUpdateRequest request);
     @Mapping(target = "aiModelName", source = "aiModel.modelName")
+    @Mapping(target = "aiModelId", source = "aiModel.id")
     TokenPricingRuleResponse toTokenPricingRuleResponse(TokenPricingRule tokenPricingRule);
     @Mapping(target="aiModel", ignore = true)
     TokenPricingRule toTokenPricingRule(TokenPricingRuleCreationRequest request);
